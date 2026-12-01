@@ -1,6 +1,6 @@
 /**
  * Base Curricular Oficial - Engenharia Elétrica (UFRGS)
- * Catálogo 2026/1
+ * Catálogo 2026/1 (Currículo 212)
  */
 var CURRICULUM_DATA = {
   "curso": "Engenharia Elétrica",
@@ -144,7 +144,7 @@ var CURRICULUM_DATA = {
       "etapa_sugerida": 2,
       "tipo": "obrigatoria",
       "prerequisitos": [],
-      "min_credits": 0,
+      "min_credits": 12,
       "periodicidade": "ambos",
       "alternativeOf": null
     },
@@ -288,7 +288,7 @@ var CURRICULUM_DATA = {
         "ENG04080",
         "MAT01355"
       ],
-      "min_credits": 0,
+      "min_credits": 40,
       "periodicidade": "ambos",
       "alternativeOf": null
     },
@@ -486,7 +486,7 @@ var CURRICULUM_DATA = {
       "creditos": 4,
       "carga_horaria": 60,
       "horas_extensao": 0,
-      "etapa_sugerida": 7,
+      "etapa_sugerida": 6,
       "tipo": "eletiva",
       "prerequisitos": [
         "IPH01111"
@@ -594,7 +594,7 @@ var CURRICULUM_DATA = {
       "creditos": 4,
       "carga_horaria": 60,
       "horas_extensao": 0,
-      "etapa_sugerida": 7,
+      "etapa_sugerida": 6,
       "tipo": "obrigatoria",
       "prerequisitos": [
         "MAT01353"
@@ -642,7 +642,7 @@ var CURRICULUM_DATA = {
       "etapa_sugerida": 6,
       "tipo": "obrigatoria",
       "prerequisitos": [],
-      "min_credits": 0,
+      "min_credits": 120,
       "periodicidade": "ambos",
       "alternativeOf": "ENG09044",
       "alternativeGroup": [
@@ -660,7 +660,7 @@ var CURRICULUM_DATA = {
       "etapa_sugerida": null,
       "tipo": "Alternativa",
       "prerequisitos": [],
-      "min_credits": 0,
+      "min_credits": 120,
       "periodicidade": "ambos",
       "alternativeOf": "MED05011",
       "alternativeGroup": [
@@ -678,7 +678,7 @@ var CURRICULUM_DATA = {
       "etapa_sugerida": null,
       "tipo": "Alternativa",
       "prerequisitos": [],
-      "min_credits": 0,
+      "min_credits": 120,
       "periodicidade": "ambos",
       "alternativeOf": "ENG03055",
       "alternativeGroup": [
@@ -693,7 +693,7 @@ var CURRICULUM_DATA = {
       "creditos": 4,
       "carga_horaria": 60,
       "horas_extensao": 0,
-      "etapa_sugerida": 8,
+      "etapa_sugerida": 7,
       "tipo": "eletiva",
       "prerequisitos": [
         "ENG04404"
@@ -708,7 +708,7 @@ var CURRICULUM_DATA = {
       "creditos": 4,
       "carga_horaria": 60,
       "horas_extensao": 0,
-      "etapa_sugerida": 8,
+      "etapa_sugerida": 7,
       "tipo": "obrigatoria",
       "prerequisitos": [
         "ENG04077",
@@ -724,7 +724,7 @@ var CURRICULUM_DATA = {
       "creditos": 4,
       "carga_horaria": 60,
       "horas_extensao": 0,
-      "etapa_sugerida": 8,
+      "etapa_sugerida": 7,
       "tipo": "eletiva",
       "prerequisitos": [
         "ENG04073"
@@ -739,7 +739,7 @@ var CURRICULUM_DATA = {
       "creditos": 4,
       "carga_horaria": 60,
       "horas_extensao": 0,
-      "etapa_sugerida": 9,
+      "etapa_sugerida": 7,
       "tipo": "eletiva",
       "prerequisitos": [
         "ENG04461",
@@ -755,7 +755,7 @@ var CURRICULUM_DATA = {
       "creditos": 6,
       "carga_horaria": 90,
       "horas_extensao": 0,
-      "etapa_sugerida": 8,
+      "etapa_sugerida": 7,
       "tipo": "obrigatoria",
       "prerequisitos": [
         "ENG04407"
@@ -770,7 +770,7 @@ var CURRICULUM_DATA = {
       "creditos": 4,
       "carga_horaria": 60,
       "horas_extensao": 0,
-      "etapa_sugerida": 8,
+      "etapa_sugerida": 7,
       "tipo": "eletiva",
       "prerequisitos": [
         "ENG04078",
@@ -786,10 +786,10 @@ var CURRICULUM_DATA = {
       "creditos": 2,
       "carga_horaria": 30,
       "horas_extensao": 0,
-      "etapa_sugerida": 8,
+      "etapa_sugerida": 7,
       "tipo": "obrigatoria",
       "prerequisitos": [],
-      "min_credits": 0,
+      "min_credits": 123,
       "periodicidade": "ambos",
       "alternativeOf": null
     },
@@ -799,7 +799,7 @@ var CURRICULUM_DATA = {
       "creditos": 4,
       "carga_horaria": 60,
       "horas_extensao": 0,
-      "etapa_sugerida": 8,
+      "etapa_sugerida": 7,
       "tipo": "obrigatoria",
       "prerequisitos": [
         "ENG04078",
@@ -815,7 +815,7 @@ var CURRICULUM_DATA = {
       "creditos": 4,
       "carga_horaria": 60,
       "horas_extensao": 0,
-      "etapa_sugerida": 9,
+      "etapa_sugerida": 7,
       "tipo": "eletiva",
       "prerequisitos": [
         "ENG04073"
@@ -830,7 +830,7 @@ var CURRICULUM_DATA = {
       "creditos": 4,
       "carga_horaria": 60,
       "horas_extensao": 0,
-      "etapa_sugerida": 9,
+      "etapa_sugerida": 7,
       "tipo": "eletiva",
       "prerequisitos": [
         "ENG04073"
@@ -845,7 +845,7 @@ var CURRICULUM_DATA = {
       "creditos": 4,
       "carga_horaria": 60,
       "horas_extensao": 0,
-      "etapa_sugerida": 8,
+      "etapa_sugerida": 7,
       "tipo": "eletiva",
       "prerequisitos": [
         "ENG04404"
@@ -860,10 +860,10 @@ var CURRICULUM_DATA = {
       "creditos": 3,
       "carga_horaria": 45,
       "horas_extensao": 0,
-      "etapa_sugerida": 8,
+      "etapa_sugerida": 7,
       "tipo": "obrigatoria",
       "prerequisitos": [],
-      "min_credits": 0,
+      "min_credits": 70,
       "periodicidade": "ambos",
       "alternativeOf": "BIO11010",
       "alternativeGroup": [
@@ -881,7 +881,7 @@ var CURRICULUM_DATA = {
       "etapa_sugerida": null,
       "tipo": "Alternativa",
       "prerequisitos": [],
-      "min_credits": 0,
+      "min_credits": 70,
       "periodicidade": "ambos",
       "alternativeOf": "ENG09028",
       "alternativeGroup": [
@@ -899,7 +899,7 @@ var CURRICULUM_DATA = {
       "etapa_sugerida": null,
       "tipo": "Alternativa",
       "prerequisitos": [],
-      "min_credits": 0,
+      "min_credits": 70,
       "periodicidade": "ambos",
       "alternativeOf": "ENG03010",
       "alternativeGroup": [
@@ -914,7 +914,7 @@ var CURRICULUM_DATA = {
       "creditos": 4,
       "carga_horaria": 60,
       "horas_extensao": 0,
-      "etapa_sugerida": 10,
+      "etapa_sugerida": 8,
       "tipo": "obrigatoria",
       "prerequisitos": [
         "ENG04408",
@@ -945,7 +945,7 @@ var CURRICULUM_DATA = {
       "creditos": 4,
       "carga_horaria": 60,
       "horas_extensao": 0,
-      "etapa_sugerida": 10,
+      "etapa_sugerida": 8,
       "tipo": "eletiva",
       "prerequisitos": [
         "ENG04408"
@@ -960,7 +960,7 @@ var CURRICULUM_DATA = {
       "creditos": 4,
       "carga_horaria": 60,
       "horas_extensao": 0,
-      "etapa_sugerida": 10,
+      "etapa_sugerida": 8,
       "tipo": "eletiva",
       "prerequisitos": [
         "ENG04078",
@@ -976,7 +976,7 @@ var CURRICULUM_DATA = {
       "creditos": 4,
       "carga_horaria": 60,
       "horas_extensao": 0,
-      "etapa_sugerida": 10,
+      "etapa_sugerida": 8,
       "tipo": "eletiva",
       "prerequisitos": [
         "ENG04408"
@@ -991,10 +991,10 @@ var CURRICULUM_DATA = {
       "creditos": 4,
       "carga_horaria": 60,
       "horas_extensao": 0,
-      "etapa_sugerida": 10,
+      "etapa_sugerida": 8,
       "tipo": "obrigatoria",
       "prerequisitos": [],
-      "min_credits": 0,
+      "min_credits": 135,
       "periodicidade": "ambos",
       "alternativeOf": null
     },
@@ -1004,7 +1004,7 @@ var CURRICULUM_DATA = {
       "creditos": 4,
       "carga_horaria": 60,
       "horas_extensao": 0,
-      "etapa_sugerida": 10,
+      "etapa_sugerida": 8,
       "tipo": "eletiva",
       "prerequisitos": [
         "ENG04078",
@@ -1050,7 +1050,7 @@ var CURRICULUM_DATA = {
       "creditos": 4,
       "carga_horaria": 60,
       "horas_extensao": 0,
-      "etapa_sugerida": 10,
+      "etapa_sugerida": 8,
       "tipo": "obrigatoria",
       "prerequisitos": [
         "ENG04077",
@@ -1082,7 +1082,7 @@ var CURRICULUM_DATA = {
       "creditos": 4,
       "carga_horaria": 60,
       "horas_extensao": 0,
-      "etapa_sugerida": 10,
+      "etapa_sugerida": 8,
       "tipo": "obrigatoria",
       "prerequisitos": [
         "ENG01156"
@@ -1128,7 +1128,7 @@ var CURRICULUM_DATA = {
       "creditos": 4,
       "carga_horaria": 60,
       "horas_extensao": 0,
-      "etapa_sugerida": 10,
+      "etapa_sugerida": 8,
       "tipo": "eletiva",
       "prerequisitos": [
         "MAT02219"
@@ -1143,10 +1143,10 @@ var CURRICULUM_DATA = {
       "creditos": 2,
       "carga_horaria": 30,
       "horas_extensao": 0,
-      "etapa_sugerida": 10,
+      "etapa_sugerida": 8,
       "tipo": "obrigatoria",
       "prerequisitos": [],
-      "min_credits": 0,
+      "min_credits": 120,
       "periodicidade": "ambos",
       "alternativeOf": null
     },
@@ -1196,6 +1196,19 @@ var CURRICULUM_DATA = {
       "periodicidade": "ambos",
       "alternativeOf": null
     },
+    "ESTAGIO-ELE": {
+      "codigo": "ESTAGIO-ELE",
+      "nome": "Estágio Supervisionado - ELE",
+      "creditos": 0,
+      "carga_horaria": 160,
+      "horas_extensao": 0,
+      "etapa_sugerida": 9,
+      "tipo": "obrigatoria",
+      "prerequisitos": [],
+      "min_credits": 110,
+      "periodicidade": "ambos",
+      "alternativeOf": null
+    },
     "ENG04438": {
       "codigo": "ENG04438",
       "nome": "Microondas I",
@@ -1208,6 +1221,19 @@ var CURRICULUM_DATA = {
         "ENG04404"
       ],
       "min_credits": 0,
+      "periodicidade": "ambos",
+      "alternativeOf": null
+    },
+    "PD1-ELE": {
+      "codigo": "PD1-ELE",
+      "nome": "Projeto de Diplomação I - ELE (PD1)",
+      "creditos": 0,
+      "carga_horaria": 15,
+      "horas_extensao": 0,
+      "etapa_sugerida": 9,
+      "tipo": "obrigatoria",
+      "prerequisitos": [],
+      "min_credits": 188,
       "periodicidade": "ambos",
       "alternativeOf": null
     },
@@ -1244,14 +1270,14 @@ var CURRICULUM_DATA = {
     },
     "ELE99003": {
       "codigo": "ELE99003",
-      "nome": "Projeto de Diplomação I - ELE (pd1)",
-      "creditos": 6,
-      "carga_horaria": 90,
-      "horas_extensao": 0,
+      "nome": "Seminário de Acompanhamento e Prática Extensionista de Estágio Supervisionado",
+      "creditos": 10,
+      "carga_horaria": 150,
+      "horas_extensao": 120,
       "etapa_sugerida": 9,
       "tipo": "obrigatoria",
       "prerequisitos": [],
-      "min_credits": 180,
+      "min_credits": 110,
       "periodicidade": "ambos",
       "alternativeOf": null
     },
@@ -1264,7 +1290,7 @@ var CURRICULUM_DATA = {
       "etapa_sugerida": 9,
       "tipo": "obrigatoria",
       "prerequisitos": [],
-      "min_credits": 180,
+      "min_credits": 188,
       "periodicidade": "ambos",
       "alternativeOf": null
     },
@@ -1355,7 +1381,7 @@ var CURRICULUM_DATA = {
       "etapa_sugerida": 9,
       "tipo": "eletiva",
       "prerequisitos": [],
-      "min_credits": 0,
+      "min_credits": 200,
       "periodicidade": "ambos",
       "alternativeOf": null
     },
@@ -1400,6 +1426,21 @@ var CURRICULUM_DATA = {
       "tipo": "eletiva",
       "prerequisitos": [
         "ENG04438"
+      ],
+      "min_credits": 0,
+      "periodicidade": "ambos",
+      "alternativeOf": null
+    },
+    "PD2-ELE": {
+      "codigo": "PD2-ELE",
+      "nome": "Projeto de Diplomação II - ELE (PD2)",
+      "creditos": 0,
+      "carga_horaria": 15,
+      "horas_extensao": 0,
+      "etapa_sugerida": 10,
+      "tipo": "obrigatoria",
+      "prerequisitos": [
+        "PD1-ELE"
       ],
       "min_credits": 0,
       "periodicidade": "ambos",
@@ -1476,9 +1517,10 @@ var CURRICULUM_DATA = {
       "etapa_sugerida": 10,
       "tipo": "obrigatoria",
       "prerequisitos": [
-        "ELE99001"
+        "ELE99001",
+        "PD1-ELE"
       ],
-      "min_credits": 180,
+      "min_credits": 0,
       "periodicidade": "ambos",
       "alternativeOf": null
     },
@@ -1491,7 +1533,7 @@ var CURRICULUM_DATA = {
       "etapa_sugerida": 10,
       "tipo": "eletiva",
       "prerequisitos": [],
-      "min_credits": 0,
+      "min_credits": 200,
       "periodicidade": "ambos",
       "alternativeOf": null
     },
@@ -1507,7 +1549,7 @@ var CURRICULUM_DATA = {
         "FIS01182",
         "MAT01354"
       ],
-      "min_credits": 0,
+      "min_credits": 135,
       "periodicidade": "ambos",
       "alternativeOf": null
     },
@@ -1609,7 +1651,7 @@ var CURRICULUM_DATA = {
       "etapa_sugerida": null,
       "tipo": "eletiva",
       "prerequisitos": [],
-      "min_credits": 0,
+      "min_credits": 60,
       "periodicidade": "ambos",
       "alternativeOf": null
     },
@@ -1637,7 +1679,7 @@ var CURRICULUM_DATA = {
       "etapa_sugerida": null,
       "tipo": "eletiva",
       "prerequisitos": [],
-      "min_credits": 0,
+      "min_credits": 120,
       "periodicidade": "ambos",
       "alternativeOf": null
     },
@@ -1955,22 +1997,6 @@ var CURRICULUM_DATA = {
         "ENG04434"
       ],
       "min_credits": 0,
-      "periodicidade": "ambos",
-      "alternativeOf": null
-    },
-    "ELE99004": {
-      "codigo": "ELE99004",
-      "nome": "Projeto de Diplomação II - ELE (pd2)",
-      "creditos": 10,
-      "carga_horaria": 150,
-      "horas_extensao": 0,
-      "etapa_sugerida": 10,
-      "tipo": "obrigatoria",
-      "prerequisitos": [
-        "ELE99001",
-        "ELE99003"
-      ],
-      "min_credits": 180,
       "periodicidade": "ambos",
       "alternativeOf": null
     }
