@@ -101,7 +101,7 @@
               <span class="planned-item" title="Duração total">Duração: <strong id="stat-max-sem">10 sem</strong></span>
             </div>
             <div class="planned-subrow">
-              <span class="planned-subitem" title="Créditos obrigatórios planejados na grade">Obrig: <strong id="stat-planned-obrig">0</strong>/<span id="stat-planned-obrig-target">210</span> cr</span>
+              <span class="planned-subitem" title="Créditos obrigatórios planejados na grade">Obrig: <strong id="stat-planned-obrig">0</strong>/<span id="stat-planned-obrig-target">246</span> cr</span>
               <span class="planned-subitem" title="Créditos eletivos planejados na grade">Elet: <strong id="stat-planned-ele">0</strong>/<span id="stat-planned-ele-target">20</span> cr</span>
             </div>
             <div class="stat-pill stat-dag-status" id="stat-dag" title="Integridade do grafo de pré-requisitos">
@@ -218,9 +218,9 @@
           <button id="btn-zoom-in" class="btn btn-secondary btn-zoom" title="Aumentar Zoom">+</button>
           <button id="btn-zoom-fit" class="btn btn-secondary btn-zoom" title="Ajustar Viewport">Fit</button>
         </div>
-        <div class="undo-redo-controls" style="display: grid; grid-template-columns: 1fr 1fr; gap: 6px; margin-top: 6px;">
-          <button type="button" id="btn-undo" class="btn btn-secondary control-btn" title="Desfazer (Ctrl+Z)" disabled style="padding: 6px 8px; font-size: 12px; font-weight: 600;">↶ Desfazer</button>
-          <button type="button" id="btn-redo" class="btn btn-secondary control-btn" title="Refazer (Ctrl+Y)" disabled style="padding: 6px 8px; font-size: 12px; font-weight: 600;">↷ Refazer</button>
+        <div class="undo-redo-controls">
+          <button type="button" id="btn-undo" class="btn btn-secondary control-btn" title="Desfazer (Ctrl+Z)" disabled>↶ Desfazer</button>
+          <button type="button" id="btn-redo" class="btn btn-secondary control-btn" title="Refazer (Ctrl+Y)" disabled>↷ Refazer</button>
         </div>
         <button id="btn-reset-default" class="btn btn-secondary btn-reset-full" title="Restaurar alocação padrão oficial da UFRGS">
           <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"></path><path d="M3 3v5h5"></path></svg>
@@ -292,18 +292,21 @@
     </div>
 
     <!-- GUIA DE ATALHOS / LEGENDA DE CORES -->
-    <div class="canvas-legend">
+    <div class="canvas-legend" id="canvas-legend">
       <div class="legend-header">
-        <span>Legenda & Atalhos</span>
+        <span>Legenda &amp; Atalhos</span>
+        <button type="button" class="legend-toggle-btn" id="btn-toggle-legend" aria-expanded="true" aria-controls="legend-body" title="Recolher ou expandir legenda">▾</button>
       </div>
-      <div class="legend-items">
-        <div class="legend-item"><span class="legend-color legend-upstream"></span> Pré-requisito (a montante)</div>
-        <div class="legend-item"><span class="legend-color legend-downstream"></span> Libera disciplina (a jusante)</div>
-        <div class="legend-item"><span class="legend-color legend-selected"></span> Disciplina Selecionada</div>
-        <div class="legend-item"><span class="legend-color legend-overflow"></span> Advertência 20+ Semestres</div>
-      </div>
-      <div class="legend-shortcuts">
-        <small><kbd>Space</kbd> + Arraste ou Botão Meio = Pan | Scroll = Zoom</small>
+      <div class="legend-body" id="legend-body">
+        <div class="legend-items">
+          <div class="legend-item"><span class="legend-color legend-upstream"></span> Pré-requisito (a montante)</div>
+          <div class="legend-item"><span class="legend-color legend-downstream"></span> Libera disciplina (a jusante)</div>
+          <div class="legend-item"><span class="legend-color legend-selected"></span> Disciplina Selecionada</div>
+          <div class="legend-item"><span class="legend-color legend-overflow"></span> Advertência 20+ Semestres</div>
+        </div>
+        <div class="legend-shortcuts">
+          <small><kbd>Space</kbd> + Arraste ou Botão Meio = Pan | Scroll = Zoom</small>
+        </div>
       </div>
     </div>
   </main>
@@ -313,7 +316,7 @@
     <div class="drawer-header">
       <div class="drawer-title-row">
         <h2>Banco de Disciplinas</h2>
-        <button id="btn-close-drawer" class="btn-icon" title="Fechar Drawer">&times;</button>
+        <button type="button" id="btn-close-drawer" class="btn-icon" aria-label="Fechar Banco de Disciplinas" title="Fechar Drawer">&times;</button>
       </div>
       <p class="drawer-subtitle">Disciplinas eletivas, complementares ou ainda não alocadas no organograma.</p>
       <div class="drawer-search">
@@ -335,7 +338,7 @@
           <span class="modal-code" id="modal-code">ENG10001</span>
           <h3 class="modal-title" id="modal-name">Circuitos Elétricos I - C</h3>
         </div>
-        <button class="btn-icon modal-close" id="modal-close">&times;</button>
+        <button type="button" class="btn-icon modal-close" id="modal-close" aria-label="Fechar janela">&times;</button>
       </div>
       <div class="modal-body">
         <div class="modal-badges" id="modal-badges"></div>
@@ -360,9 +363,13 @@
         </div>
       </div>
       <div class="modal-footer">
-        <button id="modal-btn-toggle-completed" class="btn btn-secondary">Marcar como Cursada</button>
-        <button id="modal-btn-unallocate" class="btn btn-secondary">Mover para Banco de Eletivas</button>
-        <button id="modal-btn-locate" class="btn btn-primary">Focar no Canvas</button>
+        <button type="button" id="modal-btn-toggle-completed" class="btn btn-secondary">Marcar como Cursada</button>
+        <div id="modal-allocate-box" class="modal-allocate-box hidden">
+          <select id="modal-allocate-select" class="custom-select" aria-label="Selecionar semestre para alocar"></select>
+          <button type="button" id="modal-btn-allocate" class="btn btn-primary">Alocar no Semestre</button>
+        </div>
+        <button type="button" id="modal-btn-unallocate" class="btn btn-secondary">Mover para Banco de Eletivas</button>
+        <button type="button" id="modal-btn-locate" class="btn btn-primary">Focar no Canvas</button>
       </div>
     </div>
   </div>
