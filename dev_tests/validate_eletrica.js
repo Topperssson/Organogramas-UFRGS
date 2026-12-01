@@ -98,6 +98,35 @@ const extraneous = files.filter(f => !allowedFiles.has(f));
 assert(extraneous.length === 0, `Pasta limpa sem resíduos (Extras: ${extraneous.join(', ') || 'Nenhum'})`);
 assert(files.length === allowedFiles.size, `Exatamente ${allowedFiles.size}/${allowedFiles.size} arquivos de produção presentes`);
 
+// TEST 5: Qualidade UTF-8, Grupos Alternativos e Interface HTML
+console.log('\n--- Teste 5: UTF-8, Grupos de Alternativas e Interface HTML ---');
+const jsonRaw = fs.readFileSync(path.join(distDir, 'curriculum_data.json'), 'utf-8');
+const jsDataRaw = fs.readFileSync(path.join(distDir, 'curriculum_data.js'), 'utf-8');
+const parsedData = JSON.parse(jsonRaw);
+const mojibakeRe = /[\uFFFD]|ï¿½/i;
+assert(!mojibakeRe.test(jsonRaw), 'curriculum_data.json sem caracteres corrompidos (mojibake)');
+assert(!mojibakeRe.test(jsDataRaw), 'curriculum_data.js sem caracteres corrompidos (mojibake)');
+
+const expectedGroups = [
+  ['FIS01181', 'FIS01080'],
+  ['ENG03055', 'ENG09044', 'MED05011'],
+  ['ENG03010', 'BIO11010', 'ENG09028']
+];
+expectedGroups.forEach(grp => {
+  const validGrp = grp.every(c => {
+    const d = parsedData.disciplinas[c];
+    return d && Array.isArray(d.alternativeGroup) && grp.every(m => d.alternativeGroup.includes(m));
+  });
+  assert(validGrp, `Grupo alternativo íntegro: ${grp.join(' / ')}`);
+});
+
+const orphanAlt = discCodes.filter(c => parsedData.disciplinas[c].tipo === 'Alternativa' && (!Array.isArray(parsedData.disciplinas[c].alternativeGroup) || parsedData.disciplinas[c].alternativeGroup.length < 2));
+assert(orphanAlt.length === 0, `Nenhuma alternativa órfã sem grupo (encontradas: ${orphanAlt.length})`);
+
+const htmlRaw = fs.readFileSync(path.join(distDir, 'organograma.html'), 'utf-8');
+assert(htmlRaw.includes('id="btn-toggle-legend"'), 'Legenda recolhível configurada em organograma.html');
+assert(!htmlRaw.includes('id="stat-planned-obrig-target">210<'), 'Meta obrigatória atualizada (246 cr, sem placeholder 210)');
+
 console.log('\n========================================================================');
 if (failures === 0) {
   console.log('✅ ENGENHARIA ELÉTRICA: 100% VALIDADA E PRONTA PARA PRODUÇÃO!');
