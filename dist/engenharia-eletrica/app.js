@@ -400,10 +400,54 @@
     return Math.min(3, Math.max(1, id));
   }
 
-  /** Resolve a escolha ativa de um par de alternativas exclusivas (retorna 'obrigatoria'/'eletiva' ou null). */
+  /** Retorna o grupo ordenado de disciplinas mutuamente exclusivas para um código. */
+  function getAlternativeGroup(code) {
+    const c = state.courses[code];
+    if (!c) return null;
+    if (Array.isArray(c.alternativeGroup) && c.alternativeGroup.length > 1) {
+      return [...c.alternativeGroup].sort();
+    }
+    if (c.alternativeOf && state.courses[c.alternativeOf]) {
+      return [code, c.alternativeOf].sort();
+    }
+    return null;
+  }
+
+  /** Retorna os pré-requisitos efetivos, colapsando membros de um mesmo grupo alternativo. */
+  function getEffectivePrereqs(code, allocs = state.allocations) {
+    const raw = state.prereqMap[code] || [];
+    const seenGroups = new Set();
+    const effective = [];
+    for (const pCode of raw) {
+      const grp = getAlternativeGroup(pCode);
+      if (!grp) {
+        effective.push(pCode);
+        continue;
+      }
+      const key = grp.join('|');
+      if (seenGroups.has(key)) continue;
+      seenGroups.add(key);
+      const activeMember = grp.find(m => allocs[m] && allocs[m].semester !== null) ||
+        grp.find(m => state.altChoice[key] === m) ||
+        pCode;
+      effective.push(activeMember);
+    }
+    return effective;
+  }
+
+  /** Normaliza texto para busca insensível a acentos e maiúsculas/minúsculas. */
+  function normalizeSearchText(str) {
+    return String(str || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
+  }
+
+  /** Resolve a escolha ativa de um grupo de alternativas exclusivas (retorna 'obrigatoria'/'eletiva' ou null). */
   function resolveAlternativeType(code, course, altChoice) {
-    if (!course || !course.alternativeOf) return null;
-    const chosen = altChoice[[code, course.alternativeOf].sort().join('|')];
+    if (!course) return null;
+    const grp = Array.isArray(course.alternativeGroup) && course.alternativeGroup.length > 1
+      ? [...course.alternativeGroup].sort()
+      : (course.alternativeOf ? [code, course.alternativeOf].sort() : null);
+    if (!grp) return null;
+    const chosen = altChoice ? altChoice[grp.join('|')] : null;
     if (!chosen) return null;
     return chosen === code ? 'obrigatoria' : 'eletiva';
   }
@@ -411,7 +455,11 @@
   function getCourseTypeInFdc(courseCode, fdcId) {
     const c = state.courses[courseCode];
     if (!c) return 'inexistente';
-    return c.tipo || c.tipo_padrao || (c.etapa_sugerida ? 'obrigatoria' : 'eletiva');
+    const altType = resolveAlternativeType(courseCode, c, state.altChoice);
+    if (altType) return altType;
+    const raw = c.tipo || c.tipo_padrao;
+    if (raw === 'Alternativa') return 'eletiva';
+    return raw || (c.etapa_sugerida ? 'obrigatoria' : 'eletiva');
   }
 
   function getCourseStageInFdc(courseCode, fdcId) {
@@ -425,23 +473,47 @@
   }
 
   /**
-   * Promove 'code' a Obrigatoria e rebaixa sua alternativa exclusiva a Eletiva (Banco de Eletivas).
-   * Se a alternativa ja foi cursada, permanece na grade contabilizada como Eletiva.
+   * Promove 'code' a Obrigatória e rebaixa as demais alternativas do grupo a Eletiva (Banco de Eletivas).
+   * Se alguma alternativa já foi cursada, permanece na grade contabilizada como Eletiva.
    */
   function swapAlternative(code, targetSemester = null, triggerNotify = true) {
-    pushHistoryState();
     const course = state.courses[code];
-    const otherCode = course && course.alternativeOf;
-    if (!otherCode || !state.courses[otherCode]) return false;
-    const other = state.allocations[otherCode];
-    const target = targetSemester || (other && other.semester) || getCourseStageInFdc(code, state.currentFdc) || course.etapa_sugerida || 5;
-    state.altChoice[[code, otherCode].sort().join('|')] = code;
-    if (other && other.semester !== null && !other.completed) {
-      other.previousSemester = other.semester;
-      moveCourse(otherCode, null, false);
-    }
+    const grp = getAlternativeGroup(code);
+    if (!course || !grp) return false;
+    pushHistoryState();
+
+    const groupKey = grp.join('|');
+    const others = grp.filter(m => m !== code);
+    let inheritedSemester = null;
+    const demotedCodes = [];
+
+    others.forEach(otherCode => {
+      const otherAlloc = state.allocations[otherCode];
+      if (otherAlloc && otherAlloc.semester !== null) {
+        if (inheritedSemester === null) inheritedSemester = otherAlloc.semester;
+        if (!otherAlloc.completed) {
+          otherAlloc.previousSemester = otherAlloc.semester;
+          otherAlloc.semester = null;
+          otherAlloc.hasOverflow = false;
+          demotedCodes.push(otherCode);
+        }
+      }
+    });
+
+    const target = targetSemester || inheritedSemester || getCourseStageInFdc(code, state.currentFdc) || course.etapa_sugerida || 5;
+    state.altChoice[groupKey] = code;
     moveCourse(code, target, false);
-    if (triggerNotify) showToast(`${code} agora é Obrigatória; ${otherCode} passou a Eletiva.`, 'info');
+    revalidateAllCascades();
+    updateDynamicColumnVisibility();
+    renderAllCards();
+    updateDashboardMetrics();
+    scheduleConnectionRedraw();
+    saveToLocalStorage(false);
+
+    if (triggerNotify) {
+      const demotedText = demotedCodes.length > 0 ? `${demotedCodes.join(', ')} movida(s) para o Banco.` : 'Demais opções mantidas como Eletiva.';
+      showToast(`${code} agora é Obrigatória. ${demotedText}`, 'info');
+    }
     return true;
   }
 
@@ -620,7 +692,7 @@
     if (isNaN(targetSemester) || targetSemester < 1) targetSemester = 1;
 
     // 1. Validação a montante: Alvo não pode ser <= semestre de nenhum pré-requisito alocado
-    const prereqs = state.prereqMap[courseCode] || [];
+    const prereqs = getEffectivePrereqs(courseCode);
     let maxPrereqSem = 0;
     let limitingPrereq = null;
 
@@ -766,7 +838,7 @@
         if (!alloc || alloc.semester === null) return;
 
         // 1. Pré-requisitos
-        const prereqs = state.prereqMap[code] || [];
+        const prereqs = getEffectivePrereqs(code);
         let minSem = 1;
         prereqs.forEach(p => {
           const pAlloc = state.allocations[p];
@@ -859,7 +931,7 @@
 
       if (alloc.semester !== null && !alloc.completed) {
         // Pré-requisitos
-        const prereqs = state.prereqMap[code] || [];
+        const prereqs = getEffectivePrereqs(code);
         prereqs.forEach(pCode => {
           const pAlloc = state.allocations[pCode];
           if (pAlloc && pAlloc.semester !== null && !pAlloc.completed) {
@@ -1211,7 +1283,9 @@
     const card = document.createElement('div');
     card.className = 'course-card';
     card.dataset.code = code;
-    card.draggable = true;
+    card.tabIndex = 0;
+    card.setAttribute('role', 'button');
+    card.setAttribute('aria-label', `${code} — ${course.nome} (${course.creditos} créditos)`);
 
     const tipoAtual = getCourseTypeInCurrentFdc(code);
     const isCompleted = alloc.completed;
@@ -1265,23 +1339,45 @@
     const minCreds = course.min_credits || 0;
     if (minCreds > 0) {
       const accum = alloc.semester ? calculateAccumulatedCredits(alloc.semester) : 0;
-      if (alloc.semester && accum < minCreds) {
+      if (alloc.semester && !isCompleted && accum < minCreds) {
         card.classList.add('card-credit-warning');
         creditBadgeHtml = `<span class="badge badge-credit-req badge-credit-warning" title="Requer ${minCreds} créditos acumulados em semestres anteriores (Atual: ${accum} cr)">🔒 Requer ${minCreds} cr; Atual: ${accum}</span>`;
+      } else if (alloc.semester && (isCompleted || accum >= minCreds)) {
+        creditBadgeHtml = `<span class="badge badge-credit-req badge-credit-ok" title="Requisito de ${minCreds} cr satisfeito (${accum} cr acumulados)">✓ Mín. ${minCreds} cr</span>`;
       } else {
         creditBadgeHtml = `<span class="badge badge-credit-req" title="Requisito de créditos acumulados: mínimo de ${minCreds} cr">🔒 Mín. ${minCreds} cr</span>`;
       }
     }
 
-    const prereqCount = (course.prerequisitos || []).length;
+    const prereqCount = getEffectivePrereqs(code).length;
     const prereqLabel = prereqCount > 0 ? `${prereqCount} pré-req${prereqCount > 1 ? 's' : ''}` : 'Sem pré-req';
 
-    const isAlternative = Boolean(course.is_alternative || course.alternativeOf);
-    const altCourse = course.alternativeOf ? state.courses[course.alternativeOf] : null;
+    const altGroup = getAlternativeGroup(code);
+    const isAlternative = Boolean(course.is_alternative || altGroup);
+    const nextAltCode = altGroup
+      ? altGroup[(altGroup.indexOf(code) + 1) % altGroup.length]
+      : (course.alternativeOf || null);
+    const nextAltCourse = nextAltCode ? state.courses[nextAltCode] : null;
     const altBadgeHtml = isAlternative ? `<span class="badge badge-alternative" title="Disciplina com opção alternativa no currículo">ALTERNATIVA</span>` : '';
-    const altSwapHtml = altCourse
-      ? `<button type="button" class="card-swap-alt" title="Alternar com ${altCourse.nome} (exclusão mútua)">⇄ Alternar disciplina</button>`
+    const altSwapHtml = (nextAltCourse && alloc.semester !== null)
+      ? `<button type="button" class="card-swap-alt" title="Alternar com ${nextAltCode} — ${nextAltCourse.nome} (exclusão mútua)">⇄ Alternar (${nextAltCode})</button>`
       : '';
+
+    let quickAllocHtml = '';
+    if (alloc.semester === null) {
+      const maxCols = Math.max(10, state.visibleColumnsCount || 10);
+      const defaultTarget = course.etapa_sugerida && course.etapa_sugerida >= 1 ? course.etapa_sugerida : 1;
+      const opts = Array.from({ length: maxCols }, (_, idx) => {
+        const s = idx + 1;
+        return `<option value="${s}" ${s === defaultTarget ? 'selected' : ''}>${getColumnTitle(s)}</option>`;
+      }).join('');
+      quickAllocHtml = `
+        <div class="card-quick-alloc">
+          <select class="quick-alloc-select" aria-label="Selecionar semestre para alocar ${code}">${opts}</select>
+          <button type="button" class="quick-alloc-btn" title="Alocar ${code} no semestre escolhido">+ Alocar</button>
+        </div>
+      `;
+    }
 
     card.innerHTML = `
       <div class="card-header">
@@ -1289,7 +1385,7 @@
           <span class="card-code">${code}</span>
           ${origStageBadgeHtml}
         </div>
-        <button class="card-toggle-complete" title="${isCompleted ? 'Desmarcar aprovação' : 'Marcar como Cursada/Aprovada'}">
+        <button type="button" class="card-toggle-complete" aria-label="${isCompleted ? 'Desmarcar aprovação' : 'Marcar como Cursada/Aprovada'}" title="${isCompleted ? 'Desmarcar aprovação' : 'Marcar como Cursada/Aprovada'}">
           ${isCompleted ? '✓' : ''}
         </button>
       </div>
@@ -1308,15 +1404,33 @@
         </div>
       </div>
       ${altSwapHtml}
+      ${quickAllocHtml}
     `;
 
     const btnSwapAlt = card.querySelector('.card-swap-alt');
-    if (btnSwapAlt) {
+    if (btnSwapAlt && nextAltCode) {
       btnSwapAlt.addEventListener('click', (e) => {
         e.stopPropagation();
-        swapAlternative(course.alternativeOf);
+        swapAlternative(nextAltCode);
       });
       btnSwapAlt.addEventListener('mousedown', (e) => e.stopPropagation());
+    }
+
+    const quickAllocBox = card.querySelector('.card-quick-alloc');
+    if (quickAllocBox) {
+      const sel = quickAllocBox.querySelector('.quick-alloc-select');
+      const btn = quickAllocBox.querySelector('.quick-alloc-btn');
+      quickAllocBox.addEventListener('click', (e) => e.stopPropagation());
+      quickAllocBox.addEventListener('mousedown', (e) => e.stopPropagation());
+      if (btn && sel) {
+        btn.addEventListener('click', (e) => {
+          e.stopPropagation();
+          const targetSem = parseInt(sel.value, 10);
+          if (!isNaN(targetSem)) {
+            moveCourse(code, targetSem, true);
+          }
+        });
+      }
     }
 
     // Eventos de Drag & Drop
@@ -1367,6 +1481,15 @@
       openCourseModal(code);
     });
 
+    card.addEventListener('keydown', (e) => {
+      if ((e.key === 'Enter' || e.key === ' ') && e.target === card) {
+        e.preventDefault();
+        state.selectedCourse = code;
+        highlightConnectedNodes(code);
+        openCourseModal(code);
+      }
+    });
+
     return card;
   }
 
@@ -1405,16 +1528,13 @@
 
       const code = e.dataTransfer.getData('text/plain') || state.draggedCourseCode;
       if (code) {
-        const dropped = state.courses[code];
+        const grp = getAlternativeGroup(code);
         const inBank = state.allocations[code] && state.allocations[code].semester === null;
-        if (dropped && dropped.alternativeOf && semester !== null && inBank) {
-          const altCode = dropped.alternativeOf;
-          const altAlloc = state.allocations[altCode];
-          // Se soltou exatamente no mesmo semestre da alternativa não concluída, substitui
-          if (altAlloc && altAlloc.semester === semester && !altAlloc.completed) {
+        if (grp && semester !== null && inBank) {
+          const sameSemOther = grp.find(m => m !== code && state.allocations[m]?.semester === semester && !state.allocations[m]?.completed);
+          if (sameSemOther) {
             swapAlternative(code, semester, true);
           } else {
-            // Caso contrário, aloca no semestre selecionado mantendo ambas no board (uma obrigatória e outra eletiva)
             moveCourse(code, semester, true);
           }
         } else {
@@ -1488,7 +1608,7 @@
       const destCard = dom.canvas.querySelector(`.course-card[data-code="${destCode}"]`);
       if (!destCard) return;
 
-      const prereqs = state.prereqMap[destCode] || [];
+      const prereqs = getEffectivePrereqs(destCode);
       prereqs.forEach(srcCode => {
         const srcAlloc = state.allocations[srcCode];
         if (!srcAlloc || srcAlloc.semester === null) return;
@@ -1535,7 +1655,7 @@
     const queue = [startCode];
     while (queue.length > 0) {
       const code = queue.shift();
-      const prereqs = state.prereqMap[code] || [];
+      const prereqs = getEffectivePrereqs(code);
       prereqs.forEach(p => {
         if (!ancestors.has(p)) {
           ancestors.add(p);
@@ -1566,7 +1686,7 @@
     const upstream = getUpstreamAncestors(targetCode);
     const downstream = getDownstreamDescendants(targetCode);
 
-    document.querySelectorAll('.course-card').forEach(card => {
+    dom.grid.querySelectorAll('.course-card').forEach(card => {
       const code = card.dataset.code;
       card.classList.remove('highlight-upstream', 'highlight-downstream', 'dimmed', 'selected-card');
 
@@ -1586,9 +1706,11 @@
 
   function clearHighlights() {
     state.selectedCourse = null;
-    document.querySelectorAll('.course-card').forEach(card => {
-      card.classList.remove('highlight-upstream', 'highlight-downstream', 'dimmed', 'selected-card');
-    });
+    if (dom.grid) {
+      dom.grid.querySelectorAll('.course-card').forEach(card => {
+        card.classList.remove('highlight-upstream', 'highlight-downstream', 'dimmed', 'selected-card');
+      });
+    }
     scheduleConnectionRedraw();
   }
 
@@ -1621,9 +1743,38 @@
   }
 
   function fitBoardToView() {
-    state.panX = 30;
-    state.panY = 20;
-    state.scale = 0.85;
+    if (!dom.viewport || !dom.grid) return;
+    const vw = dom.viewport.clientWidth;
+    const vh = dom.viewport.clientHeight;
+    const visibleCols = Array.from(dom.grid.querySelectorAll('.semester-column')).filter(c => c.style.display !== 'none');
+    if (visibleCols.length === 0) {
+      state.panX = 24;
+      state.panY = 20;
+      state.scale = 1.0;
+      dom.btnZoomReset.textContent = '100%';
+      applyCanvasTransform();
+      return;
+    }
+
+    let maxRight = 0;
+    let maxBottom = 0;
+    visibleCols.forEach(col => {
+      const r = col.offsetLeft + col.offsetWidth;
+      const b = col.offsetTop + col.offsetHeight;
+      if (r > maxRight) maxRight = r;
+      if (b > maxBottom) maxBottom = b;
+    });
+
+    const contentW = Math.max(maxRight, 300);
+    const contentH = Math.max(maxBottom, 300);
+    const pad = 32;
+    const scaleX = (vw - pad * 2) / contentW;
+    const scaleY = (vh - pad * 2) / contentH;
+    const targetScale = Math.min(Math.max(Math.min(scaleX, scaleY), 0.25), 1.0);
+
+    state.scale = targetScale;
+    state.panX = Math.max(16, Math.round((vw - contentW * targetScale) / 2));
+    state.panY = 18;
     dom.btnZoomReset.textContent = `${Math.round(state.scale * 100)}%`;
     applyCanvasTransform();
   }
@@ -1753,7 +1904,7 @@
   // BUSCA E FILTRAGEM
   // =========================================================================
   function applySearchAndFilter() {
-    const q = state.searchQuery.trim().toLowerCase();
+    const q = normalizeSearchText(state.searchQuery.trim());
     const filter = state.filter;
 
     document.querySelectorAll('.course-card').forEach(card => {
@@ -1764,7 +1915,7 @@
 
       let matchesSearch = true;
       if (q) {
-        matchesSearch = code.toLowerCase().includes(q) || (course && course.nome.toLowerCase().includes(q));
+        matchesSearch = normalizeSearchText(code).includes(q) || (course && normalizeSearchText(course.nome).includes(q));
       }
 
       let matchesFilter = true;
@@ -1878,7 +2029,7 @@
 
     // Pré-requisitos chips
     dom.modalPrereqs.innerHTML = '';
-    const prereqs = state.prereqMap[code] || [];
+    const prereqs = getEffectivePrereqs(code);
     if (prereqs.length === 0) {
       dom.modalPrereqs.innerHTML = '<span class="text-muted" style="font-size:11px">Nenhum pré-requisito necessário.</span>';
     } else {
@@ -1920,6 +2071,34 @@
       toggleCourseCompletion(code);
       openCourseModal(code);
     };
+
+    const modalAllocateBox = document.getElementById('modal-allocate-box');
+    const modalAllocateSelect = document.getElementById('modal-allocate-select');
+    const modalBtnAllocate = document.getElementById('modal-btn-allocate');
+    const isUnallocated = !alloc || alloc.semester === null;
+
+    if (isUnallocated) {
+      dom.modalBtnUnallocate.classList.add('hidden');
+      dom.modalBtnLocate.classList.add('hidden');
+      if (modalAllocateBox && modalAllocateSelect && modalBtnAllocate) {
+        const maxCols = Math.max(10, state.visibleColumnsCount || 10);
+        const defSem = course.etapa_sugerida && course.etapa_sugerida >= 1 ? course.etapa_sugerida : 1;
+        modalAllocateSelect.innerHTML = Array.from({ length: maxCols }, (_, i) => {
+          const s = i + 1;
+          return `<option value="${s}" ${s === defSem ? 'selected' : ''}>${getColumnTitle(s)}</option>`;
+        }).join('');
+        modalAllocateBox.classList.remove('hidden');
+        modalBtnAllocate.onclick = () => {
+          const sem = parseInt(modalAllocateSelect.value, 10) || 1;
+          moveCourse(code, sem, true);
+          dom.modalOverlay.classList.add('hidden');
+        };
+      }
+    } else {
+      dom.modalBtnUnallocate.classList.remove('hidden');
+      dom.modalBtnLocate.classList.remove('hidden');
+      if (modalAllocateBox) modalAllocateBox.classList.add('hidden');
+    }
 
     dom.modalBtnUnallocate.onclick = () => {
       moveCourse(code, null, true);
@@ -1981,36 +2160,22 @@
         });
         return { handle, fileName: suggestedName };
       } catch (err) {
-        if (err.name === 'AbortError') {
+        if (err && err.name === 'AbortError') {
           return null; // Usuário cancelou a escolha do arquivo
         }
-        console.warn('showSaveFilePicker prévio falhou, usando prompt/fallback:', err);
+        console.warn('showSaveFilePicker prévio falhou, usando download direto:', err);
       }
     }
 
-    // Fallback compatível via prompt
-    let fileName = suggestedName;
-    if (typeof window !== 'undefined' && typeof window.prompt === 'function') {
-      const userInput = window.prompt('Digite o nome do arquivo para salvar:', suggestedName);
-      if (userInput === null) {
-        return null;
-      }
-      const trimmed = userInput.trim();
-      if (trimmed) {
-        fileName = trimmed.toLowerCase().endsWith(extension.toLowerCase()) ? trimmed : `${trimmed}${extension}`;
-      }
-    }
-
-    return { handle: null, fileName };
+    return { handle: null, fileName: suggestedName };
   }
 
   /**
    * Salva um arquivo permitindo ao usuário escolher a pasta e o nome via File System Access API
-   * com fallback transparente para window.prompt e download via âncora DOM.
-   * Se prePickedTarget for fornecido, grava diretamente no handle/arquivo já selecionado.
+   * com fallback transparente para download via âncora DOM.
    */
   async function saveFileWithDialog(blob, suggestedName, description, mimeType, extension, prePickedTarget = null) {
-    // 1. Se recebemos um destino pré-selecionado (para evitar bloqueio de user activation)
+    // 1. Se recebemos um destino pré-selecionado
     if (prePickedTarget) {
       if (prePickedTarget.handle) {
         try {
@@ -2035,7 +2200,7 @@
       }
     }
 
-    // 2. Fluxo direto tradicional (ex.: exportStateToJson ou chamadas diretas)
+    // 2. Fluxo direto
     if (typeof window !== 'undefined' && 'showSaveFilePicker' in window) {
       try {
         const handle = await window.showSaveFilePicker({
@@ -2050,25 +2215,10 @@
         await writable.close();
         return true;
       } catch (err) {
-        if (err.name === 'AbortError') {
-          // Usuário cancelou a janela de escolha de pasta/arquivo
+        if (err && err.name === 'AbortError') {
           return false;
         }
-        console.warn('showSaveFilePicker falhou, tentando fallback:', err);
-      }
-    }
-
-    // Fallback compatível via prompt
-    let fileName = suggestedName;
-    if (typeof window !== 'undefined' && typeof window.prompt === 'function') {
-      const userInput = window.prompt('Digite o nome do arquivo para salvar:', suggestedName);
-      if (userInput === null) {
-        // Usuário cancelou o prompt
-        return false;
-      }
-      const trimmed = userInput.trim();
-      if (trimmed) {
-        fileName = trimmed.toLowerCase().endsWith(extension.toLowerCase()) ? trimmed : `${trimmed}${extension}`;
+        console.warn('showSaveFilePicker falhou, usando download direto:', err);
       }
     }
 
@@ -2076,7 +2226,7 @@
       const url = URL.createObjectURL(blob);
       const a = document.createElement('a');
       a.href = url;
-      a.download = fileName;
+      a.download = suggestedName;
       document.body.appendChild(a);
       a.click();
       document.body.removeChild(a);
@@ -2824,7 +2974,10 @@
   // TOAST NOTIFICATIONS
   // =========================================================================
   function showToast(message, type = 'info') {
-    if (!isBrowser) return;
+    if (!isBrowser || !dom.toastContainer) return;
+    while (dom.toastContainer.children.length >= 3) {
+      dom.toastContainer.firstElementChild.remove();
+    }
     const toast = document.createElement('div');
     toast.className = `toast toast-${type}`;
     toast.textContent = message;
@@ -2882,11 +3035,13 @@
       });
     }
 
-    // 1. Busca
+    // 1. Busca (com debounce para evitar thrashing de DOM)
+    let searchDebounceTimer = null;
     dom.courseSearch.addEventListener('input', (e) => {
       state.searchQuery = e.target.value;
       dom.searchClear.classList.toggle('hidden', !state.searchQuery);
-      applySearchAndFilter();
+      clearTimeout(searchDebounceTimer);
+      searchDebounceTimer = setTimeout(() => applySearchAndFilter(), 100);
     });
 
     dom.searchClear.addEventListener('click', () => {
@@ -2946,7 +3101,11 @@
         updateDynamicColumnVisibility();
         renderAllCards();
         updateDashboardMetrics();
-        scheduleConnectionRedraw();
+        state.panX = 24;
+        state.panY = 20;
+        state.scale = 1.0;
+        if (dom.btnZoomReset) dom.btnZoomReset.textContent = '100%';
+        applyCanvasTransform();
         saveToLocalStorage(false);
         showToast('Grade restaurada para o padrão oficial.', 'info');
       }
@@ -2976,6 +3135,13 @@
     dom.btnToggleDrawer.addEventListener('click', () => {
       state.drawerOpen = !state.drawerOpen;
       dom.drawer.classList.toggle('open', state.drawerOpen);
+      if (state.drawerOpen && window.innerWidth < 1150 && !state.sidebarCollapsed) {
+        state.sidebarCollapsed = true;
+        if (dom.leftSidebar) dom.leftSidebar.classList.add('collapsed');
+        if (dom.sidebarToggleIcon) dom.sidebarToggleIcon.textContent = '▶';
+        if (dom.btnToggleSidebar) dom.btnToggleSidebar.title = 'Expandir Menu Lateral';
+        scheduleConnectionRedraw();
+      }
     });
 
     dom.btnCloseDrawer.addEventListener('click', () => {
@@ -2984,14 +3150,28 @@
     });
 
     dom.drawerSearchInput.addEventListener('input', (e) => {
-      const q = e.target.value.toLowerCase();
+      const q = normalizeSearchText(e.target.value.trim());
       dom.drawerCardsList.querySelectorAll('.course-card').forEach(card => {
         const code = card.dataset.code;
         const c = state.courses[code];
-        const match = code.toLowerCase().includes(q) || (c && c.nome.toLowerCase().includes(q));
+        const match = !q || normalizeSearchText(code).includes(q) || (c && normalizeSearchText(c.nome).includes(q));
         card.style.display = match ? '' : 'none';
       });
     });
+
+    // 6.1 Legenda recolhível
+    const legendEl = document.getElementById('canvas-legend');
+    const btnToggleLegend = document.getElementById('btn-toggle-legend');
+    if (legendEl && btnToggleLegend) {
+      if (window.innerWidth < 1200) {
+        legendEl.classList.add('collapsed');
+        btnToggleLegend.setAttribute('aria-expanded', 'false');
+      }
+      btnToggleLegend.addEventListener('click', () => {
+        const isCollapsed = legendEl.classList.toggle('collapsed');
+        btnToggleLegend.setAttribute('aria-expanded', String(!isCollapsed));
+      });
+    }
 
     // 7. Modal close
     dom.modalClose.addEventListener('click', () => dom.modalOverlay.classList.add('hidden'));
@@ -3009,6 +3189,10 @@
       if (e.key === 'Escape') {
         clearHighlights();
         dom.modalOverlay.classList.add('hidden');
+        if (state.drawerOpen) {
+          state.drawerOpen = false;
+          dom.drawer.classList.remove('open');
+        }
       }
     });
 
@@ -3021,10 +3205,22 @@
       }
     });
 
+    state.didPan = false;
+    state.suppressNextClick = false;
+
+    dom.viewport.addEventListener('click', (e) => {
+      if (state.suppressNextClick) {
+        state.suppressNextClick = false;
+        e.stopPropagation();
+        e.preventDefault();
+      }
+    }, true);
+
     dom.viewport.addEventListener('mousedown', (e) => {
       if (e.button === 1 || (state.isSpacePressed && e.button === 0)) {
         e.preventDefault();
         state.isPanning = true;
+        state.didPan = false;
         state.startMouseX = e.clientX;
         state.startMouseY = e.clientY;
         state.startPanX = state.panX;
@@ -3039,6 +3235,9 @@
       if (!state.isPanning) return;
       const dx = e.clientX - state.startMouseX;
       const dy = e.clientY - state.startMouseY;
+      if (!state.didPan && Math.hypot(dx, dy) > 4) {
+        state.didPan = true;
+      }
       state.panX = state.startPanX + dx;
       state.panY = state.startPanY + dy;
       applyCanvasTransform();
@@ -3047,6 +3246,11 @@
     window.addEventListener('mouseup', () => {
       if (state.isPanning) {
         state.isPanning = false;
+        if (state.didPan) {
+          state.suppressNextClick = true;
+          setTimeout(() => { state.suppressNextClick = false; }, 0);
+        }
+        state.didPan = false;
         dom.viewport.classList.remove('is-panning-active');
         if (!state.isSpacePressed) {
           dom.viewport.classList.remove('is-panning');
