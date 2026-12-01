@@ -87,7 +87,7 @@ var CURRICULUM_DATA = {
     },
     "MAT01355": {
       "codigo": "MAT01355",
-      "nome": "Ï¿½lgebra Linear I - A",
+      "nome": "Álgebra Linear I - A",
       "creditos": 4,
       "carga_horaria": 60,
       "horas_extensao": 0,
