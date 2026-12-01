@@ -127,6 +127,16 @@ const htmlRaw = fs.readFileSync(path.join(distDir, 'organograma.html'), 'utf-8')
 assert(htmlRaw.includes('id="btn-toggle-legend"'), 'Legenda recolhível configurada em organograma.html');
 assert(!htmlRaw.includes('id="stat-planned-obrig-target">210<'), 'Meta obrigatória atualizada (246 cr, sem placeholder 210)');
 
+// TEST 6: Conformidade com o Currículo Oficial UFRGS (curriculo=212)
+console.log('\n--- Teste 6: Conformidade com Currículo Oficial UFRGS (curriculo=212) ---');
+const d = parsedData.disciplinas;
+assert(!d['ELE99004'], 'ELE99004 inexistente removida do catálogo');
+assert(!!d['ESTAGIO-ELE'] && !!d['PD1-ELE'] && !!d['PD2-ELE'], 'Atividades obrigatórias ESTAGIO-ELE, PD1-ELE e PD2-ELE presentes');
+assert(d['ELE99003'] && d['ELE99003'].creditos === 10 && d['ELE99003'].horas_extensao === 120 && d['ELE99003'].min_credits === 110, 'ELE99003 com 10 cr, 120h extensão e min_credits 110');
+assert(d['ELE99001'] && d['ELE99001'].min_credits === 188 && d['ELE99001'].horas_extensao === 120, 'ELE99001 com min_credits 188 e 120h extensão');
+assert(d['INF01202']?.min_credits === 12 && d['ENG04074']?.min_credits === 40 && d['ADM01135']?.min_credits === 123 && d['ECO02254']?.min_credits === 135 && d['ENG04471']?.min_credits === 200 && d['ENG04463']?.min_credits === 200, 'Barreiras oficiais de créditos mínimos (12, 40, 123, 135, 200) conferidas');
+assert(d['MAT02219']?.etapa_sugerida === 6 && d['ENG04460']?.etapa_sugerida === 7 && d['ENG04444']?.etapa_sugerida === 8, 'Etapas recomendadas oficiais (MAT02219=6, ENG04460=7, ENG04444=8) conferidas');
+
 console.log('\n========================================================================');
 if (failures === 0) {
   console.log('✅ ENGENHARIA ELÉTRICA: 100% VALIDADA E PRONTA PARA PRODUÇÃO!');
