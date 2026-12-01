@@ -2007,7 +2007,7 @@
     dom.modalName.textContent = course.nome;
     dom.modalCredits.textContent = `${course.creditos} cr`;
     dom.modalCh.textContent = `${course.carga_horaria}h`;
-    dom.modalChe.textContent = `${course.carga_horaria_extensao || 0}h`;
+    dom.modalChe.textContent = `${course.horas_extensao || course.carga_horaria_extensao || 0}h`;
     dom.modalEtapa.textContent = course.etapa_sugerida ? `${course.etapa_sugerida}ª Etapa` : 'Sem Etapa Sugerida';
     dom.modalCurrentSem.textContent = alloc?.semester ? getColumnTitle(alloc.semester) : 'No Banco de Eletivas';
     
