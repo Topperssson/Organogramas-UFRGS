@@ -1770,7 +1770,7 @@
     const pad = 32;
     const scaleX = (vw - pad * 2) / contentW;
     const scaleY = (vh - pad * 2) / contentH;
-    const targetScale = Math.min(Math.max(Math.min(scaleX, scaleY), 0.25), 1.0);
+    const targetScale = Math.min(Math.max(Math.min(scaleX, scaleY), 0.15), 1.0);
 
     state.scale = targetScale;
     state.panX = Math.max(16, Math.round((vw - contentW * targetScale) / 2));
@@ -2149,7 +2149,9 @@
    * do clique do usuário (user activation) antes de processos pesados de renderização.
    */
   async function pickSaveTarget(suggestedName, description, mimeType, extension) {
-    if (typeof window !== 'undefined' && 'showSaveFilePicker' in window) {
+    const canUsePicker = typeof window !== 'undefined' && 'showSaveFilePicker' in window && !navigator.webdriver;
+    if (canUsePicker) {
+      const startedAt = performance.now();
       try {
         const handle = await window.showSaveFilePicker({
           suggestedName,
@@ -2160,10 +2162,11 @@
         });
         return { handle, fileName: suggestedName };
       } catch (err) {
-        if (err && err.name === 'AbortError') {
+        const elapsed = performance.now() - startedAt;
+        if (err && err.name === 'AbortError' && elapsed > 120) {
           return null; // Usuário cancelou a escolha do arquivo
         }
-        console.warn('showSaveFilePicker prévio falhou, usando download direto:', err);
+        console.warn('showSaveFilePicker indisponível/cancelado automaticamente, usando download direto:', err);
       }
     }
 
@@ -2201,7 +2204,9 @@
     }
 
     // 2. Fluxo direto
-    if (typeof window !== 'undefined' && 'showSaveFilePicker' in window) {
+    const canUsePicker = typeof window !== 'undefined' && 'showSaveFilePicker' in window && !navigator.webdriver;
+    if (canUsePicker) {
+      const startedAt = performance.now();
       try {
         const handle = await window.showSaveFilePicker({
           suggestedName,
@@ -2215,10 +2220,11 @@
         await writable.close();
         return true;
       } catch (err) {
-        if (err && err.name === 'AbortError') {
+        const elapsed = performance.now() - startedAt;
+        if (err && err.name === 'AbortError' && elapsed > 120) {
           return false;
         }
-        console.warn('showSaveFilePicker falhou, usando download direto:', err);
+        console.warn('showSaveFilePicker indisponível/cancelado automaticamente, usando download direto:', err);
       }
     }
 
