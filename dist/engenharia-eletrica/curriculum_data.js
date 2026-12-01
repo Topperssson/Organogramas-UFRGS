@@ -22,7 +22,7 @@ var CURRICULUM_DATA = {
   "disciplinas": {
     "ENG04079": {
       "codigo": "ENG04079",
-      "nome": "Aprendizagem Autï¿½noma I",
+      "nome": "Aprendizagem Autônoma I",
       "creditos": 4,
       "carga_horaria": 60,
       "horas_extensao": 0,
@@ -35,7 +35,7 @@ var CURRICULUM_DATA = {
     },
     "MAT01353": {
       "codigo": "MAT01353",
-      "nome": "Cï¿½lculo E Geometria Analï¿½tica I - A",
+      "nome": "Cálculo e Geometria Analítica I - A",
       "creditos": 6,
       "carga_horaria": 90,
       "horas_extensao": 0,
@@ -48,7 +48,7 @@ var CURRICULUM_DATA = {
     },
     "ARQ03318": {
       "codigo": "ARQ03318",
-      "nome": "Desenho Tï¿½cnico I-A",
+      "nome": "Desenho Técnico I-A",
       "creditos": 4,
       "carga_horaria": 60,
       "horas_extensao": 0,
@@ -74,7 +74,7 @@ var CURRICULUM_DATA = {
     },
     "ENG04080": {
       "codigo": "ENG04080",
-      "nome": "Introduï¿½ï¿½o Ï¿½ Engenharia Elï¿½trica - B",
+      "nome": "Introdução à Engenharia Elétrica - B",
       "creditos": 4,
       "carga_horaria": 60,
       "horas_extensao": 0,
@@ -87,7 +87,7 @@ var CURRICULUM_DATA = {
     },
     "FIS01080": {
       "codigo": "FIS01080",
-      "nome": "Fï¿½sica I - E",
+      "nome": "Física I - E",
       "creditos": 6,
       "carga_horaria": 90,
       "horas_extensao": 0,
@@ -96,11 +96,15 @@ var CURRICULUM_DATA = {
       "prerequisitos": [],
       "min_credits": 0,
       "periodicidade": "ambos",
-      "alternativeOf": "FIS01181"
+      "alternativeOf": "FIS01181",
+      "alternativeGroup": [
+        "FIS01181",
+        "FIS01080"
+      ]
     },
     "FIS01181": {
       "codigo": "FIS01181",
-      "nome": "Fï¿½sica I-C",
+      "nome": "Física I-C",
       "creditos": 6,
       "carga_horaria": 90,
       "horas_extensao": 0,
@@ -109,7 +113,11 @@ var CURRICULUM_DATA = {
       "prerequisitos": [],
       "min_credits": 0,
       "periodicidade": "ambos",
-      "alternativeOf": "FIS01080"
+      "alternativeOf": "FIS01080",
+      "alternativeGroup": [
+        "FIS01181",
+        "FIS01080"
+      ]
     },
     "MAT01355": {
       "codigo": "MAT01355",
@@ -129,7 +137,7 @@ var CURRICULUM_DATA = {
     },
     "INF01202": {
       "codigo": "INF01202",
-      "nome": "Algorï¿½tmos E Programaï¿½ï¿½o - CIC",
+      "nome": "Algorítmos E Programação - CIC",
       "creditos": 6,
       "carga_horaria": 90,
       "horas_extensao": 0,
@@ -142,7 +150,7 @@ var CURRICULUM_DATA = {
     },
     "MAT01354": {
       "codigo": "MAT01354",
-      "nome": "Cï¿½lculo E Geometria Analï¿½tica II - A",
+      "nome": "Cálculo e Geometria Analítica II - A",
       "creditos": 6,
       "carga_horaria": 90,
       "horas_extensao": 0,
@@ -158,7 +166,7 @@ var CURRICULUM_DATA = {
     },
     "ARQ03319": {
       "codigo": "ARQ03319",
-      "nome": "Desenho Tï¿½cnico II-A",
+      "nome": "Desenho Técnico II-A",
       "creditos": 4,
       "carga_horaria": 60,
       "horas_extensao": 0,
@@ -174,7 +182,7 @@ var CURRICULUM_DATA = {
     },
     "FIS01183": {
       "codigo": "FIS01183",
-      "nome": "Fï¿½sica III-C",
+      "nome": "Física III-C",
       "creditos": 6,
       "carga_horaria": 90,
       "horas_extensao": 0,
@@ -192,7 +200,7 @@ var CURRICULUM_DATA = {
     },
     "QUI01121": {
       "codigo": "QUI01121",
-      "nome": "Quï¿½mica Fundamental",
+      "nome": "Química Fundamental",
       "creditos": 6,
       "carga_horaria": 90,
       "horas_extensao": 0,
@@ -205,7 +213,7 @@ var CURRICULUM_DATA = {
     },
     "ENG04075": {
       "codigo": "ENG04075",
-      "nome": "Eletrï¿½nica Digital I",
+      "nome": "Eletrônica Digital I",
       "creditos": 6,
       "carga_horaria": 90,
       "horas_extensao": 0,
@@ -222,7 +230,7 @@ var CURRICULUM_DATA = {
     },
     "MAT01167": {
       "codigo": "MAT01167",
-      "nome": "Equaï¿½ï¿½es Diferenciais II",
+      "nome": "Equações Diferenciais II",
       "creditos": 6,
       "carga_horaria": 90,
       "horas_extensao": 0,
@@ -238,7 +246,7 @@ var CURRICULUM_DATA = {
     },
     "FIS01184": {
       "codigo": "FIS01184",
-      "nome": "Fï¿½sica IV-C",
+      "nome": "Física IV-C",
       "creditos": 6,
       "carga_horaria": 90,
       "horas_extensao": 0,
@@ -253,7 +261,7 @@ var CURRICULUM_DATA = {
     },
     "ENG01156": {
       "codigo": "ENG01156",
-      "nome": "Mecï¿½nica",
+      "nome": "Mecânica",
       "creditos": 4,
       "carga_horaria": 60,
       "horas_extensao": 0,
@@ -286,7 +294,7 @@ var CURRICULUM_DATA = {
     },
     "MAT01169": {
       "codigo": "MAT01169",
-      "nome": "Cï¿½lculo Numï¿½rico",
+      "nome": "Cálculo Numérico",
       "creditos": 6,
       "carga_horaria": 90,
       "horas_extensao": 0,
@@ -302,7 +310,7 @@ var CURRICULUM_DATA = {
     },
     "ENG04077": {
       "codigo": "ENG04077",
-      "nome": "Circuitos Eletrï¿½nicos I",
+      "nome": "Circuitos Eletrônicos I",
       "creditos": 6,
       "carga_horaria": 90,
       "horas_extensao": 0,
@@ -317,7 +325,7 @@ var CURRICULUM_DATA = {
     },
     "FIS01182": {
       "codigo": "FIS01182",
-      "nome": "Fï¿½sica Geral - Eletromagnetismo",
+      "nome": "Física Geral - Eletromagnetismo",
       "creditos": 6,
       "carga_horaria": 90,
       "horas_extensao": 0,
@@ -334,7 +342,7 @@ var CURRICULUM_DATA = {
     },
     "MAT01168": {
       "codigo": "MAT01168",
-      "nome": "Matemï¿½tica Aplicada II",
+      "nome": "Matemática Aplicada II",
       "creditos": 6,
       "carga_horaria": 90,
       "horas_extensao": 0,
@@ -349,7 +357,7 @@ var CURRICULUM_DATA = {
     },
     "INF01212": {
       "codigo": "INF01212",
-      "nome": "Metodologia de Programaï¿½ï¿½o",
+      "nome": "Metodologia de Programação",
       "creditos": 4,
       "carga_horaria": 60,
       "horas_extensao": 0,
@@ -380,7 +388,7 @@ var CURRICULUM_DATA = {
     },
     "ENG04032": {
       "codigo": "ENG04032",
-      "nome": "Anï¿½lise de Circuitos III",
+      "nome": "Análise de Circuitos III",
       "creditos": 6,
       "carga_horaria": 90,
       "horas_extensao": 0,
@@ -396,7 +404,7 @@ var CURRICULUM_DATA = {
     },
     "ENG04078": {
       "codigo": "ENG04078",
-      "nome": "Circuitos Eletrï¿½nicos II",
+      "nome": "Circuitos Eletrônicos II",
       "creditos": 4,
       "carga_horaria": 60,
       "horas_extensao": 0,
@@ -412,7 +420,7 @@ var CURRICULUM_DATA = {
     },
     "IPH01111": {
       "codigo": "IPH01111",
-      "nome": "Hidrï¿½ulica E Hidrologia Aplicada II",
+      "nome": "Hidráulica e Hidrologia Aplicada II",
       "creditos": 4,
       "carga_horaria": 60,
       "horas_extensao": 0,
@@ -427,7 +435,7 @@ var CURRICULUM_DATA = {
     },
     "ENG02213": {
       "codigo": "ENG02213",
-      "nome": "Materiais Elï¿½tricos E Magnï¿½ticos",
+      "nome": "Materiais Elétricos e Magnéticos",
       "creditos": 5,
       "carga_horaria": 75,
       "horas_extensao": 0,
@@ -457,7 +465,7 @@ var CURRICULUM_DATA = {
     },
     "ENG04454": {
       "codigo": "ENG04454",
-      "nome": "Teoria Eletromagnï¿½tica Aplicada A",
+      "nome": "Teoria Eletromagnética Aplicada A",
       "creditos": 6,
       "carga_horaria": 90,
       "horas_extensao": 0,
@@ -474,7 +482,7 @@ var CURRICULUM_DATA = {
     },
     "IPH02009": {
       "codigo": "IPH02009",
-      "nome": "Aproveitamentos Hidroelï¿½tricos",
+      "nome": "Aproveitamentos Hidroelétricos",
       "creditos": 4,
       "carga_horaria": 60,
       "horas_extensao": 0,
@@ -489,7 +497,7 @@ var CURRICULUM_DATA = {
     },
     "ENG04061": {
       "codigo": "ENG04061",
-      "nome": "Circuitos Eletrï¿½nicos Integrados",
+      "nome": "Circuitos Eletrônicos Integrados",
       "creditos": 4,
       "carga_horaria": 60,
       "horas_extensao": 0,
@@ -505,7 +513,7 @@ var CURRICULUM_DATA = {
     },
     "INF01185": {
       "codigo": "INF01185",
-      "nome": "Concepï¿½ï¿½o de Circuitos Integrados I",
+      "nome": "Concepção de Circuitos Integrados I",
       "creditos": 4,
       "carga_horaria": 60,
       "horas_extensao": 0,
@@ -520,7 +528,7 @@ var CURRICULUM_DATA = {
     },
     "ENG04407": {
       "codigo": "ENG04407",
-      "nome": "Conversï¿½o Eletromecï¿½nica de Energia I",
+      "nome": "Conversão Eletromecânica de Energia I",
       "creditos": 6,
       "carga_horaria": 90,
       "horas_extensao": 0,
@@ -535,7 +543,7 @@ var CURRICULUM_DATA = {
     },
     "ENG04038": {
       "codigo": "ENG04038",
-      "nome": "Eletrï¿½nica III",
+      "nome": "Eletrônica III",
       "creditos": 6,
       "carga_horaria": 90,
       "horas_extensao": 0,
@@ -567,7 +575,7 @@ var CURRICULUM_DATA = {
     },
     "ENG04404": {
       "codigo": "ENG04404",
-      "nome": "Ondas Eletromagnï¿½ticas",
+      "nome": "Ondas Eletromagnéticas",
       "creditos": 6,
       "carga_horaria": 90,
       "horas_extensao": 0,
@@ -582,7 +590,7 @@ var CURRICULUM_DATA = {
     },
     "MAT02219": {
       "codigo": "MAT02219",
-      "nome": "Probabilidade E Estatï¿½stica",
+      "nome": "Probabilidade e Estatística",
       "creditos": 4,
       "carga_horaria": 60,
       "horas_extensao": 0,
@@ -597,7 +605,7 @@ var CURRICULUM_DATA = {
     },
     "ENG04073": {
       "codigo": "ENG04073",
-      "nome": "Sistemas de Controle Eletroeletrï¿½nicos",
+      "nome": "Sistemas de Controle Eletroeletrônicos",
       "creditos": 6,
       "carga_horaria": 90,
       "horas_extensao": 0,
@@ -627,7 +635,7 @@ var CURRICULUM_DATA = {
     },
     "ENG03055": {
       "codigo": "ENG03055",
-      "nome": "Fundamentos de Engenharia de Seguranï¿½a do Trabalho - ELE",
+      "nome": "Fundamentos de Engenharia de Segurança do Trabalho - ELE",
       "creditos": 2,
       "carga_horaria": 30,
       "horas_extensao": 0,
@@ -636,11 +644,16 @@ var CURRICULUM_DATA = {
       "prerequisitos": [],
       "min_credits": 0,
       "periodicidade": "ambos",
-      "alternativeOf": "ENG09044"
+      "alternativeOf": "ENG09044",
+      "alternativeGroup": [
+        "ENG03055",
+        "ENG09044",
+        "MED05011"
+      ]
     },
     "ENG09044": {
       "codigo": "ENG09044",
-      "nome": "Gestï¿½o da Seguranï¿½a E Saï¿½de no Trabalho",
+      "nome": "Gestão da Segurança e Saúde no Trabalho",
       "creditos": 2,
       "carga_horaria": 30,
       "horas_extensao": 0,
@@ -649,24 +662,34 @@ var CURRICULUM_DATA = {
       "prerequisitos": [],
       "min_credits": 0,
       "periodicidade": "ambos",
-      "alternativeOf": "ENG03055"
+      "alternativeOf": "MED05011",
+      "alternativeGroup": [
+        "ENG03055",
+        "ENG09044",
+        "MED05011"
+      ]
     },
     "MED05011": {
       "codigo": "MED05011",
-      "nome": "Higiene E Seguranï¿½a do Trabalho - A",
+      "nome": "Higiene e Segurança do Trabalho - A",
       "creditos": 2,
       "carga_horaria": 30,
       "horas_extensao": 0,
-      "etapa_sugerida": 7,
+      "etapa_sugerida": null,
       "tipo": "Alternativa",
       "prerequisitos": [],
       "min_credits": 0,
       "periodicidade": "ambos",
-      "alternativeOf": null
+      "alternativeOf": "ENG03055",
+      "alternativeGroup": [
+        "ENG03055",
+        "ENG09044",
+        "MED05011"
+      ]
     },
     "ENG04436": {
       "codigo": "ENG04436",
-      "nome": "Antenas E Propagaï¿½ï¿½o",
+      "nome": "Antenas e Propagação",
       "creditos": 4,
       "carga_horaria": 60,
       "horas_extensao": 0,
@@ -681,7 +704,7 @@ var CURRICULUM_DATA = {
     },
     "ENG04460": {
       "codigo": "ENG04460",
-      "nome": "Aplicaï¿½ï¿½es Industriais da Eletrï¿½nica",
+      "nome": "Aplicações Industriais da Eletrônica",
       "creditos": 4,
       "carga_horaria": 60,
       "horas_extensao": 0,
@@ -697,7 +720,7 @@ var CURRICULUM_DATA = {
     },
     "ENG04053": {
       "codigo": "ENG04053",
-      "nome": "Automaï¿½ï¿½o E Controle",
+      "nome": "Automação e Controle",
       "creditos": 4,
       "carga_horaria": 60,
       "horas_extensao": 0,
@@ -712,7 +735,7 @@ var CURRICULUM_DATA = {
     },
     "INF01194": {
       "codigo": "INF01194",
-      "nome": "Concepï¿½ï¿½o de Circuitos Integrados II",
+      "nome": "Concepção de Circuitos Integrados II",
       "creditos": 4,
       "carga_horaria": 60,
       "horas_extensao": 0,
@@ -728,7 +751,7 @@ var CURRICULUM_DATA = {
     },
     "ENG04408": {
       "codigo": "ENG04408",
-      "nome": "Conversï¿½o Eletromecï¿½nica de Energia II",
+      "nome": "Conversão Eletromecânica de Energia II",
       "creditos": 6,
       "carga_horaria": 90,
       "horas_extensao": 0,
@@ -759,7 +782,7 @@ var CURRICULUM_DATA = {
     },
     "ADM01135": {
       "codigo": "ADM01135",
-      "nome": "Engenharia Econï¿½mica E Avaliaï¿½ï¿½es",
+      "nome": "Engenharia Econômica e Avaliações",
       "creditos": 2,
       "carga_horaria": 30,
       "horas_extensao": 0,
@@ -772,7 +795,7 @@ var CURRICULUM_DATA = {
     },
     "ENG04457": {
       "codigo": "ENG04457",
-      "nome": "Instrumentaï¿½ï¿½o A",
+      "nome": "Instrumentação A",
       "creditos": 4,
       "carga_horaria": 60,
       "horas_extensao": 0,
@@ -788,7 +811,7 @@ var CURRICULUM_DATA = {
     },
     "ENG10023": {
       "codigo": "ENG10023",
-      "nome": "Sistemas de Automaï¿½ï¿½o",
+      "nome": "Sistemas de Automação",
       "creditos": 4,
       "carga_horaria": 60,
       "horas_extensao": 0,
@@ -818,7 +841,7 @@ var CURRICULUM_DATA = {
     },
     "ENG04081": {
       "codigo": "ENG04081",
-      "nome": "Tï¿½picos Especiais em Eletromagnetismo Aplicado",
+      "nome": "Tópicos Especiais em Eletromagnetismo Aplicado",
       "creditos": 4,
       "carga_horaria": 60,
       "horas_extensao": 0,
@@ -833,7 +856,7 @@ var CURRICULUM_DATA = {
     },
     "ENG03010": {
       "codigo": "ENG03010",
-      "nome": "Ciï¿½ncia, Tecnologia E Ambiente",
+      "nome": "Ciência, Tecnologia E Ambiente",
       "creditos": 3,
       "carga_horaria": 45,
       "horas_extensao": 0,
@@ -842,7 +865,12 @@ var CURRICULUM_DATA = {
       "prerequisitos": [],
       "min_credits": 0,
       "periodicidade": "ambos",
-      "alternativeOf": "BIO11010"
+      "alternativeOf": "BIO11010",
+      "alternativeGroup": [
+        "ENG03010",
+        "BIO11010",
+        "ENG09028"
+      ]
     },
     "BIO11010": {
       "codigo": "BIO11010",
@@ -855,24 +883,34 @@ var CURRICULUM_DATA = {
       "prerequisitos": [],
       "min_credits": 0,
       "periodicidade": "ambos",
-      "alternativeOf": "ENG03010"
+      "alternativeOf": "ENG09028",
+      "alternativeGroup": [
+        "ENG03010",
+        "BIO11010",
+        "ENG09028"
+      ]
     },
     "ENG09028": {
       "codigo": "ENG09028",
-      "nome": "Gestï¿½o Ambiental",
+      "nome": "Gestão Ambiental",
       "creditos": 2,
       "carga_horaria": 30,
       "horas_extensao": 0,
-      "etapa_sugerida": 9,
+      "etapa_sugerida": null,
       "tipo": "Alternativa",
       "prerequisitos": [],
       "min_credits": 0,
       "periodicidade": "ambos",
-      "alternativeOf": null
+      "alternativeOf": "ENG03010",
+      "alternativeGroup": [
+        "ENG03010",
+        "BIO11010",
+        "ENG09028"
+      ]
     },
     "ENG04444": {
       "codigo": "ENG04444",
-      "nome": "Anï¿½lise de Sistemas de Potï¿½ncia",
+      "nome": "Análise de Sistemas de Potência",
       "creditos": 4,
       "carga_horaria": 60,
       "horas_extensao": 0,
@@ -903,7 +941,7 @@ var CURRICULUM_DATA = {
     },
     "ENG04422": {
       "codigo": "ENG04422",
-      "nome": "Centrais Termoelï¿½tricas",
+      "nome": "Centrais Termoelétricas",
       "creditos": 4,
       "carga_horaria": 60,
       "horas_extensao": 0,
@@ -918,7 +956,7 @@ var CURRICULUM_DATA = {
     },
     "ENG04055": {
       "codigo": "ENG04055",
-      "nome": "Circuitos Integrados Analï¿½gicos",
+      "nome": "Circuitos Integrados Analógicos",
       "creditos": 4,
       "carga_horaria": 60,
       "horas_extensao": 0,
@@ -934,7 +972,7 @@ var CURRICULUM_DATA = {
     },
     "ENG04040": {
       "codigo": "ENG04040",
-      "nome": "Dinï¿½mica de Dispositivos Eletromagnï¿½ticos",
+      "nome": "Dinâmica de Dispositivos Eletromagnéticos",
       "creditos": 4,
       "carga_horaria": 60,
       "horas_extensao": 0,
@@ -962,7 +1000,7 @@ var CURRICULUM_DATA = {
     },
     "ENG04003": {
       "codigo": "ENG04003",
-      "nome": "Eletrï¿½nica das Comunicaï¿½ï¿½es - A",
+      "nome": "Eletrônica das Comunicações - A",
       "creditos": 4,
       "carga_horaria": 60,
       "horas_extensao": 0,
@@ -978,7 +1016,7 @@ var CURRICULUM_DATA = {
     },
     "ENG04466": {
       "codigo": "ENG04466",
-      "nome": "Instalaï¿½ï¿½es Elï¿½tricas",
+      "nome": "Instalações Elétricas",
       "creditos": 4,
       "carga_horaria": 60,
       "horas_extensao": 0,
@@ -1008,7 +1046,7 @@ var CURRICULUM_DATA = {
     },
     "ENG04434": {
       "codigo": "ENG04434",
-      "nome": "Princï¿½pios de Comunicaï¿½ï¿½o",
+      "nome": "Princípios de Comunicação",
       "creditos": 4,
       "carga_horaria": 60,
       "horas_extensao": 0,
@@ -1040,7 +1078,7 @@ var CURRICULUM_DATA = {
     },
     "ENG01140": {
       "codigo": "ENG01140",
-      "nome": "Resistï¿½ncia dos Materiais A",
+      "nome": "Resistência dos Materiais A",
       "creditos": 4,
       "carga_horaria": 60,
       "horas_extensao": 0,
@@ -1086,7 +1124,7 @@ var CURRICULUM_DATA = {
     },
     "ENG04014": {
       "codigo": "ENG04014",
-      "nome": "Teoria da Informaï¿½ï¿½o - A",
+      "nome": "Teoria da Informação - A",
       "creditos": 4,
       "carga_horaria": 60,
       "horas_extensao": 0,
@@ -1101,7 +1139,7 @@ var CURRICULUM_DATA = {
     },
     "DIR04423": {
       "codigo": "DIR04423",
-      "nome": "Tï¿½picos Jurï¿½dicos E Sociais",
+      "nome": "Tópicos Jurídicos e Sociais",
       "creditos": 2,
       "carga_horaria": 30,
       "horas_extensao": 0,
@@ -1114,7 +1152,7 @@ var CURRICULUM_DATA = {
     },
     "ADM01134": {
       "codigo": "ADM01134",
-      "nome": "Administraï¿½ï¿½o E Finanï¿½as",
+      "nome": "Administração e Finanças",
       "creditos": 4,
       "carga_horaria": 60,
       "horas_extensao": 0,
@@ -1129,7 +1167,7 @@ var CURRICULUM_DATA = {
     },
     "ENG04421": {
       "codigo": "ENG04421",
-      "nome": "Centrais Hidroelï¿½tricas",
+      "nome": "Centrais Hidroelétricas",
       "creditos": 4,
       "carga_horaria": 60,
       "horas_extensao": 0,
@@ -1144,7 +1182,7 @@ var CURRICULUM_DATA = {
     },
     "ENG04001": {
       "codigo": "ENG04001",
-      "nome": "Comunicaï¿½ï¿½es Ï¿½ticas",
+      "nome": "Comunicações Óticas",
       "creditos": 4,
       "carga_horaria": 60,
       "horas_extensao": 0,
@@ -1175,7 +1213,7 @@ var CURRICULUM_DATA = {
     },
     "ENG04039": {
       "codigo": "ENG04039",
-      "nome": "Projeto de Dispositivos Eletromagnï¿½ticos",
+      "nome": "Projeto de Dispositivos Eletromagnéticos",
       "creditos": 4,
       "carga_horaria": 60,
       "horas_extensao": 0,
@@ -1190,7 +1228,7 @@ var CURRICULUM_DATA = {
     },
     "ENG10026": {
       "codigo": "ENG10026",
-      "nome": "Robï¿½tica A",
+      "nome": "Robótica A",
       "creditos": 4,
       "carga_horaria": 60,
       "horas_extensao": 0,
@@ -1219,7 +1257,7 @@ var CURRICULUM_DATA = {
     },
     "ELE99001": {
       "codigo": "ELE99001",
-      "nome": "Seminï¿½rio de Acompanhamento E Prï¿½tica Extensionista de Projeto de Diplomaï¿½ï¿½o I",
+      "nome": "Seminário de Acompanhamento e Prática Extensionista de Projeto de Diplomação I",
       "creditos": 10,
       "carga_horaria": 150,
       "horas_extensao": 120,
@@ -1232,7 +1270,7 @@ var CURRICULUM_DATA = {
     },
     "ENG10039": {
       "codigo": "ENG10039",
-      "nome": "Sistemas de Distribuiï¿½ï¿½o de Energia Elï¿½trica",
+      "nome": "Sistemas de Distribuição de Energia Elétrica",
       "creditos": 4,
       "carga_horaria": 60,
       "horas_extensao": 0,
@@ -1248,7 +1286,7 @@ var CURRICULUM_DATA = {
     },
     "ENG04478": {
       "codigo": "ENG04478",
-      "nome": "Sistemas de Televisï¿½o",
+      "nome": "Sistemas de Televisão",
       "creditos": 4,
       "carga_horaria": 60,
       "horas_extensao": 0,
@@ -1263,7 +1301,7 @@ var CURRICULUM_DATA = {
     },
     "ENG10040": {
       "codigo": "ENG10040",
-      "nome": "Sistemas de Transmissï¿½o de Energia Elï¿½trica",
+      "nome": "Sistemas de Transmissão de Energia Elétrica",
       "creditos": 4,
       "carga_horaria": 60,
       "horas_extensao": 0,
@@ -1279,7 +1317,7 @@ var CURRICULUM_DATA = {
     },
     "ENG04070": {
       "codigo": "ENG04070",
-      "nome": "Subestaï¿½ï¿½es de Alta Tensï¿½o",
+      "nome": "Subestações de Alta Tensão",
       "creditos": 4,
       "carga_horaria": 60,
       "horas_extensao": 0,
@@ -1294,7 +1332,7 @@ var CURRICULUM_DATA = {
     },
     "ENG04057": {
       "codigo": "ENG04057",
-      "nome": "Teste de Sistemas Eletrï¿½nicos",
+      "nome": "Teste de Sistemas Eletrônicos",
       "creditos": 4,
       "carga_horaria": 60,
       "horas_extensao": 0,
@@ -1310,7 +1348,7 @@ var CURRICULUM_DATA = {
     },
     "ENG04471": {
       "codigo": "ENG04471",
-      "nome": "Tï¿½picos Especiais de Engenharia Elï¿½trica I",
+      "nome": "Tópicos Especiais de Engenharia Elétrica I",
       "creditos": 3,
       "carga_horaria": 45,
       "horas_extensao": 0,
@@ -1323,7 +1361,7 @@ var CURRICULUM_DATA = {
     },
     "ENG10016": {
       "codigo": "ENG10016",
-      "nome": "Transitï¿½rios em Sistemas de Potï¿½ncia",
+      "nome": "Transitórios em Sistemas de Potência",
       "creditos": 4,
       "carga_horaria": 60,
       "horas_extensao": 0,
@@ -1338,7 +1376,7 @@ var CURRICULUM_DATA = {
     },
     "ENG04462": {
       "codigo": "ENG04462",
-      "nome": "Acionamento de Mï¿½quinas Elï¿½tricas",
+      "nome": "Acionamento de Máquinas Elétricas",
       "creditos": 4,
       "carga_horaria": 60,
       "horas_extensao": 0,
@@ -1369,7 +1407,7 @@ var CURRICULUM_DATA = {
     },
     "ENG04065": {
       "codigo": "ENG04065",
-      "nome": "Projeto de Sistemas Analï¿½gicos E Mistos Integrados",
+      "nome": "Projeto de Sistemas Analógicos e Mistos Integrados",
       "creditos": 4,
       "carga_horaria": 60,
       "horas_extensao": 0,
@@ -1401,7 +1439,7 @@ var CURRICULUM_DATA = {
     },
     "ENG10041": {
       "codigo": "ENG10041",
-      "nome": "Proteï¿½ï¿½o E Estabilidade dos Sistemas Elï¿½tricos de Potï¿½ncia",
+      "nome": "Proteção e Estabilidade dos Sistemas Elétricos de Potência",
       "creditos": 4,
       "carga_horaria": 60,
       "horas_extensao": 0,
@@ -1416,7 +1454,7 @@ var CURRICULUM_DATA = {
     },
     "ENG10014": {
       "codigo": "ENG10014",
-      "nome": "Qualidade de Energia Elï¿½trica",
+      "nome": "Qualidade de Energia Elétrica",
       "creditos": 4,
       "carga_horaria": 60,
       "horas_extensao": 0,
@@ -1431,7 +1469,7 @@ var CURRICULUM_DATA = {
     },
     "ELE99002": {
       "codigo": "ELE99002",
-      "nome": "Seminï¿½rio de Acompanhamento E Prï¿½tica Extensionista de Projeto de Diplomaï¿½ï¿½o II",
+      "nome": "Seminário de Acompanhamento e Prática Extensionista de Projeto de Diplomação II",
       "creditos": 10,
       "carga_horaria": 150,
       "horas_extensao": 120,
@@ -1446,7 +1484,7 @@ var CURRICULUM_DATA = {
     },
     "ENG04463": {
       "codigo": "ENG04463",
-      "nome": "Tï¿½picos Especiais em Engenharia Elï¿½trica",
+      "nome": "Tópicos Especiais em Engenharia Elétrica",
       "creditos": 3,
       "carga_horaria": 45,
       "horas_extensao": 0,
@@ -1459,7 +1497,7 @@ var CURRICULUM_DATA = {
     },
     "ENG03052": {
       "codigo": "ENG03052",
-      "nome": "Anï¿½lise de Riscos Industriais",
+      "nome": "Análise de Riscos Industriais",
       "creditos": 4,
       "carga_horaria": 60,
       "horas_extensao": 0,
@@ -1475,7 +1513,7 @@ var CURRICULUM_DATA = {
     },
     "ENG04067": {
       "codigo": "ENG04067",
-      "nome": "Comunicaï¿½ï¿½o Digital",
+      "nome": "Comunicação Digital",
       "creditos": 4,
       "carga_horaria": 60,
       "horas_extensao": 0,
@@ -1490,7 +1528,7 @@ var CURRICULUM_DATA = {
     },
     "ENG04068": {
       "codigo": "ENG04068",
-      "nome": "Comunicaï¿½ï¿½o Sem Fio",
+      "nome": "Comunicação Sem Fio",
       "creditos": 4,
       "carga_horaria": 60,
       "horas_extensao": 0,
@@ -1564,7 +1602,7 @@ var CURRICULUM_DATA = {
     },
     "ENG03050": {
       "codigo": "ENG03050",
-      "nome": "Fundamentos de Proteï¿½ï¿½o Radiolï¿½gica",
+      "nome": "Fundamentos de Proteção Radiológica",
       "creditos": 4,
       "carga_horaria": 60,
       "horas_extensao": 0,
@@ -1577,7 +1615,7 @@ var CURRICULUM_DATA = {
     },
     "ENG03063": {
       "codigo": "ENG03063",
-      "nome": "Introduï¿½ï¿½o Ï¿½ Engenharia Nuclear II",
+      "nome": "Introdução à Engenharia Nuclear II",
       "creditos": 4,
       "carga_horaria": 60,
       "horas_extensao": 0,
@@ -1592,7 +1630,7 @@ var CURRICULUM_DATA = {
     },
     "EDU03071": {
       "codigo": "EDU03071",
-      "nome": "Lï¿½ngua Brasileira de Sinais (libras)",
+      "nome": "Língua Brasileira de Sinais (Libras)",
       "creditos": 2,
       "carga_horaria": 30,
       "horas_extensao": 0,
@@ -1620,7 +1658,7 @@ var CURRICULUM_DATA = {
     },
     "ENG04071": {
       "codigo": "ENG04071",
-      "nome": "Planejamento de Sistemas de Energia Elï¿½trica",
+      "nome": "Planejamento de Sistemas de Energia Elétrica",
       "creditos": 4,
       "carga_horaria": 60,
       "horas_extensao": 0,
@@ -1635,7 +1673,7 @@ var CURRICULUM_DATA = {
     },
     "INF01057": {
       "codigo": "INF01057",
-      "nome": "Programaï¿½ï¿½o Orientada A Objeto",
+      "nome": "Programação Orientada A Objeto",
       "creditos": 4,
       "carga_horaria": 60,
       "horas_extensao": 0,
@@ -1650,7 +1688,7 @@ var CURRICULUM_DATA = {
     },
     "ENG03066": {
       "codigo": "ENG03066",
-      "nome": "Tï¿½cnicas E Medidas Nucleares",
+      "nome": "Técnicas e Medidas Nucleares",
       "creditos": 4,
       "carga_horaria": 60,
       "horas_extensao": 0,
@@ -1680,7 +1718,7 @@ var CURRICULUM_DATA = {
     },
     "ENG04020": {
       "codigo": "ENG04020",
-      "nome": "Tï¿½picos Especiais em Automaï¿½ï¿½o E Controle I",
+      "nome": "Tópicos Especiais em Automação e Controle I",
       "creditos": 4,
       "carga_horaria": 60,
       "horas_extensao": 0,
@@ -1695,7 +1733,7 @@ var CURRICULUM_DATA = {
     },
     "ENG04027": {
       "codigo": "ENG04027",
-      "nome": "Tï¿½picos Especiais em Automaï¿½ï¿½o E Controle II",
+      "nome": "Tópicos Especiais em Automação e Controle II",
       "creditos": 2,
       "carga_horaria": 30,
       "horas_extensao": 0,
@@ -1710,7 +1748,7 @@ var CURRICULUM_DATA = {
     },
     "ENG04021": {
       "codigo": "ENG04021",
-      "nome": "Tï¿½picos Especiais em Eletrï¿½nica de Potï¿½ncia I",
+      "nome": "Tópicos Especiais em Eletrônica de Potência I",
       "creditos": 4,
       "carga_horaria": 60,
       "horas_extensao": 0,
@@ -1725,7 +1763,7 @@ var CURRICULUM_DATA = {
     },
     "ENG04028": {
       "codigo": "ENG04028",
-      "nome": "Tï¿½picos Especiais em Eletrï¿½nica de Potï¿½ncia II",
+      "nome": "Tópicos Especiais em Eletrônica de Potência II",
       "creditos": 2,
       "carga_horaria": 30,
       "horas_extensao": 0,
@@ -1740,7 +1778,7 @@ var CURRICULUM_DATA = {
     },
     "ENG04062": {
       "codigo": "ENG04062",
-      "nome": "Tï¿½picos Especiais em Eletrï¿½nica I",
+      "nome": "Tópicos Especiais em Eletrônica I",
       "creditos": 4,
       "carga_horaria": 60,
       "horas_extensao": 0,
@@ -1755,7 +1793,7 @@ var CURRICULUM_DATA = {
     },
     "ENG04066": {
       "codigo": "ENG04066",
-      "nome": "Tï¿½picos Especiais em Eletrï¿½nica II",
+      "nome": "Tópicos Especiais em Eletrônica II",
       "creditos": 2,
       "carga_horaria": 30,
       "horas_extensao": 0,
@@ -1770,7 +1808,7 @@ var CURRICULUM_DATA = {
     },
     "ENG04019": {
       "codigo": "ENG04019",
-      "nome": "Tï¿½picos Especiais em Instrumentaï¿½ï¿½o I",
+      "nome": "Tópicos Especiais em Instrumentação I",
       "creditos": 4,
       "carga_horaria": 60,
       "horas_extensao": 0,
@@ -1785,7 +1823,7 @@ var CURRICULUM_DATA = {
     },
     "ENG04026": {
       "codigo": "ENG04026",
-      "nome": "Tï¿½picos Especiais em Instrumentaï¿½ï¿½o II",
+      "nome": "Tópicos Especiais em Instrumentação II",
       "creditos": 2,
       "carga_horaria": 30,
       "horas_extensao": 0,
@@ -1800,7 +1838,7 @@ var CURRICULUM_DATA = {
     },
     "ENG04016": {
       "codigo": "ENG04016",
-      "nome": "Tï¿½picos Especiais em Mï¿½quinas Elï¿½tricas I",
+      "nome": "Tópicos Especiais em Máquinas Elétricas I",
       "creditos": 4,
       "carga_horaria": 60,
       "horas_extensao": 0,
@@ -1815,7 +1853,7 @@ var CURRICULUM_DATA = {
     },
     "ENG04023": {
       "codigo": "ENG04023",
-      "nome": "Tï¿½picos Especiais em Mï¿½quinas Elï¿½tricas II",
+      "nome": "Tópicos Especiais em Máquinas Elétricas II",
       "creditos": 2,
       "carga_horaria": 30,
       "horas_extensao": 0,
@@ -1830,7 +1868,7 @@ var CURRICULUM_DATA = {
     },
     "ENG04015": {
       "codigo": "ENG04015",
-      "nome": "Tï¿½picos Especiais em Sistemas de Potï¿½ncia I",
+      "nome": "Tópicos Especiais em Sistemas de Potência I",
       "creditos": 4,
       "carga_horaria": 60,
       "horas_extensao": 0,
@@ -1845,7 +1883,7 @@ var CURRICULUM_DATA = {
     },
     "ENG04022": {
       "codigo": "ENG04022",
-      "nome": "Tï¿½picos Especiais em Sistemas de Potï¿½ncia II",
+      "nome": "Tópicos Especiais em Sistemas de Potência II",
       "creditos": 2,
       "carga_horaria": 30,
       "horas_extensao": 0,
@@ -1860,7 +1898,7 @@ var CURRICULUM_DATA = {
     },
     "ENG04025": {
       "codigo": "ENG04025",
-      "nome": "Tï¿½picos Especiais em Sistemas Digitais",
+      "nome": "Tópicos Especiais em Sistemas Digitais",
       "creditos": 2,
       "carga_horaria": 30,
       "horas_extensao": 0,
@@ -1876,7 +1914,7 @@ var CURRICULUM_DATA = {
     },
     "ENG04018": {
       "codigo": "ENG04018",
-      "nome": "Tï¿½picos Especiais em Sistemas Digitais I",
+      "nome": "Tópicos Especiais em Sistemas Digitais I",
       "creditos": 4,
       "carga_horaria": 60,
       "horas_extensao": 0,
@@ -1892,7 +1930,7 @@ var CURRICULUM_DATA = {
     },
     "ENG04017": {
       "codigo": "ENG04017",
-      "nome": "Tï¿½picos Especiais em Telecomunicaï¿½ï¿½es I",
+      "nome": "Tópicos Especiais em Telecomunicações I",
       "creditos": 4,
       "carga_horaria": 60,
       "horas_extensao": 0,
@@ -1907,7 +1945,7 @@ var CURRICULUM_DATA = {
     },
     "ENG04024": {
       "codigo": "ENG04024",
-      "nome": "Tï¿½picos Especiais em Telecomunicaï¿½ï¿½es II",
+      "nome": "Tópicos Especiais em Telecomunicações II",
       "creditos": 2,
       "carga_horaria": 30,
       "horas_extensao": 0,

@@ -22,7 +22,7 @@ var CURRICULUM_DATA = {
   "disciplinas": {
     "INF01202": {
       "codigo": "INF01202",
-      "nome": "Algorï¿½tmos E Programaï¿½ï¿½o - CIC",
+      "nome": "Algorítmos E Programação - CIC",
       "creditos": 6,
       "carga_horaria": 90,
       "horas_extensao": 0,
@@ -35,7 +35,7 @@ var CURRICULUM_DATA = {
     },
     "MAT01353": {
       "codigo": "MAT01353",
-      "nome": "Cï¿½lculo E Geometria Analï¿½tica I - A",
+      "nome": "Cálculo e Geometria Analítica I - A",
       "creditos": 6,
       "carga_horaria": 90,
       "horas_extensao": 0,
@@ -48,7 +48,7 @@ var CURRICULUM_DATA = {
     },
     "FIS01181": {
       "codigo": "FIS01181",
-      "nome": "Fï¿½sica I-C",
+      "nome": "Física I-C",
       "creditos": 6,
       "carga_horaria": 90,
       "horas_extensao": 0,
@@ -61,7 +61,7 @@ var CURRICULUM_DATA = {
     },
     "ECP99002": {
       "codigo": "ECP99002",
-      "nome": "Introduï¿½ï¿½o Ï¿½ Engenharia de Computaï¿½ï¿½o",
+      "nome": "Introdução à Engenharia de Computação",
       "creditos": 2,
       "carga_horaria": 30,
       "horas_extensao": 0,
@@ -74,7 +74,7 @@ var CURRICULUM_DATA = {
     },
     "INF05508": {
       "codigo": "INF05508",
-      "nome": "Lï¿½gica para Computaï¿½ï¿½o",
+      "nome": "Lógica para Computação",
       "creditos": 4,
       "carga_horaria": 60,
       "horas_extensao": 0,
@@ -118,7 +118,7 @@ var CURRICULUM_DATA = {
     },
     "MAT01354": {
       "codigo": "MAT01354",
-      "nome": "Cï¿½lculo E Geometria Analï¿½tica II - A",
+      "nome": "Cálculo e Geometria Analítica II - A",
       "creditos": 6,
       "carga_horaria": 90,
       "horas_extensao": 0,
@@ -148,7 +148,7 @@ var CURRICULUM_DATA = {
     },
     "FIS01182": {
       "codigo": "FIS01182",
-      "nome": "Fï¿½sica Geral - Eletromagnetismo",
+      "nome": "Física Geral - Eletromagnetismo",
       "creditos": 6,
       "carga_horaria": 90,
       "horas_extensao": 0,
@@ -164,7 +164,7 @@ var CURRICULUM_DATA = {
     },
     "MAT01375": {
       "codigo": "MAT01375",
-      "nome": "Matemï¿½tica Discreta B",
+      "nome": "Matemática Discreta B",
       "creditos": 4,
       "carga_horaria": 60,
       "horas_extensao": 0,
@@ -192,7 +192,7 @@ var CURRICULUM_DATA = {
     },
     "MAT01167": {
       "codigo": "MAT01167",
-      "nome": "Equaï¿½ï¿½es Diferenciais II",
+      "nome": "Equações Diferenciais II",
       "creditos": 6,
       "carga_horaria": 90,
       "horas_extensao": 0,
@@ -208,7 +208,7 @@ var CURRICULUM_DATA = {
     },
     "FIS01183": {
       "codigo": "FIS01183",
-      "nome": "Fï¿½sica III-C",
+      "nome": "Física III-C",
       "creditos": 6,
       "carga_horaria": 90,
       "horas_extensao": 0,
@@ -238,7 +238,7 @@ var CURRICULUM_DATA = {
     },
     "INF05027": {
       "codigo": "INF05027",
-      "nome": "Projeto E Anï¿½lise de Algoritmos I",
+      "nome": "Projeto e Análise de Algoritmos I",
       "creditos": 4,
       "carga_horaria": 60,
       "horas_extensao": 0,
@@ -255,7 +255,7 @@ var CURRICULUM_DATA = {
     },
     "ENG10001": {
       "codigo": "ENG10001",
-      "nome": "Circuitos Elï¿½tricos I - C",
+      "nome": "Circuitos Elétricos I - C",
       "creditos": 4,
       "carga_horaria": 60,
       "horas_extensao": 0,
@@ -271,7 +271,7 @@ var CURRICULUM_DATA = {
     },
     "MAT01168": {
       "codigo": "MAT01168",
-      "nome": "Matemï¿½tica Aplicada II",
+      "nome": "Matemática Aplicada II",
       "creditos": 6,
       "carga_horaria": 90,
       "horas_extensao": 0,
@@ -286,7 +286,7 @@ var CURRICULUM_DATA = {
     },
     "INF01113": {
       "codigo": "INF01113",
-      "nome": "Organizaï¿½ï¿½o de Computadores",
+      "nome": "Organização de Computadores",
       "creditos": 4,
       "carga_horaria": 60,
       "horas_extensao": 0,
@@ -301,7 +301,7 @@ var CURRICULUM_DATA = {
     },
     "INF05035": {
       "codigo": "INF05035",
-      "nome": "Teoria da Computaï¿½ï¿½o",
+      "nome": "Teoria da Computação",
       "creditos": 4,
       "carga_horaria": 60,
       "horas_extensao": 0,
@@ -317,7 +317,7 @@ var CURRICULUM_DATA = {
     },
     "MAT02219": {
       "codigo": "MAT02219",
-      "nome": "Probabilidade E Estatï¿½stica",
+      "nome": "Probabilidade e Estatística",
       "creditos": 4,
       "carga_horaria": 60,
       "horas_extensao": 0,
@@ -332,7 +332,7 @@ var CURRICULUM_DATA = {
     },
     "MAT02050": {
       "codigo": "MAT02050",
-      "nome": "Probabilidade E Estatï¿½stica - EAD",
+      "nome": "Probabilidade e Estatística - EAD",
       "creditos": 4,
       "carga_horaria": 60,
       "horas_extensao": 0,
@@ -347,7 +347,7 @@ var CURRICULUM_DATA = {
     },
     "INF01146": {
       "codigo": "INF01146",
-      "nome": "Avaliaï¿½ï¿½o de Desempenho",
+      "nome": "Avaliação de Desempenho",
       "creditos": 4,
       "carga_horaria": 60,
       "horas_extensao": 0,
@@ -363,7 +363,7 @@ var CURRICULUM_DATA = {
     },
     "ENG10002": {
       "codigo": "ENG10002",
-      "nome": "Circuitos Elï¿½tricos II - C",
+      "nome": "Circuitos Elétricos II - C",
       "creditos": 4,
       "carga_horaria": 60,
       "horas_extensao": 0,
@@ -394,7 +394,7 @@ var CURRICULUM_DATA = {
     },
     "INF01049": {
       "codigo": "INF01049",
-      "nome": "Introduï¿½ï¿½o Ï¿½ Pesquisa em Informï¿½tica",
+      "nome": "Introdução à Pesquisa em Informática",
       "creditos": 2,
       "carga_horaria": 30,
       "horas_extensao": 0,
@@ -438,7 +438,7 @@ var CURRICULUM_DATA = {
     },
     "ENG04010": {
       "codigo": "ENG04010",
-      "nome": "Teoria Eletromagnï¿½tica E Ondas",
+      "nome": "Teoria Eletromagnética e Ondas",
       "creditos": 4,
       "carga_horaria": 60,
       "horas_extensao": 0,
@@ -454,7 +454,7 @@ var CURRICULUM_DATA = {
     },
     "ENG04077": {
       "codigo": "ENG04077",
-      "nome": "Circuitos Eletrï¿½nicos I",
+      "nome": "Circuitos Eletrônicos I",
       "creditos": 6,
       "carga_horaria": 90,
       "horas_extensao": 0,
@@ -469,7 +469,7 @@ var CURRICULUM_DATA = {
     },
     "INF01185": {
       "codigo": "INF01185",
-      "nome": "Concepï¿½ï¿½o de Circuitos Integrados I",
+      "nome": "Concepção de Circuitos Integrados I",
       "creditos": 4,
       "carga_horaria": 60,
       "horas_extensao": 0,
@@ -485,7 +485,7 @@ var CURRICULUM_DATA = {
     },
     "INF01048": {
       "codigo": "INF01048",
-      "nome": "Inteligï¿½ncia Artificial",
+      "nome": "Inteligência Artificial",
       "creditos": 4,
       "carga_horaria": 60,
       "horas_extensao": 0,
@@ -502,7 +502,7 @@ var CURRICULUM_DATA = {
     },
     "ENG10003": {
       "codigo": "ENG10003",
-      "nome": "Laboratï¿½rio de Circuitos Elï¿½tricos",
+      "nome": "Laboratório de Circuitos Elétricos",
       "creditos": 2,
       "carga_horaria": 30,
       "horas_extensao": 0,
@@ -517,7 +517,7 @@ var CURRICULUM_DATA = {
     },
     "INF01082": {
       "codigo": "INF01082",
-      "nome": "Laboratï¿½rio de Redes de Computadores",
+      "nome": "Laboratório de Redes de Computadores",
       "creditos": 2,
       "carga_horaria": 30,
       "horas_extensao": 0,
@@ -562,7 +562,7 @@ var CURRICULUM_DATA = {
     },
     "INF01191": {
       "codigo": "INF01191",
-      "nome": "Arquiteturas Avanï¿½adas de Computadores",
+      "nome": "Arquiteturas Avançadas de Computadores",
       "creditos": 4,
       "carga_horaria": 60,
       "horas_extensao": 0,
@@ -577,7 +577,7 @@ var CURRICULUM_DATA = {
     },
     "MAT01169": {
       "codigo": "MAT01169",
-      "nome": "Cï¿½lculo Numï¿½rico",
+      "nome": "Cálculo Numérico",
       "creditos": 6,
       "carga_horaria": 90,
       "horas_extensao": 0,
@@ -593,7 +593,7 @@ var CURRICULUM_DATA = {
     },
     "ENG04078": {
       "codigo": "ENG04078",
-      "nome": "Circuitos Eletrï¿½nicos II",
+      "nome": "Circuitos Eletrônicos II",
       "creditos": 4,
       "carga_horaria": 60,
       "horas_extensao": 0,
@@ -609,7 +609,7 @@ var CURRICULUM_DATA = {
     },
     "INF01047": {
       "codigo": "INF01047",
-      "nome": "Computaï¿½ï¿½o Grï¿½fica E Visualizaï¿½ï¿½o I",
+      "nome": "Computação Gráfica e Visualização I",
       "creditos": 4,
       "carga_horaria": 60,
       "horas_extensao": 0,
@@ -626,7 +626,7 @@ var CURRICULUM_DATA = {
     },
     "INF01194": {
       "codigo": "INF01194",
-      "nome": "Concepï¿½ï¿½o de Circuitos Integrados II",
+      "nome": "Concepção de Circuitos Integrados II",
       "creditos": 4,
       "carga_horaria": 60,
       "horas_extensao": 0,
@@ -642,7 +642,7 @@ var CURRICULUM_DATA = {
     },
     "INF01001": {
       "codigo": "INF01001",
-      "nome": "Especificaï¿½ï¿½o Formal N",
+      "nome": "Especificação Formal N",
       "creditos": 4,
       "carga_horaria": 60,
       "horas_extensao": 0,
@@ -657,7 +657,7 @@ var CURRICULUM_DATA = {
     },
     "INF01209": {
       "codigo": "INF01209",
-      "nome": "Fundamentos de Tolerï¿½ncia A Falhas",
+      "nome": "Fundamentos de Tolerância a Falhas",
       "creditos": 4,
       "carga_horaria": 60,
       "horas_extensao": 0,
@@ -672,7 +672,7 @@ var CURRICULUM_DATA = {
     },
     "INF05029": {
       "codigo": "INF05029",
-      "nome": "Linguagens de Programaï¿½ï¿½o I",
+      "nome": "Linguagens de Programação I",
       "creditos": 4,
       "carga_horaria": 60,
       "horas_extensao": 0,
@@ -719,7 +719,7 @@ var CURRICULUM_DATA = {
     },
     "INF01085": {
       "codigo": "INF01085",
-      "nome": "Sistemas Distribuï¿½dos E Tolerantes A Falhas",
+      "nome": "Sistemas Distribuídos e Tolerantes a Falhas",
       "creditos": 4,
       "carga_horaria": 60,
       "horas_extensao": 0,
@@ -734,7 +734,7 @@ var CURRICULUM_DATA = {
     },
     "INF01017": {
       "codigo": "INF01017",
-      "nome": "Aprendizado de Mï¿½quina",
+      "nome": "Aprendizado de Máquina",
       "creditos": 4,
       "carga_horaria": 60,
       "horas_extensao": 0,
@@ -753,7 +753,7 @@ var CURRICULUM_DATA = {
     },
     "ENG04061": {
       "codigo": "ENG04061",
-      "nome": "Circuitos Eletrï¿½nicos Integrados",
+      "nome": "Circuitos Eletrônicos Integrados",
       "creditos": 4,
       "carga_horaria": 60,
       "horas_extensao": 0,
@@ -769,7 +769,7 @@ var CURRICULUM_DATA = {
     },
     "ENG04055": {
       "codigo": "ENG04055",
-      "nome": "Circuitos Integrados Analï¿½gicos",
+      "nome": "Circuitos Integrados Analógicos",
       "creditos": 4,
       "carga_horaria": 60,
       "horas_extensao": 0,
@@ -797,7 +797,7 @@ var CURRICULUM_DATA = {
     },
     "ENG10005": {
       "codigo": "ENG10005",
-      "nome": "Laboratï¿½rio de Controle",
+      "nome": "Laboratório de Controle",
       "creditos": 2,
       "carga_horaria": 30,
       "horas_extensao": 0,
@@ -812,7 +812,7 @@ var CURRICULUM_DATA = {
     },
     "INF01083": {
       "codigo": "INF01083",
-      "nome": "Linguagens de Programaï¿½ï¿½o II",
+      "nome": "Linguagens de Programação II",
       "creditos": 4,
       "carga_horaria": 60,
       "horas_extensao": 0,
@@ -828,7 +828,7 @@ var CURRICULUM_DATA = {
     },
     "INF01046": {
       "codigo": "INF01046",
-      "nome": "Processamento de Imagens E Visï¿½o Computacional I",
+      "nome": "Processamento de Imagens e Visão Computacional I",
       "creditos": 4,
       "carga_horaria": 60,
       "horas_extensao": 0,
@@ -845,7 +845,7 @@ var CURRICULUM_DATA = {
     },
     "INF01008": {
       "codigo": "INF01008",
-      "nome": "Programaï¿½ï¿½o Paralela",
+      "nome": "Programação Paralela",
       "creditos": 4,
       "carga_horaria": 60,
       "horas_extensao": 0,
@@ -860,7 +860,7 @@ var CURRICULUM_DATA = {
     },
     "ENG10026": {
       "codigo": "ENG10026",
-      "nome": "Robï¿½tica A",
+      "nome": "Robótica A",
       "creditos": 4,
       "carga_horaria": 60,
       "horas_extensao": 0,
@@ -876,7 +876,7 @@ var CURRICULUM_DATA = {
     },
     "INF01002": {
       "codigo": "INF01002",
-      "nome": "Serviï¿½os Avanï¿½ados em Redes de Computadores",
+      "nome": "Serviços Avançados em Redes de Computadores",
       "creditos": 4,
       "carga_horaria": 60,
       "horas_extensao": 0,
@@ -891,7 +891,7 @@ var CURRICULUM_DATA = {
     },
     "INF01050": {
       "codigo": "INF01050",
-      "nome": "Tï¿½picos Especiais em Engenharia de Computaï¿½ï¿½o I",
+      "nome": "Tópicos Especiais em Engenharia de Computação I",
       "creditos": 4,
       "carga_horaria": 60,
       "horas_extensao": 0,
@@ -904,7 +904,7 @@ var CURRICULUM_DATA = {
     },
     "ENG04041": {
       "codigo": "ENG04041",
-      "nome": "Tï¿½picos Especiais em Engenharia de Computaï¿½ï¿½o III",
+      "nome": "Tópicos Especiais em Engenharia de Computação III",
       "creditos": 2,
       "carga_horaria": 30,
       "horas_extensao": 0,
@@ -917,7 +917,7 @@ var CURRICULUM_DATA = {
     },
     "INF05024": {
       "codigo": "INF05024",
-      "nome": "Tï¿½picos Especiais em Engenharia de Computaï¿½ï¿½o V",
+      "nome": "Tópicos Especiais em Engenharia de Computação V",
       "creditos": 2,
       "carga_horaria": 30,
       "horas_extensao": 0,
@@ -930,7 +930,7 @@ var CURRICULUM_DATA = {
     },
     "ADM01134": {
       "codigo": "ADM01134",
-      "nome": "Administraï¿½ï¿½o E Finanï¿½as",
+      "nome": "Administração e Finanças",
       "creditos": 4,
       "carga_horaria": 60,
       "horas_extensao": 0,
@@ -959,7 +959,7 @@ var CURRICULUM_DATA = {
     },
     "INF01045": {
       "codigo": "INF01045",
-      "nome": "Ciberseguranï¿½a",
+      "nome": "Cibersegurança",
       "creditos": 4,
       "carga_horaria": 60,
       "horas_extensao": 0,
@@ -976,7 +976,7 @@ var CURRICULUM_DATA = {
     },
     "INF01005": {
       "codigo": "INF01005",
-      "nome": "Comunicaï¿½ï¿½o de Dados E Tecnologias de Redes Emergentes",
+      "nome": "Comunicação de Dados e Tecnologias de Redes Emergentes",
       "creditos": 4,
       "carga_horaria": 60,
       "horas_extensao": 0,
@@ -991,7 +991,7 @@ var CURRICULUM_DATA = {
     },
     "ENG10051": {
       "codigo": "ENG10051",
-      "nome": "Dinï¿½mica E Controle de Robï¿½s",
+      "nome": "Dinmica E Controle de Robôs",
       "creditos": 4,
       "carga_horaria": 60,
       "horas_extensao": 0,
@@ -1007,7 +1007,7 @@ var CURRICULUM_DATA = {
     },
     "ENG04457": {
       "codigo": "ENG04457",
-      "nome": "Instrumentaï¿½ï¿½o A",
+      "nome": "Instrumentação A",
       "creditos": 4,
       "carga_horaria": 60,
       "horas_extensao": 0,
@@ -1024,7 +1024,7 @@ var CURRICULUM_DATA = {
     },
     "ENG10052": {
       "codigo": "ENG10052",
-      "nome": "Laboratï¿½rio de Robï¿½tica",
+      "nome": "Laboratório de Robótica",
       "creditos": 2,
       "carga_horaria": 30,
       "horas_extensao": 0,
@@ -1054,7 +1054,7 @@ var CURRICULUM_DATA = {
     },
     "ECP99001": {
       "codigo": "ECP99001",
-      "nome": "Projeto de Final de Curso de Engenharia de Computaï¿½ï¿½o",
+      "nome": "Projeto de Final de Curso de Engenharia de Computação",
       "creditos": 2,
       "carga_horaria": 30,
       "horas_extensao": 0,
@@ -1067,7 +1067,7 @@ var CURRICULUM_DATA = {
     },
     "INF01034": {
       "codigo": "INF01034",
-      "nome": "Robï¿½tica Mï¿½vel Inteligente",
+      "nome": "Robótica Móvel Inteligente",
       "creditos": 4,
       "carga_horaria": 60,
       "horas_extensao": 0,
@@ -1115,7 +1115,7 @@ var CURRICULUM_DATA = {
     },
     "HUM04020": {
       "codigo": "HUM04020",
-      "nome": "Sociedade da Informaï¿½ï¿½o",
+      "nome": "Sociedade da Informação",
       "creditos": 4,
       "carga_horaria": 60,
       "horas_extensao": 0,
@@ -1128,7 +1128,7 @@ var CURRICULUM_DATA = {
     },
     "ENG04034": {
       "codigo": "ENG04034",
-      "nome": "Tï¿½picos Especiais em Engenharia de Computaï¿½ï¿½o II",
+      "nome": "Tópicos Especiais em Engenharia de Computação II",
       "creditos": 4,
       "carga_horaria": 60,
       "horas_extensao": 0,
@@ -1141,7 +1141,7 @@ var CURRICULUM_DATA = {
     },
     "INF01053": {
       "codigo": "INF01053",
-      "nome": "Tï¿½picos Especiais em Engenharia de Computaï¿½ï¿½o IV",
+      "nome": "Tópicos Especiais em Engenharia de Computação IV",
       "creditos": 2,
       "carga_horaria": 30,
       "horas_extensao": 0,
@@ -1154,7 +1154,7 @@ var CURRICULUM_DATA = {
     },
     "INF05025": {
       "codigo": "INF05025",
-      "nome": "Tï¿½picos Especiais em Engenharia de Computaï¿½ï¿½o VI",
+      "nome": "Tópicos Especiais em Engenharia de Computação VI",
       "creditos": 2,
       "carga_horaria": 30,
       "horas_extensao": 0,
@@ -1198,7 +1198,7 @@ var CURRICULUM_DATA = {
     },
     "INF01032": {
       "codigo": "INF01032",
-      "nome": "Empreendimento em Informï¿½tica",
+      "nome": "Empreendimento em Informática",
       "creditos": 4,
       "carga_horaria": 60,
       "horas_extensao": 0,
@@ -1226,7 +1226,7 @@ var CURRICULUM_DATA = {
     },
     "EDU03071": {
       "codigo": "EDU03071",
-      "nome": "Lï¿½ngua Brasileira de Sinais (libras)",
+      "nome": "Língua Brasileira de Sinais (Libras)",
       "creditos": 2,
       "carga_horaria": 30,
       "horas_extensao": 0,
@@ -1239,7 +1239,7 @@ var CURRICULUM_DATA = {
     },
     "ENG04434": {
       "codigo": "ENG04434",
-      "nome": "Princï¿½pios de Comunicaï¿½ï¿½o",
+      "nome": "Princípios de Comunicação",
       "creditos": 4,
       "carga_horaria": 60,
       "horas_extensao": 0,
@@ -1288,7 +1288,7 @@ var CURRICULUM_DATA = {
     },
     "ENG04057": {
       "codigo": "ENG04057",
-      "nome": "Teste de Sistemas Eletrï¿½nicos",
+      "nome": "Teste de Sistemas Eletrônicos",
       "creditos": 4,
       "carga_horaria": 60,
       "horas_extensao": 0,
@@ -1304,7 +1304,7 @@ var CURRICULUM_DATA = {
     },
     "INF05026": {
       "codigo": "INF05026",
-      "nome": "Tï¿½picos Especiais em Engenharia de Computaï¿½ï¿½o VII",
+      "nome": "Tópicos Especiais em Engenharia de Computação VII",
       "creditos": 4,
       "carga_horaria": 60,
       "horas_extensao": 0,
@@ -1317,7 +1317,7 @@ var CURRICULUM_DATA = {
     },
     "INF01081": {
       "codigo": "INF01081",
-      "nome": "Aprendizado Profundo para Computaï¿½ï¿½o Visual",
+      "nome": "Aprendizado Profundo para Computação Visual",
       "creditos": 4,
       "carga_horaria": 60,
       "horas_extensao": 0,
@@ -1336,7 +1336,7 @@ var CURRICULUM_DATA = {
     },
     "INF01112": {
       "codigo": "INF01112",
-      "nome": "Arquitetura E Organizaï¿½ï¿½o de Computadores II",
+      "nome": "Arquitetura e Organização de Computadores II",
       "creditos": 4,
       "carga_horaria": 60,
       "horas_extensao": 0,
@@ -1367,7 +1367,7 @@ var CURRICULUM_DATA = {
     },
     "ENG04038": {
       "codigo": "ENG04038",
-      "nome": "Eletrï¿½nica III",
+      "nome": "Eletrônica III",
       "creditos": 6,
       "carga_horaria": 90,
       "horas_extensao": 0,
@@ -1383,7 +1383,7 @@ var CURRICULUM_DATA = {
     },
     "INF01015": {
       "codigo": "INF01015",
-      "nome": "Gerï¿½ncia E Aplicaï¿½ï¿½es em Redes",
+      "nome": "Gerência e Aplicações em Redes",
       "creditos": 4,
       "carga_horaria": 60,
       "horas_extensao": 0,
@@ -1398,7 +1398,7 @@ var CURRICULUM_DATA = {
     },
     "INF01107": {
       "codigo": "INF01107",
-      "nome": "Introduï¿½ï¿½o Ï¿½ Arquitetura de Computadores",
+      "nome": "Introdução à Arquitetura de Computadores",
       "creditos": 4,
       "carga_horaria": 60,
       "horas_extensao": 0,
@@ -1411,7 +1411,7 @@ var CURRICULUM_DATA = {
     },
     "INF01216": {
       "codigo": "INF01216",
-      "nome": "Modelagem E Gerenciamento de Processos de Negï¿½cio",
+      "nome": "Modelagem e Gerenciamento de Processos de Negócio",
       "creditos": 4,
       "carga_horaria": 60,
       "horas_extensao": 0,
@@ -1426,7 +1426,7 @@ var CURRICULUM_DATA = {
     },
     "INF01121": {
       "codigo": "INF01121",
-      "nome": "Modelos de Linguagem de Programaï¿½ï¿½o",
+      "nome": "Modelos de Linguagem de Programação",
       "creditos": 4,
       "carga_horaria": 60,
       "horas_extensao": 0,
@@ -1441,7 +1441,7 @@ var CURRICULUM_DATA = {
     },
     "ENG04065": {
       "codigo": "ENG04065",
-      "nome": "Projeto de Sistemas Analï¿½gicos E Mistos Integrados",
+      "nome": "Projeto de Sistemas Analógicos e Mistos Integrados",
       "creditos": 4,
       "carga_horaria": 60,
       "horas_extensao": 0,
@@ -1476,7 +1476,7 @@ var CURRICULUM_DATA = {
     },
     "INF05028": {
       "codigo": "INF05028",
-      "nome": "Projeto E Anï¿½lise de Algoritmos II",
+      "nome": "Projeto e Análise de Algoritmos II",
       "creditos": 4,
       "carga_horaria": 60,
       "horas_extensao": 0,
@@ -1491,7 +1491,7 @@ var CURRICULUM_DATA = {
     },
     "ENG10054": {
       "codigo": "ENG10054",
-      "nome": "Robï¿½tica Mï¿½vel",
+      "nome": "Robótica Móvel",
       "creditos": 4,
       "carga_horaria": 60,
       "horas_extensao": 0,
@@ -1524,7 +1524,7 @@ var CURRICULUM_DATA = {
     },
     "INF01018": {
       "codigo": "INF01018",
-      "nome": "Sistemas Operacionais Distribuï¿½dos E de Redes",
+      "nome": "Sistemas Operacionais Distribuídos e de Redes",
       "creditos": 4,
       "carga_horaria": 60,
       "horas_extensao": 0,
@@ -1539,7 +1539,7 @@ var CURRICULUM_DATA = {
     },
     "INF05512": {
       "codigo": "INF05512",
-      "nome": "Teoria dos Grafos E Anï¿½lise Combinatï¿½ria",
+      "nome": "Teoria dos Grafos e Análise Combinatória",
       "creditos": 4,
       "carga_horaria": 60,
       "horas_extensao": 0,
@@ -1554,7 +1554,7 @@ var CURRICULUM_DATA = {
     },
     "INF05009": {
       "codigo": "INF05009",
-      "nome": "Tï¿½picos Especiais em Computaï¿½ï¿½o IX",
+      "nome": "Tópicos Especiais em Computação IX",
       "creditos": 4,
       "carga_horaria": 60,
       "horas_extensao": 0,
@@ -1567,7 +1567,7 @@ var CURRICULUM_DATA = {
     },
     "INF01054": {
       "codigo": "INF01054",
-      "nome": "Tï¿½picos Especiais em Computaï¿½ï¿½o VII",
+      "nome": "Tópicos Especiais em Computação VII",
       "creditos": 4,
       "carga_horaria": 60,
       "horas_extensao": 0,
@@ -1580,7 +1580,7 @@ var CURRICULUM_DATA = {
     },
     "INF01055": {
       "codigo": "INF01055",
-      "nome": "Tï¿½picos Especiais em Computaï¿½ï¿½o VIII",
+      "nome": "Tópicos Especiais em Computação VIII",
       "creditos": 4,
       "carga_horaria": 60,
       "horas_extensao": 0,
@@ -1593,7 +1593,7 @@ var CURRICULUM_DATA = {
     },
     "INF01063": {
       "codigo": "INF01063",
-      "nome": "Tï¿½picos Especiais em Computaï¿½ï¿½o Xii",
+      "nome": "Tópicos Especiais em Computação Xii",
       "creditos": 4,
       "carga_horaria": 60,
       "horas_extensao": 0,
@@ -1606,7 +1606,7 @@ var CURRICULUM_DATA = {
     },
     "INF01079": {
       "codigo": "INF01079",
-      "nome": "Tï¿½picos Especiais em Computaï¿½ï¿½o Xl",
+      "nome": "Tópicos Especiais em Computação Xl",
       "creditos": 4,
       "carga_horaria": 60,
       "horas_extensao": 0,
@@ -1619,7 +1619,7 @@ var CURRICULUM_DATA = {
     },
     "INF01080": {
       "codigo": "INF01080",
-      "nome": "Tï¿½picos Especiais em Computaï¿½ï¿½o Xli",
+      "nome": "Tópicos Especiais em Computação Xli",
       "creditos": 4,
       "carga_horaria": 60,
       "horas_extensao": 0,
@@ -1632,7 +1632,7 @@ var CURRICULUM_DATA = {
     },
     "INF05030": {
       "codigo": "INF05030",
-      "nome": "Tï¿½picos Especiais em Computaï¿½ï¿½o Xlii",
+      "nome": "Tópicos Especiais em Computação Xlii",
       "creditos": 4,
       "carga_horaria": 60,
       "horas_extensao": 0,
@@ -1645,7 +1645,7 @@ var CURRICULUM_DATA = {
     },
     "INF05031": {
       "codigo": "INF05031",
-      "nome": "Tï¿½picos Especiais em Computaï¿½ï¿½o Xliii",
+      "nome": "Tópicos Especiais em Computação Xliii",
       "creditos": 4,
       "carga_horaria": 60,
       "horas_extensao": 0,
@@ -1658,7 +1658,7 @@ var CURRICULUM_DATA = {
     },
     "INF05032": {
       "codigo": "INF05032",
-      "nome": "Tï¿½picos Especiais em Computaï¿½ï¿½o Xliv",
+      "nome": "Tópicos Especiais em Computação Xliv",
       "creditos": 4,
       "carga_horaria": 60,
       "horas_extensao": 0,
@@ -1671,7 +1671,7 @@ var CURRICULUM_DATA = {
     },
     "INF05033": {
       "codigo": "INF05033",
-      "nome": "Tï¿½picos Especiais em Computaï¿½ï¿½o Xlv",
+      "nome": "Tópicos Especiais em Computação Xlv",
       "creditos": 4,
       "carga_horaria": 60,
       "horas_extensao": 0,
@@ -1684,7 +1684,7 @@ var CURRICULUM_DATA = {
     },
     "INF05034": {
       "codigo": "INF05034",
-      "nome": "Tï¿½picos Especiais em Computaï¿½ï¿½o Xlvi",
+      "nome": "Tópicos Especiais em Computação Xlvi",
       "creditos": 4,
       "carga_horaria": 60,
       "horas_extensao": 0,
@@ -1697,7 +1697,7 @@ var CURRICULUM_DATA = {
     },
     "INF05013": {
       "codigo": "INF05013",
-      "nome": "Tï¿½picos Especiais em Computaï¿½ï¿½o Xv",
+      "nome": "Tópicos Especiais em Computação Xv",
       "creditos": 4,
       "carga_horaria": 60,
       "horas_extensao": 0,
@@ -1710,7 +1710,7 @@ var CURRICULUM_DATA = {
     },
     "INF01078": {
       "codigo": "INF01078",
-      "nome": "Tï¿½picos Especiais em Computaï¿½ï¿½o Xxxix",
+      "nome": "Tópicos Especiais em Computação Xxxix",
       "creditos": 4,
       "carga_horaria": 60,
       "horas_extensao": 0,
@@ -1723,7 +1723,7 @@ var CURRICULUM_DATA = {
     },
     "INF01076": {
       "codigo": "INF01076",
-      "nome": "Tï¿½picos Especiais em Computaï¿½ï¿½o Xxxvii",
+      "nome": "Tópicos Especiais em Computação Xxxvii",
       "creditos": 4,
       "carga_horaria": 60,
       "horas_extensao": 0,
@@ -1736,7 +1736,7 @@ var CURRICULUM_DATA = {
     },
     "INF01077": {
       "codigo": "INF01077",
-      "nome": "Tï¿½picos Especiais em Computaï¿½ï¿½o Xxxviii",
+      "nome": "Tópicos Especiais em Computação Xxxviii",
       "creditos": 4,
       "carga_horaria": 60,
       "horas_extensao": 0,
@@ -1749,7 +1749,7 @@ var CURRICULUM_DATA = {
     },
     "ENG10057": {
       "codigo": "ENG10057",
-      "nome": "Tï¿½picos Especiais em Engenharia de Computaï¿½ï¿½o IX",
+      "nome": "Tópicos Especiais em Engenharia de Computação IX",
       "creditos": 4,
       "carga_horaria": 60,
       "horas_extensao": 0,
@@ -1762,7 +1762,7 @@ var CURRICULUM_DATA = {
     },
     "ENG10056": {
       "codigo": "ENG10056",
-      "nome": "Tï¿½picos Especiais em Engenharia de Computaï¿½ï¿½o VIII",
+      "nome": "Tópicos Especiais em Engenharia de Computação VIII",
       "creditos": 2,
       "carga_horaria": 30,
       "horas_extensao": 0,
@@ -1775,7 +1775,7 @@ var CURRICULUM_DATA = {
     },
     "ENG10058": {
       "codigo": "ENG10058",
-      "nome": "Tï¿½picos Especiais em Engenharia de Computaï¿½ï¿½o X",
+      "nome": "Tópicos Especiais em Engenharia de Computação X",
       "creditos": 6,
       "carga_horaria": 90,
       "horas_extensao": 0,
@@ -1788,7 +1788,7 @@ var CURRICULUM_DATA = {
     },
     "INF01030": {
       "codigo": "INF01030",
-      "nome": "Visï¿½o Computacional II",
+      "nome": "Visão Computacional II",
       "creditos": 4,
       "carga_horaria": 60,
       "horas_extensao": 0,
