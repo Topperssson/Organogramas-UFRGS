@@ -63,7 +63,7 @@ Acquire official curriculum structures from UFRGS systems (COMGRAD, Portal de Gr
      - Visual Grid Matrix:
        `https://www1.ufrgs.br/PortalEnsino/GraduacaoCurriculos/plone.php?r=grade&curso=<CURSO>&habilitacao=<HABILITACAO>&curriculo=<CURRICULO>`
    > [!IMPORTANT]
-   > Never hand-craft curriculum JSONs or assume `curriculo=1`. Many active UFRGS curricula use 2–3 digit catalog IDs (e.g., `324/77/216` for Mecânica, `322/75/211` for Produção, `318/72/207` for Computação, `323/76/212` for Elétrica). Always discover the live `(curso, habilitacao, curriculo)` triple from the official graduation page (`https://www.ufrgs.br/site/ensino/graduacao/<curso>/`) and scrape via `dev_tests/generate_batch2_curricula.py`'s `scrape_single_track()` parser.
+   > Never hand-craft curriculum JSONs or assume `curriculo=1`. Many active UFRGS curricula use 2–3 digit catalog IDs (e.g., `324/77/216` for Mecânica, `322/75/211` for Produção, `318/72/207` for Computação, `323/76/212` for Elétrica). Always discover the live `(curso, habilitacao, curriculo)` triple from the official graduation page (`https://www.ufrgs.br/site/ensino/graduacao/<curso>/`), run a pre-flight dry-run via `dev_tests/generate_batch2_curricula.py`'s `scrape_single_track(spec, session)` + `write_single_track_bundle(folder, payload)`, and verify the curriculum is populated. Some newly created UFRGS courses return HTTP 200 with *"em construção — Esta formação ainda não teve atividades cadastradas"* (0 credits); do **not** scaffold empty simulators for them — record them as pending in `docs/checklist-cursos.md`.
 
 2. **Schema Standardization:**
    Each course item must conform strictly to the standard schema:
@@ -239,6 +239,7 @@ The test suite must verify:
 5. **DAG Acyclicity**: Kahn's topological sort confirms zero dependency cycles.
 6. **Persistence Isolation**: Turn/course keys do not collide with other simulators.
 7. **JSON Export/Import**: Exported payloads carry the required schema tags.
+8. **Headless Engine Init (`createEngine`) & Parity Shifts**: Verify every mandatory course is allocated and every elective starts in the Elective Bank (`semester: null`). Note that official UFRGS `plone.php` catalogs occasionally assign a mandatory course an `etapa_sugerida` whose parity conflicts with its `periodicidade` (`"1"` or `"2"`, e.g. Engenharia de Energia `ENG03133`/`ENG03134`); `createEngine` intentionally shifts these (and downstream dependents) to the next valid parity semester, so validator assertions must allow expected parity-adjusted semesters rather than assuming strict `alloc.semester === etapa_sugerida`.
 
 ```powershell
 # Run course-specific test suite
@@ -254,8 +255,9 @@ node dev_tests/validate_all_projects.js
 
 - [ ] Ingest curriculum from official UFRGS portal or `plone.php` iframe.
 - [ ] Determine shift requirements (Single-track, Diurno/Noturno, or FDC specialization).
-- [ ] Clone 6 distribution files from benchmark (`dist/engenharia-producao/`, `dist/ciencias-economicas/`, etc.).
-- [ ] Inject `curriculum_data.js` and `curriculum_data.json`.
+- [ ] Run pre-flight `scrape_single_track(spec, session)` check (skip courses marked `"em construção"` on `plone.php`).
+- [ ] Write `curriculum_data.json` and `curriculum_data.js` via `write_single_track_bundle(folder, payload)`.
+- [ ] Register course in `COURSES_MANIFEST` inside `dev_tests/sync_all_simulators.py` and run `python dev_tests/sync_all_simulators.py` (never clone/edit `organograma.html`, `styles.css`, or `app.js` manually).
 - [ ] Ensure `localStorage` key names and export prefixes are unique.
 - [ ] Configure header titles with `Organograma <Curso>` and badge `UFRGS`.
 - [ ] Verify 10-color pastel classes and filter chips.
