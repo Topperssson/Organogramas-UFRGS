@@ -12,7 +12,7 @@
   - `curriculum_data.js`: Vanilla JS fallback enabling zero-server `file://` execution.
   - `curriculum_data.json`: Master JSON curriculum schema for programmatic validation and imports.
   - `README.md`: Guia de utilização e especificidades curriculares do curso.
-- **`dev_tests/`**: Automated validation suites (`validate_all_projects.js`, `validate_eletrica.js`, etc.), scraping converters, and official curriculum generators.
+- **`dev_tests/`**: Automated validation suites (`validate_all_projects.js`, `validate_eletrica.js`, etc.), canonical simulator templates (`dev_tests/canonical/{organograma.html,styles.css,app.js}`), deterministic 16-course sync generator (`sync_all_simulators.py`), and official `plone.php` scrapers.
 - **`planos-curriculares-salvos/`**: User-saved curricular snapshots and test state fixtures.
 - **`.agents/skills/academic-curriculum-planner/`**: Dedicated domain skill providing architectural guidelines, scraping specs, and DAG solver references.
 
@@ -27,6 +27,7 @@
 ### 2. Strict Isolation between `dist/` and `dev_tests/`
 - Production distribution folders (`dist/<curso>/`) must remain strictly pristine: **exactly 6 production files**, 0 test files, 0 build artifacts, and 0 temporary files.
 - Automated validation suites and generators reside exclusively in `dev_tests/`.
+- **Canonical Single-Source Sync**: Never patch `organograma.html`, `styles.css`, or `app.js` ad-hoc inside individual `dist/<curso>/` folders. Edit `dev_tests/canonical/` and run `python dev_tests/sync_all_simulators.py` so all 16 standalone 6-file bundles stay 100% synchronized.
 
 ### 3. Isolation of `localStorage` Keys & Export Prefixes
 - Each course simulator MUST declare a distinct and collision-free `localStorage` storage key to guarantee zero cross-contamination:
@@ -53,7 +54,7 @@
   - If $S \le \text{Semestre}(P)$ for any allocated prerequisite $P$, $A$ is pushed to $\max(\text{Semestre}(P)) + 1$.
   - All direct and indirect dependents of $A$ violating the temporal rule are pushed to subsequent valid semesters.
 - **Semester Parity**: Disciplines marked with `periodicity: "/1"` can only reside in odd semesters; `periodicity: "/2"` only in even semesters.
-- **Minimum Credit Barriers (`min_credits`)**: Real-time evaluation of accumulated credits prior to the target semester. Disciplines with unsatisfied credit thresholds automatically advance to the first compliant semester.
+- **Minimum Credit Barriers (`min_credits`)**: Real-time evaluation of accumulated credits strictly prior to the target semester. Disciplines with unsatisfied credit thresholds automatically advance to the first compliant semester **only when total credits currently on the board (`calcAccum(51)`) can satisfy `min_credits`**; otherwise, keep the discipline in its prerequisite-valid/nominal semester with the `🔒 Requer X cr; Atual: Y` warning badge (preventing false Semester 44/51 overflow before electives are placed).
 - **FDC Track Commutation**: When switching FDCs (in ECA), non-shared mandatory courses are safely demoted to the Elective Bank (`semester: null`), while new track courses are allocated without breaking completed history.
 - **Dynamic $S_{\max} + 1$ Buffer**: Display strictly $N_{\text{visíveis}} = \min(20, \max(1, S_{\max} + 1))$ columns. Column $S_{\max} + 1$ acts as the dashed drop target.
 - **Overflow Protection**: Dependencies cascading past the 20th semester receive the non-blocking badge `⚠️ Semestre 20+` without crashing or corrupting the graph state.

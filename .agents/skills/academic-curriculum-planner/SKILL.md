@@ -26,13 +26,14 @@ dist/<curso>/
 └── README.md               # User guide and course-specific curriculum reference
 ```
 
-### 2. Token Economy & Boilerplate Reuse (The Ladder Rule)
-**Never rewrite HTML, CSS, or the canvas engine from scratch.**
-Always clone from the closest architectural benchmark in `dist/`:
-- **Single-Track Curriculum (No FDC, No Shift)**: Clone from `dist/engenharia-producao/` or `dist/engenharia-mecanica/`.
-- **Multi-Shift Curriculum (Diurno vs. Noturno)**: Clone from `dist/ciencias-economicas/`.
-- **Elective Track Specialization (Formação Diversificada Complementar / FDC)**: Clone from `dist/engenharia-controle-automacao/`.
-- **Cross-Institute Joint Curriculum (Hardware + Software)**: Clone from `dist/engenharia-computacao/`.
+### 2. Canonical Template & Deterministic Sync (Single Source of Truth)
+**Never edit `organograma.html`, `styles.css`, or `app.js` manually inside individual `dist/<curso>/` folders.**
+- Edit the unified templates in `dev_tests/canonical/{organograma.html,styles.css,app.js}` (which natively support single-track, multi-shift, FDC, 8–11 pastel stages, accent-insensitive search, alternative groups, and collapsible legend).
+- Register or update course metadata in `COURSES_MANIFEST` inside `dev_tests/sync_all_simulators.py` and run:
+  ```powershell
+  python dev_tests/sync_all_simulators.py
+  ```
+- This preserves strictly 6 standalone `file://`-compatible files in every `dist/<curso>/` folder with zero drift.
 
 ---
 
@@ -62,7 +63,7 @@ Acquire official curriculum structures from UFRGS systems (COMGRAD, Portal de Gr
      - Visual Grid Matrix:
        `https://www1.ufrgs.br/PortalEnsino/GraduacaoCurriculos/plone.php?r=grade&curso=<CURSO>&habilitacao=<HABILITACAO>&curriculo=<CURRICULO>`
    > [!IMPORTANT]
-   > Notice that `curriculo` is typically `1` (the curriculum edition/version), while `curso` is the 3-digit institutional ID (e.g. `curso=714`, `habilitacao=144`, `curriculo=1` for ECA). Querying with `curriculo=curso` causes a redirect to empty pages.
+   > Never hand-craft curriculum JSONs or assume `curriculo=1`. Many active UFRGS curricula use 2–3 digit catalog IDs (e.g., `324/77/216` for Mecânica, `322/75/211` for Produção, `318/72/207` for Computação, `323/76/212` for Elétrica). Always discover the live `(curso, habilitacao, curriculo)` triple from the official graduation page (`https://www.ufrgs.br/site/ensino/graduacao/<curso>/`) and scrape via `dev_tests/generate_batch2_curricula.py`'s `scrape_single_track()` parser.
 
 2. **Schema Standardization:**
    Each course item must conform strictly to the standard schema:
@@ -184,9 +185,11 @@ function cascadeMove(courseCode, targetSemester, visited = new Set()) {
 
 1. **Parity Check (`/1` vs. `/2`):**
    - If a course has `periodicity: "/1"` and is placed in an even semester, or `periodicity: "/2"` in an odd semester, flag a visual warning badge (`⚠️ Oferta Semestral Desalinhada`) and provide one-click correction to the nearest valid parity semester.
-2. **Minimum Credits Barrier (`min_credits`):**
-   - When calculating status for course $B$, sum all credits allocated to strictly earlier semesters ($< \text{Semestre}(B)$).
-   - If $\sum \text{Credits} < B.\text{min\_credits}$, show a barrier tag (e.g. `🔒 Requer 180 cr; Atual: 164`) and add `.card-credit-warning` styling to the card border.
+2. **Minimum Credits Barrier (`min_credits`) — Non-Overflow Guard (`resolveMinCreditsSemester`):**
+   - Sum all credits allocated to strictly earlier semesters ($< \text{Semestre}(B)$).
+   - Before advancing a course forward to satisfy `min_credits`, verify `calcAccum(51) >= min_credits`. If the total credits currently placed on the board cannot satisfy the threshold (e.g., mandatory-only board before electives are added), keep the course in its prerequisite-valid/nominal semester instead of pushing it to Semester 44/51, and render `🔒 Requer X cr; Atual: Y` (turning green `✓ Mín. X cr` once satisfied).
+3. **Exclusive Alternative Groups (`getAlternativeGroup` / `swapAlternative`):**
+   - Collapse mutually exclusive alternatives in `getEffectivePrereqs()` and promote the selected alternative to `obrigatoria` via `resolveAlternativeType()` so credit counters and badges stay accurate on swap.
 
 ---
 
@@ -214,6 +217,12 @@ function cascadeMove(courseCode, targetSemester, visited = new Set()) {
 4. **File System Access API & Native Canvas 2D Export:**
    - **JSON Save/Load:** Use `window.showSaveFilePicker()` with fallback to `<a download>`. Always embed metadata.
    - **Canvas 2D Export:** Draw the grid, cards, pastel badges, and SVG-like bezier connection lines directly onto an offscreen HTML5 `<canvas>` scaled with `devicePixelRatio * 2`. Export as high-res PNG (`canvas.toBlob()`) and PDF via native Canvas 2D / `jsPDF` fallback without bundling heavy third-party server tools.
+5. **UI/UX Layout & Accessibility Invariants:**
+   - Use accent-insensitive search (`normalizeSearchText`) in both the canvas filter and elective bank drawer.
+   - Start `Legenda & Atalhos` collapsed (`collapsed` class, `aria-expanded="false"`) so it never occludes cards in dense columns (≥7 cards in Semestre 1).
+   - Anchor `.toast-container` bottom-right (`right: 24px; left: auto;`).
+   - Keep `.brand-text h1` and `.planned-row` wrappable (`flex-wrap: wrap`) so the `UFRGS` badge never collides with the `◀` collapse button and `Duração` never clips.
+   - Always verify rendered simulators in a live browser (`1440×900`, 0 console/network errors, fresh state) in addition to `node dev_tests/validate_all_projects.js`, since static tests do not catch runtime DAG overflow, CSS clipping, or search/swap regressions.
 
 ---
 
