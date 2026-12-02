@@ -10,12 +10,12 @@
 ## 📈 Progresso Geral
 
 - **Total de Graduações Oficiais Mapeadas**: 88
-- **Concluídos**: 35
-- **Pendentes**: 53
-- **Taxa de Conclusão**: ~39.8%
+- **Concluídos**: 62
+- **Pendentes**: 26
+- **Taxa de Conclusão**: ~70.5%
 
 ```
-[██████████░░░░░░░░░░░░░░░░] 35 / 88 Concluídos
+[███████████████████░░░░░░░] 62 / 88 Concluídos
 ```
 
 ---
@@ -60,39 +60,39 @@
 
 ## 3. 📊 Economia, Gestão e Negócios
 
-- [ ] Administração
-- [ ] Administração Pública e Social
-- [ ] Ciências Atuariais
-- [ ] Ciências Contábeis
+- [x] **Administração** — [`dist/administracao/`](file:///C:/dev/organogramas-ufrgs/dist/administracao/) (139 disc., 200 cr, Diurno e Noturno)
+- [x] **Administração Pública e Social** — [`dist/administracao-publica-social/`](file:///C:/dev/organogramas-ufrgs/dist/administracao-publica-social/) (96 disc., 196 cr)
+- [x] **Ciências Atuariais** — [`dist/ciencias-atuariais/`](file:///C:/dev/organogramas-ufrgs/dist/ciencias-atuariais/) (72 disc., 190 cr)
+- [x] **Ciências Contábeis** — [`dist/ciencias-contabeis/`](file:///C:/dev/organogramas-ufrgs/dist/ciencias-contabeis/) (98 disc., 200 cr)
 - [x] **Ciências Econômicas** — [`dist/ciencias-economicas/`](file:///C:/dev/organogramas-ufrgs/dist/ciencias-economicas/) (166 disc., 172 cr, Diurno e Noturno)
-- [ ] Cooperativismo
-- [ ] Gestão Pública e Desenvolvimento Regional – Litoral Norte
-- [ ] Políticas Públicas
-- [ ] Relações Internacionais
+- [x] **Cooperativismo** — [`dist/cooperativismo/`](file:///C:/dev/organogramas-ufrgs/dist/cooperativismo/) (48 disc., 214 cr)
+- [x] **Gestão Pública e Desenvolvimento Regional – Litoral Norte** — [`dist/gestao-publica-litoral-norte/`](file:///C:/dev/organogramas-ufrgs/dist/gestao-publica-litoral-norte/) (81 disc., 200 cr)
+- [x] **Políticas Públicas** — [`dist/politicas-publicas/`](file:///C:/dev/organogramas-ufrgs/dist/politicas-publicas/) (130 disc., 162 cr)
+- [x] **Relações Internacionais** — [`dist/relacoes-internacionais/`](file:///C:/dev/organogramas-ufrgs/dist/relacoes-internacionais/) (136 disc., 186 cr)
 
 ---
 
 ## 4. 🩺 Ciências da Saúde, Biológicas e Agrárias
 
-- [ ] Agronomia
-- [ ] Bacharelado em Desenvolvimento Rural
-- [ ] Biomedicina
-- [ ] Biotecnologia
-- [ ] Ciências Biológicas – Bacharelado
-- [ ] Ciências Biológicas – Biologia Marinha
-- [ ] Ciências Biológicas – Licenciatura
-- [ ] Ciências Biológicas – Licenciatura – EaD
-- [ ] Educação Física
-- [ ] Enfermagem
-- [ ] Farmácia
-- [ ] Fisioterapia
-- [ ] Fonoaudiologia
-- [ ] Medicina
-- [ ] Medicina Veterinária
-- [ ] Nutrição
-- [ ] Odontologia
-- [ ] Saúde Coletiva
-- [ ] Zootecnia
+- [x] **Agronomia** — [`dist/agronomia/`](file:///C:/dev/organogramas-ufrgs/dist/agronomia/) (169 disc., 283 cr)
+- [x] **Bacharelado em Desenvolvimento Rural** — [`dist/desenvolvimento-rural/`](file:///C:/dev/organogramas-ufrgs/dist/desenvolvimento-rural/) (39 disc., 215 cr)
+- [x] **Biomedicina** — [`dist/biomedicina/`](file:///C:/dev/organogramas-ufrgs/dist/biomedicina/) (120 disc., 284 cr)
+- [x] **Biotecnologia** — [`dist/biotecnologia/`](file:///C:/dev/organogramas-ufrgs/dist/biotecnologia/) (153 disc., 235 cr, Molecular e Bioinformática)
+- [x] **Ciências Biológicas – Bacharelado** — [`dist/ciencias-biologicas-bacharelado/`](file:///C:/dev/organogramas-ufrgs/dist/ciencias-biologicas-bacharelado/) (314 disc., 224 cr)
+- [x] **Ciências Biológicas – Biologia Marinha** — [`dist/ciencias-biologicas-marinha/`](file:///C:/dev/organogramas-ufrgs/dist/ciencias-biologicas-marinha/) (108 disc., 269 cr)
+- [x] **Ciências Biológicas – Licenciatura** — [`dist/ciencias-biologicas-licenciatura/`](file:///C:/dev/organogramas-ufrgs/dist/ciencias-biologicas-licenciatura/) (311 disc., 237 cr)
+- [x] **Ciências Biológicas – Licenciatura – EaD** — [`dist/ciencias-biologicas-licenciatura-ead/`](file:///C:/dev/organogramas-ufrgs/dist/ciencias-biologicas-licenciatura-ead/) (62 disc., 225 cr)
+- [x] **Educação Física** — [`dist/educacao-fisica/`](file:///C:/dev/organogramas-ufrgs/dist/educacao-fisica/) (136–146 disc., BEF e LEF)
+- [x] **Enfermagem** — [`dist/enfermagem/`](file:///C:/dev/organogramas-ufrgs/dist/enfermagem/) (61 disc., 272 cr)
+- [x] **Farmácia** — [`dist/farmacia/`](file:///C:/dev/organogramas-ufrgs/dist/farmacia/) (131 disc., 293 cr)
+- [x] **Fisioterapia** — [`dist/fisioterapia/`](file:///C:/dev/organogramas-ufrgs/dist/fisioterapia/) (95 disc., 252 cr)
+- [x] **Fonoaudiologia** — [`dist/fonoaudiologia/`](file:///C:/dev/organogramas-ufrgs/dist/fonoaudiologia/) (118 disc., 273 cr)
+- [x] **Medicina** — [`dist/medicina/`](file:///C:/dev/organogramas-ufrgs/dist/medicina/) (98 disc., 595 cr, 12 etapas)
+- [x] **Medicina Veterinária** — [`dist/medicina-veterinaria/`](file:///C:/dev/organogramas-ufrgs/dist/medicina-veterinaria/) (154 disc., 310 cr, 11 etapas)
+- [x] **Nutrição** — [`dist/nutricao/`](file:///C:/dev/organogramas-ufrgs/dist/nutricao/) (96 disc., 241 cr)
+- [x] **Odontologia** — [`dist/odontologia/`](file:///C:/dev/organogramas-ufrgs/dist/odontologia/) (97–103 disc., 328 cr, Diurno e Noturno 16 etapas)
+- [x] **Saúde Coletiva** — [`dist/saude-coletiva/`](file:///C:/dev/organogramas-ufrgs/dist/saude-coletiva/) (62 disc., 214 cr)
+- [x] **Zootecnia** — [`dist/zootecnia/`](file:///C:/dev/organogramas-ufrgs/dist/zootecnia/) (103 disc., 277 cr)
 
 ---
 

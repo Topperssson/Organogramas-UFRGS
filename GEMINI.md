@@ -66,6 +66,33 @@
   - **Design Visual**: `trajetoria_design_visual_ufrgs_v1` (prefix: `grade_design_visual_ufrgs`)
   - **Música**: `trajetoria_musica_lic_ufrgs_v1` / `trajetoria_musica_canto_ufrgs_v1` / `trajetoria_musica_composicao_ufrgs_v1` / `trajetoria_musica_cordas_sopros_ufrgs_v1` / `trajetoria_musica_regencia_ufrgs_v1` / `trajetoria_musica_teclado_ufrgs_v1` / `trajetoria_musica_popular_ufrgs_v1` / `trajetoria_musica_active_shift` (prefix: `grade_musica_ufrgs`)
   - **Teatro**: `trajetoria_teatro_lic_ufrgs_v1` / `trajetoria_teatro_direcao_ufrgs_v1` / `trajetoria_teatro_interpretacao_ufrgs_v1` / `trajetoria_teatro_escrita_ufrgs_v1` / `trajetoria_teatro_active_shift` (prefix: `grade_teatro_ufrgs`)
+  - **Administração**: `trajetoria_administracao_diurno_ufrgs_v1` / `trajetoria_administracao_noturno_ufrgs_v1` / `trajetoria_administracao_active_shift` (prefix: `grade_administracao_ufrgs`)
+  - **Administração Pública e Social**: `trajetoria_adm_publica_social_ufrgs_v1` (prefix: `grade_adm_publica_social_ufrgs`)
+  - **Ciências Atuariais**: `trajetoria_ciencias_atuariais_ufrgs_v1` (prefix: `grade_ciencias_atuariais_ufrgs`)
+  - **Ciências Contábeis**: `trajetoria_ciencias_contabeis_ufrgs_v1` (prefix: `grade_ciencias_contabeis_ufrgs`)
+  - **Cooperativismo**: `trajetoria_cooperativismo_ufrgs_v1` (prefix: `grade_cooperativismo_ufrgs`)
+  - **Gestão Pública e Desenvolvimento Regional (CLN)**: `trajetoria_gestao_publica_cln_ufrgs_v1` (prefix: `grade_gestao_publica_cln_ufrgs`)
+  - **Políticas Públicas**: `trajetoria_politicas_publicas_ufrgs_v1` (prefix: `grade_politicas_publicas_ufrgs`)
+  - **Relações Internacionais**: `trajetoria_relacoes_internacionais_ufrgs_v1` (prefix: `grade_relacoes_internacionais_ufrgs`)
+  - **Agronomia**: `trajetoria_agronomia_ufrgs_v1` (prefix: `grade_agronomia_ufrgs`)
+  - **Bacharelado em Desenvolvimento Rural**: `trajetoria_desenvolvimento_rural_ufrgs_v1` (prefix: `grade_desenvolvimento_rural_ufrgs`)
+  - **Biomedicina**: `trajetoria_biomedicina_ufrgs_v1` (prefix: `grade_biomedicina_ufrgs`)
+  - **Biotecnologia**: `trajetoria_biotecnologia_molecular_ufrgs_v1` / `trajetoria_biotecnologia_bioinformatica_ufrgs_v1` / `trajetoria_biotecnologia_active_shift` (prefix: `grade_biotecnologia_ufrgs`)
+  - **Ciências Biológicas – Bacharelado**: `trajetoria_bio_bacharelado_ufrgs_v1` (prefix: `grade_bio_bacharelado_ufrgs`)
+  - **Ciências Biológicas – Biologia Marinha**: `trajetoria_bio_marinha_ufrgs_v1` (prefix: `grade_bio_marinha_ufrgs`)
+  - **Ciências Biológicas – Licenciatura**: `trajetoria_bio_licenciatura_ufrgs_v1` (prefix: `grade_bio_licenciatura_ufrgs`)
+  - **Ciências Biológicas – Licenciatura EaD**: `trajetoria_bio_licenciatura_ead_ufrgs_v1` (prefix: `grade_bio_licenciatura_ead_ufrgs`)
+  - **Educação Física**: `trajetoria_ed_fisica_bach_ufrgs_v1` / `trajetoria_ed_fisica_lic_ufrgs_v1` / `trajetoria_ed_fisica_active_shift` (prefix: `grade_ed_fisica_ufrgs`)
+  - **Enfermagem**: `trajetoria_enfermagem_ufrgs_v1` (prefix: `grade_enfermagem_ufrgs`)
+  - **Farmácia**: `trajetoria_farmacia_ufrgs_v1` (prefix: `grade_farmacia_ufrgs`)
+  - **Fisioterapia**: `trajetoria_fisioterapia_ufrgs_v1` (prefix: `grade_fisioterapia_ufrgs`)
+  - **Fonoaudiologia**: `trajetoria_fonoaudiologia_ufrgs_v1` (prefix: `grade_fonoaudiologia_ufrgs`)
+  - **Medicina**: `trajetoria_medicina_ufrgs_v1` (prefix: `grade_medicina_ufrgs`)
+  - **Medicina Veterinária**: `trajetoria_med_veterinaria_ufrgs_v1` (prefix: `grade_med_veterinaria_ufrgs`)
+  - **Nutrição**: `trajetoria_nutricao_ufrgs_v1` (prefix: `grade_nutricao_ufrgs`)
+  - **Odontologia**: `trajetoria_odontologia_diurno_ufrgs_v1` / `trajetoria_odontologia_noturno_ufrgs_v1` / `trajetoria_odontologia_active_shift` (prefix: `grade_odontologia_ufrgs`)
+  - **Saúde Coletiva**: `trajetoria_saude_coletiva_ufrgs_v1` (prefix: `grade_saude_coletiva_ufrgs`)
+  - **Zootecnia**: `trajetoria_zootecnia_ufrgs_v1` (prefix: `grade_zootecnia_ufrgs`)
 
 ### 4. Mathematical DAG Constraint Solver Invariants
 - **Strict Temporal Dependency**: $\forall A \in \text{Prereqs}(B), \; \text{Semestre}(B) > \text{Semestre}(A)$.
@@ -96,4 +123,4 @@
 ```powershell
 node dev_tests/validate_all_projects.js
 ```
-All 35 curriculum simulators must achieve 100% PASS across syntax, DAG acyclicity, `localStorage` uniqueness, HTML interface cleanliness, and 6/6 distribution file hygiene.
+All 62 curriculum simulators must achieve 100% PASS across syntax, DAG acyclicity, `localStorage` uniqueness, HTML interface cleanliness, and 6/6 distribution file hygiene.
