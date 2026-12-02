@@ -1,7 +1,7 @@
 import re
 from pathlib import Path
 
-app_path = Path(r"C:\dev\projetos\ufrgs\dist\engenharia-mecanica\app.js")
+app_path = Path(__file__).resolve().parent.parent / "dist" / "engenharia-mecanica" / "app.js"
 content = app_path.read_text(encoding="utf-8")
 
 # 1. Update title / header comments
