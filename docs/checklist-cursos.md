@@ -22,23 +22,23 @@
 
 ## 1. 🏛️ Engenharias e Tecnologia
 
-- [x] **Engenharia de Controle e Automação** — [`dist/engenharia-controle-automacao/`](file:///C:/dev/organogramas-ufrgs/dist/engenharia-controle-automacao/) (83 disc., 222 cr, 4 FDCs dinâmicas)
-- [x] **Engenharia Mecânica** — [`dist/engenharia-mecanica/`](file:///C:/dev/organogramas-ufrgs/dist/engenharia-mecanica/) (80 disc., 223 cr)
-- [x] **Engenharia de Produção** — [`dist/engenharia-producao/`](file:///C:/dev/organogramas-ufrgs/dist/engenharia-producao/) (65 disc., 210 cr)
-- [x] **Engenharia Elétrica** — [`dist/engenharia-eletrica/`](file:///C:/dev/organogramas-ufrgs/dist/engenharia-eletrica/) (128 disc., 246 cr)
-- [x] **Engenharia de Computação** — [`dist/engenharia-computacao/`](file:///C:/dev/organogramas-ufrgs/dist/engenharia-computacao/) (122 disc., 148 cr)
 - [x] **Engenharia Ambiental** — [`dist/engenharia-ambiental/`](file:///C:/dev/organogramas-ufrgs/dist/engenharia-ambiental/) (148 disc., 279 cr)
 - [x] **Engenharia Cartográfica e de Agrimensura** — [`dist/engenharia-cartografica-agrimensura/`](file:///C:/dev/organogramas-ufrgs/dist/engenharia-cartografica-agrimensura/) (105 disc., 240 cr, 11 etapas)
 - [x] **Engenharia Civil** — [`dist/engenharia-civil/`](file:///C:/dev/organogramas-ufrgs/dist/engenharia-civil/) (161 disc., 291 cr)
 - [x] **Engenharia de Alimentos** — [`dist/engenharia-alimentos/`](file:///C:/dev/organogramas-ufrgs/dist/engenharia-alimentos/) (98 disc., 284 cr)
+- [x] **Engenharia de Computação** — [`dist/engenharia-computacao/`](file:///C:/dev/organogramas-ufrgs/dist/engenharia-computacao/) (122 disc., 148 cr)
+- [x] **Engenharia de Controle e Automação** — [`dist/engenharia-controle-automacao/`](file:///C:/dev/organogramas-ufrgs/dist/engenharia-controle-automacao/) (83 disc., 222 cr, 4 FDCs dinâmicas)
 - [x] **Engenharia de Energia** — [`dist/engenharia-energia/`](file:///C:/dev/organogramas-ufrgs/dist/engenharia-energia/) (108 disc., 258 cr)
 - [x] **Engenharia de Gestão de Energia – Litoral Norte** — [`dist/engenharia-gestao-energia/`](file:///C:/dev/organogramas-ufrgs/dist/engenharia-gestao-energia/) (96 disc., 259 cr)
 - [x] **Engenharia de Materiais** — [`dist/engenharia-materiais/`](file:///C:/dev/organogramas-ufrgs/dist/engenharia-materiais/) (126 disc., 262 cr)
 - [x] **Engenharia de Minas** — [`dist/engenharia-minas/`](file:///C:/dev/organogramas-ufrgs/dist/engenharia-minas/) (96 disc., 281 cr)
+- [x] **Engenharia de Produção** — [`dist/engenharia-producao/`](file:///C:/dev/organogramas-ufrgs/dist/engenharia-producao/) (65 disc., 210 cr)
 - [x] **Engenharia de Serviços – Litoral Norte** — [`dist/engenharia-servicos/`](file:///C:/dev/organogramas-ufrgs/dist/engenharia-servicos/) (122 disc., 293 cr)
+- [x] **Engenharia Elétrica** — [`dist/engenharia-eletrica/`](file:///C:/dev/organogramas-ufrgs/dist/engenharia-eletrica/) (128 disc., 246 cr)
 - [x] **Engenharia Física** — [`dist/engenharia-fisica/`](file:///C:/dev/organogramas-ufrgs/dist/engenharia-fisica/) (81 disc., 238 cr)
 - [x] **Engenharia Hídrica** — [`dist/engenharia-hidrica/`](file:///C:/dev/organogramas-ufrgs/dist/engenharia-hidrica/) (88 disc., 273 cr)
 - [ ] Engenharia Industrial – Campus Serra *(em construção no sistema UFRGS — 2140/220/2, sem atividades cadastradas)*
+- [x] **Engenharia Mecânica** — [`dist/engenharia-mecanica/`](file:///C:/dev/organogramas-ufrgs/dist/engenharia-mecanica/) (80 disc., 223 cr)
 - [x] **Engenharia Metalúrgica** — [`dist/engenharia-metalurgica/`](file:///C:/dev/organogramas-ufrgs/dist/engenharia-metalurgica/) (104 disc., 260 cr)
 - [x] **Engenharia Química** — [`dist/engenharia-quimica/`](file:///C:/dev/organogramas-ufrgs/dist/engenharia-quimica/) (171 disc., 239 cr)
 - [ ] Interdisciplinar em Ciência e Tecnologia – Litoral Norte
@@ -48,23 +48,23 @@
 ## 2. 💻 Ciências Exatas e da Natureza
 
 - [x] **Ciência da Computação** — [`dist/ciencia-computacao/`](file:///C:/dev/organogramas-ufrgs/dist/ciencia-computacao/) (144 disc., 204 cr, 9 etapas)
+- [ ] Computação e Robótica Educativa – EaD
 - [ ] Estatística
 - [ ] Física – Bacharelado
 - [ ] Física – Licenciatura
 - [ ] Geologia
 - [x] **Matemática – Bacharelado / Licenciatura** — [`dist/matematica/`](file:///C:/dev/organogramas-ufrgs/dist/matematica/) (191 disc. únicas, 4 habilitações/turnos + 3 FDCs)
 - [ ] Química – Bacharelado / Licenciatura / Tecnológica
-- [ ] Computação e Robótica Educativa – EaD
 
 ---
 
 ## 3. 📊 Economia, Gestão e Negócios
 
-- [x] **Ciências Econômicas** — [`dist/ciencias-economicas/`](file:///C:/dev/organogramas-ufrgs/dist/ciencias-economicas/) (166 disc., 172 cr, Diurno e Noturno)
 - [ ] Administração
 - [ ] Administração Pública e Social
 - [ ] Ciências Atuariais
 - [ ] Ciências Contábeis
+- [x] **Ciências Econômicas** — [`dist/ciencias-economicas/`](file:///C:/dev/organogramas-ufrgs/dist/ciencias-economicas/) (166 disc., 172 cr, Diurno e Noturno)
 - [ ] Cooperativismo
 - [ ] Gestão Pública e Desenvolvimento Regional – Litoral Norte
 - [ ] Políticas Públicas
@@ -74,6 +74,8 @@
 
 ## 4. 🩺 Ciências da Saúde, Biológicas e Agrárias
 
+- [ ] Agronomia
+- [ ] Bacharelado em Desenvolvimento Rural
 - [ ] Biomedicina
 - [ ] Biotecnologia
 - [ ] Ciências Biológicas – Bacharelado
@@ -90,8 +92,6 @@
 - [ ] Nutrição
 - [ ] Odontologia
 - [ ] Saúde Coletiva
-- [ ] Agronomia
-- [ ] Bacharelado em Desenvolvimento Rural
 - [ ] Zootecnia
 
 ---
