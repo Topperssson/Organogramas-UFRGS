@@ -1,7 +1,3 @@
-/**
- * Base Curricular Oficial - Engenharia de Controle e Automação (UFRGS)
- * Catálogo 2026/1
- */
 var CURRICULUM_DATA = {
   "curso": "Engenharia de Controle E Automação",
   "codigo": 714,
@@ -184,23 +180,23 @@ var CURRICULUM_DATA = {
     },
     {
       "disciplina_liberada": "ENG03092",
-      "nome_liberada": "Mecnica dos Solidos I - A",
+      "nome_liberada": "Mecânica dos Sólidos I - A",
       "disciplinas_liberadoras": [
-        "ENG03003"
+        "ENG03380"
       ],
-      "descricao": "Eng03003 - Mecnica dos Sólidos I"
+      "descricao": "Eng03003 - Mecânica dos Sólidos I"
     },
     {
       "disciplina_liberada": "ENG03004",
-      "nome_liberada": "Mecnica dos Sólidos II",
+      "nome_liberada": "Mecânica dos Sólidos II",
       "disciplinas_liberadoras": [
-        "ENG03003"
+        "ENG03380"
       ],
-      "descricao": "Eng03003 - Mecnica dos Sólidos I"
+      "descricao": "Eng03003 - Mecânica dos Sólidos I"
     },
     {
       "disciplina_liberada": "ENG07069",
-      "nome_liberada": "Princípios da Mecnica de Fluidos",
+      "nome_liberada": "Princípios da Mecânica de Fluidos",
       "disciplinas_liberadoras": [
         "ENG07017"
       ],
@@ -240,7 +236,7 @@ var CURRICULUM_DATA = {
     },
     {
       "disciplina_liberada": "ENG07086",
-      "nome_liberada": "Termodinmica E Transferência de Calor",
+      "nome_liberada": "Termodinâmica E Transferência de Calor",
       "disciplinas_liberadoras": [
         "ENG07031",
         "ENG07017"
@@ -408,7 +404,7 @@ var CURRICULUM_DATA = {
     },
     "QUI01009": {
       "codigo": "QUI01009",
-      "nome": "Quimica Fundamental A",
+      "nome": "Química Fundamental A",
       "creditos": 4,
       "carga_horaria": 60,
       "carga_horaria_extensao": 0,
@@ -561,7 +557,7 @@ var CURRICULUM_DATA = {
     },
     "ENG03041": {
       "codigo": "ENG03041",
-      "nome": "Mecnica Aplicada I",
+      "nome": "Mecânica Aplicada I",
       "creditos": 4,
       "carga_horaria": 60,
       "carga_horaria_extensao": 0,
@@ -751,7 +747,7 @@ var CURRICULUM_DATA = {
     },
     "ENG03042": {
       "codigo": "ENG03042",
-      "nome": "Mecnica Aplicada II",
+      "nome": "Mecânica Aplicada II",
       "creditos": 4,
       "carga_horaria": 60,
       "carga_horaria_extensao": 0,
@@ -968,7 +964,7 @@ var CURRICULUM_DATA = {
     },
     "ENG03092": {
       "codigo": "ENG03092",
-      "nome": "Mecnica dos Solidos I - A",
+      "nome": "Mecânica dos Sólidos I - A",
       "creditos": 4,
       "carga_horaria": 60,
       "carga_horaria_extensao": 0,
@@ -1031,7 +1027,7 @@ var CURRICULUM_DATA = {
     },
     "ENG03044": {
       "codigo": "ENG03044",
-      "nome": "Modelagem de Sistemas Mecnicos",
+      "nome": "Modelagem de Sistemas Mecânicos",
       "creditos": 4,
       "carga_horaria": 60,
       "carga_horaria_extensao": 0,
@@ -1126,7 +1122,7 @@ var CURRICULUM_DATA = {
     },
     "ENG03004": {
       "codigo": "ENG03004",
-      "nome": "Mecnica dos Sólidos II",
+      "nome": "Mecânica dos Sólidos II",
       "creditos": 4,
       "carga_horaria": 60,
       "carga_horaria_extensao": 0,
@@ -1189,7 +1185,7 @@ var CURRICULUM_DATA = {
     },
     "ENG07086": {
       "codigo": "ENG07086",
-      "nome": "Termodinmica E Transferência de Calor",
+      "nome": "Termodinâmica E Transferência de Calor",
       "creditos": 5,
       "carga_horaria": 75,
       "carga_horaria_extensao": 0,
@@ -1315,7 +1311,7 @@ var CURRICULUM_DATA = {
     },
     "ENG07069": {
       "codigo": "ENG07069",
-      "nome": "Princípios da Mecnica de Fluidos",
+      "nome": "Princípios da Mecânica de Fluidos",
       "creditos": 2,
       "carga_horaria": 30,
       "carga_horaria_extensao": 0,
@@ -1691,14 +1687,14 @@ var CURRICULUM_DATA = {
     },
     "ENG10051": {
       "codigo": "ENG10051",
-      "nome": "Dinmica E Controle de Robôs",
+      "nome": "Dinâmica E Controle de Robôs",
       "creditos": 4,
       "carga_horaria": 60,
       "carga_horaria_extensao": 0,
       "etapa_sugerida": null,
       "tipo_padrao": "eletiva",
       "prerequisitos": [
-        "ENG03026",
+        "ENG10026",
         "ENG10004"
       ],
       "corequisitos": [],
@@ -1824,7 +1820,7 @@ var CURRICULUM_DATA = {
       "etapa_sugerida": null,
       "tipo_padrao": "eletiva",
       "prerequisitos": [
-        "ENG03026"
+        "ENG10026"
       ],
       "corequisitos": [],
       "fdc_especifica": null,
@@ -2193,7 +2189,7 @@ var CURRICULUM_DATA = {
     },
     "ENG03046": {
       "codigo": "ENG03046",
-      "nome": "Controle de Sistemas Fluído-Mecnicos",
+      "nome": "Controle de Sistemas Fluido-Mecânicos",
       "creditos": 4,
       "carga_horaria": 60,
       "carga_horaria_extensao": 0,
@@ -2540,7 +2536,7 @@ var CURRICULUM_DATA = {
     },
     "ENG03047": {
       "codigo": "ENG03047",
-      "nome": "Projetos de Sistemas Mecnicos",
+      "nome": "Projetos de Sistemas Mecânicos",
       "creditos": 4,
       "carga_horaria": 60,
       "carga_horaria_extensao": 0,
@@ -2789,8 +2785,8 @@ var CURRICULUM_DATA = {
       "min_credits": 0,
       "oferta": "ambos"
     },
-    "ENG03003": {
-      "codigo": "ENG03003",
+    "ENG03380": {
+      "codigo": "ENG03380",
       "nome": "Robótica",
       "creditos": 4,
       "carga_horaria": 60,
@@ -2802,7 +2798,7 @@ var CURRICULUM_DATA = {
       ],
       "corequisitos": [],
       "fdc_especifica": null,
-      "alternativeOf": "ENG03026",
+      "alternativeOf": "ENG10026",
       "status_fdc": {
         "1": {
           "tipo": "eletiva",
@@ -2821,8 +2817,8 @@ var CURRICULUM_DATA = {
       "min_credits": 0,
       "oferta": "ambos"
     },
-    "ENG03026": {
-      "codigo": "ENG03026",
+    "ENG10026": {
+      "codigo": "ENG10026",
       "nome": "Robótica A",
       "creditos": 4,
       "carga_horaria": 60,
@@ -2834,7 +2830,7 @@ var CURRICULUM_DATA = {
       ],
       "corequisitos": [],
       "fdc_especifica": null,
-      "alternativeOf": "ENG03003",
+      "alternativeOf": "ENG03380",
       "status_fdc": {
         "1": {
           "tipo": "obrigatoria",
@@ -2853,8 +2849,10 @@ var CURRICULUM_DATA = {
       "min_credits": 0,
       "oferta": "ambos"
     }
-  }
+  },
+  "curriculo": 1
 };
+
 if (typeof globalThis !== 'undefined') {
   globalThis.CURRICULUM_DATA = CURRICULUM_DATA;
 }

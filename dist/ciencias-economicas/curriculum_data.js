@@ -1,7 +1,3 @@
-/**
- * Base Curricular Oficial Unificada - Ciências Econômicas (UFRGS)
- * Catálogo Oficial COMGRAD Economia 2026/1 - Modalidades Diurno e Noturno
- */
 var ECONOMIA_CURRICULA = {
   "diurno": {
     "label": "Ciências Econômicas (diurno)",
@@ -12,17 +8,17 @@ var ECONOMIA_CURRICULA = {
     "curriculo": 180,
     "instituicao": "UFRGS",
     "versao_catalogo": "2026/1",
-    "totalMandatoryCredits": 128,
+    "totalMandatoryCredits": 132,
     "totalElectiveCredits": 44,
-    "totalTargetCredits": 172,
+    "totalTargetCredits": 200,
     "maxStage": 8,
     "estatisticas_nominais": {
-      "creditos_obrigatorios": 128,
+      "creditos_obrigatorios": 132,
       "creditos_eletivos": 44,
-      "creditos_complementares": 0,
-      "creditos_convertidos": 0,
-      "creditos_totais_diplomacao": 172,
-      "carga_horaria_obrigatoria": 2100,
+      "creditos_complementares": 12,
+      "creditos_convertidos": 12,
+      "creditos_totais_diplomacao": 200,
+      "carga_horaria_obrigatoria": 2160,
       "carga_horaria_eletiva": 660,
       "carga_horaria_total": 3000,
       "horas_extensao_diplomacao": 300
@@ -2604,17 +2600,17 @@ var ECONOMIA_CURRICULA = {
     "curriculo": 1,
     "instituicao": "UFRGS",
     "versao_catalogo": "2026/1",
-    "totalMandatoryCredits": 128,
+    "totalMandatoryCredits": 132,
     "totalElectiveCredits": 44,
-    "totalTargetCredits": 172,
+    "totalTargetCredits": 200,
     "maxStage": 10,
     "estatisticas_nominais": {
-      "creditos_obrigatorios": 128,
+      "creditos_obrigatorios": 132,
       "creditos_eletivos": 44,
-      "creditos_complementares": 0,
-      "creditos_convertidos": 0,
-      "creditos_totais_diplomacao": 172,
-      "carga_horaria_obrigatoria": 2100,
+      "creditos_complementares": 12,
+      "creditos_convertidos": 12,
+      "creditos_totais_diplomacao": 200,
+      "carga_horaria_obrigatoria": 2160,
       "carga_horaria_eletiva": 660,
       "carga_horaria_total": 3000,
       "horas_extensao_diplomacao": 300
@@ -5188,12 +5184,10 @@ var ECONOMIA_CURRICULA = {
     }
   }
 };
-
-// Fallback padrão para inicialização síncrona
 var CURRICULUM_DATA = ECONOMIA_CURRICULA.diurno;
 if (typeof globalThis !== 'undefined') {
   globalThis.ECONOMIA_CURRICULA = ECONOMIA_CURRICULA;
-  globalThis.CURRICULUM_DATA = ECONOMIA_CURRICULA.diurno;
+  globalThis.CURRICULUM_DATA = CURRICULUM_DATA;
 }
 if (typeof module !== 'undefined' && module.exports) {
   module.exports = { ECONOMIA_CURRICULA, CURRICULUM_DATA };

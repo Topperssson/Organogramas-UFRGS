@@ -72,7 +72,7 @@
       },
       "MAT01207": {
         "codigo": "MAT01207",
-        "nome": "Introdução aos Numeros Racionais",
+        "nome": "Introdução aos Números Racionais",
         "creditos": 3,
         "carga_horaria": 45,
         "horas_extensao": 0,
@@ -280,7 +280,7 @@
       },
       "MAT01209": {
         "codigo": "MAT01209",
-        "nome": "Introdução as Funções Transcendentes",
+        "nome": "Introdução às Funções Transcendentes",
         "creditos": 5,
         "carga_horaria": 75,
         "horas_extensao": 0,
@@ -1399,7 +1399,7 @@
       },
       "MAT01207": {
         "codigo": "MAT01207",
-        "nome": "Introdução aos Numeros Racionais",
+        "nome": "Introdução aos Números Racionais",
         "creditos": 3,
         "carga_horaria": 45,
         "horas_extensao": 0,
@@ -1605,7 +1605,7 @@
       },
       "MAT01209": {
         "codigo": "MAT01209",
-        "nome": "Introdução as Funções Transcendentes",
+        "nome": "Introdução às Funções Transcendentes",
         "creditos": 5,
         "carga_horaria": 75,
         "horas_extensao": 0,
@@ -5410,7 +5410,7 @@
           "MAT01028"
         ],
         "corequisitos": [],
-        "min_credits": 0,
+        "min_credits": 90,
         "periodicidade": "ambos",
         "alternativeOf": null
       },
@@ -6599,7 +6599,7 @@
           "MAT02021"
         ],
         "corequisitos": [],
-        "min_credits": 0,
+        "min_credits": 90,
         "periodicidade": "ambos",
         "alternativeOf": null
       },
@@ -6664,7 +6664,7 @@
           "MAT01031"
         ],
         "corequisitos": [],
-        "min_credits": 0,
+        "min_credits": 90,
         "periodicidade": "ambos",
         "alternativeOf": null
       },

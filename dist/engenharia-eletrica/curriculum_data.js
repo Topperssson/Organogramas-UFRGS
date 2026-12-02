@@ -1,7 +1,3 @@
-/**
- * Base Curricular Oficial - Engenharia Elétrica (UFRGS)
- * Catálogo 2026/1 (Currículo 212)
- */
 var CURRICULUM_DATA = {
   "curso": "Engenharia Elétrica",
   "codigo": 323,
@@ -2000,8 +1996,10 @@ var CURRICULUM_DATA = {
       "periodicidade": "ambos",
       "alternativeOf": null
     }
-  }
+  },
+  "curriculo": 212
 };
+
 if (typeof globalThis !== 'undefined') {
   globalThis.CURRICULUM_DATA = CURRICULUM_DATA;
 }

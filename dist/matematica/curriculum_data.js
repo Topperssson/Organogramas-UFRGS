@@ -72,7 +72,7 @@ var MATEMATICA_CURRICULA = {
       },
       "MAT01207": {
         "codigo": "MAT01207",
-        "nome": "Introdução aos Numeros Racionais",
+        "nome": "Introdução aos Números Racionais",
         "creditos": 3,
         "carga_horaria": 45,
         "horas_extensao": 0,
@@ -280,7 +280,7 @@ var MATEMATICA_CURRICULA = {
       },
       "MAT01209": {
         "codigo": "MAT01209",
-        "nome": "Introdução as Funções Transcendentes",
+        "nome": "Introdução às Funções Transcendentes",
         "creditos": 5,
         "carga_horaria": 75,
         "horas_extensao": 0,
@@ -1399,7 +1399,7 @@ var MATEMATICA_CURRICULA = {
       },
       "MAT01207": {
         "codigo": "MAT01207",
-        "nome": "Introdução aos Numeros Racionais",
+        "nome": "Introdução aos Números Racionais",
         "creditos": 3,
         "carga_horaria": 45,
         "horas_extensao": 0,
@@ -1605,7 +1605,7 @@ var MATEMATICA_CURRICULA = {
       },
       "MAT01209": {
         "codigo": "MAT01209",
-        "nome": "Introdução as Funções Transcendentes",
+        "nome": "Introdução às Funções Transcendentes",
         "creditos": 5,
         "carga_horaria": 75,
         "horas_extensao": 0,
@@ -5410,7 +5410,7 @@ var MATEMATICA_CURRICULA = {
           "MAT01028"
         ],
         "corequisitos": [],
-        "min_credits": 0,
+        "min_credits": 90,
         "periodicidade": "ambos",
         "alternativeOf": null
       },
@@ -6599,7 +6599,7 @@ var MATEMATICA_CURRICULA = {
           "MAT02021"
         ],
         "corequisitos": [],
-        "min_credits": 0,
+        "min_credits": 90,
         "periodicidade": "ambos",
         "alternativeOf": null
       },
@@ -6664,7 +6664,7 @@ var MATEMATICA_CURRICULA = {
           "MAT01031"
         ],
         "corequisitos": [],
-        "min_credits": 0,
+        "min_credits": 90,
         "periodicidade": "ambos",
         "alternativeOf": null
       },
@@ -7635,7 +7635,6 @@ var MATEMATICA_CURRICULA = {
   }
 };
 var CURRICULUM_DATA = MATEMATICA_CURRICULA.lic_diurno;
-
 if (typeof globalThis !== 'undefined') {
   globalThis.MATEMATICA_CURRICULA = MATEMATICA_CURRICULA;
   globalThis.CURRICULUM_DATA = CURRICULUM_DATA;

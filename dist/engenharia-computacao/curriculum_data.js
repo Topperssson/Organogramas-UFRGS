@@ -1,11 +1,9 @@
-/**
- * Base Curricular Oficial - Engenharia de Computação (UFRGS)
- * Catálogo 2026/1
- */
 var CURRICULUM_DATA = {
   "curso": "Engenharia de Computação",
   "codigo": 318,
   "habilitacao": 72,
+  "curriculo": 207,
+  "habilitacao_nome": "Engenharia de Computação",
   "instituicao": "UFRGS",
   "versao_catalogo": "2026/1",
   "estatisticas_nominais": {
@@ -22,13 +20,15 @@ var CURRICULUM_DATA = {
   "disciplinas": {
     "INF01202": {
       "codigo": "INF01202",
-      "nome": "Algorítmos E Programação - CIC",
+      "nome": "Algorítmos e Programação - CIC",
       "creditos": 6,
       "carga_horaria": 90,
       "horas_extensao": 0,
+      "carga_horaria_extensao": 0,
       "etapa_sugerida": 1,
       "tipo": "obrigatoria",
       "prerequisitos": [],
+      "corequisitos": [],
       "min_credits": 0,
       "periodicidade": "ambos",
       "alternativeOf": null
@@ -39,9 +39,11 @@ var CURRICULUM_DATA = {
       "creditos": 6,
       "carga_horaria": 90,
       "horas_extensao": 0,
+      "carga_horaria_extensao": 0,
       "etapa_sugerida": 1,
       "tipo": "obrigatoria",
       "prerequisitos": [],
+      "corequisitos": [],
       "min_credits": 0,
       "periodicidade": "ambos",
       "alternativeOf": null
@@ -52,9 +54,11 @@ var CURRICULUM_DATA = {
       "creditos": 6,
       "carga_horaria": 90,
       "horas_extensao": 0,
+      "carga_horaria_extensao": 0,
       "etapa_sugerida": 1,
       "tipo": "obrigatoria",
       "prerequisitos": [],
+      "corequisitos": [],
       "min_credits": 0,
       "periodicidade": "ambos",
       "alternativeOf": null
@@ -65,9 +69,11 @@ var CURRICULUM_DATA = {
       "creditos": 2,
       "carga_horaria": 30,
       "horas_extensao": 0,
+      "carga_horaria_extensao": 0,
       "etapa_sugerida": 1,
       "tipo": "obrigatoria",
       "prerequisitos": [],
+      "corequisitos": [],
       "min_credits": 0,
       "periodicidade": "ambos",
       "alternativeOf": null
@@ -78,9 +84,11 @@ var CURRICULUM_DATA = {
       "creditos": 4,
       "carga_horaria": 60,
       "horas_extensao": 0,
+      "carga_horaria_extensao": 0,
       "etapa_sugerida": 1,
       "tipo": "obrigatoria",
       "prerequisitos": [],
+      "corequisitos": [],
       "min_credits": 0,
       "periodicidade": "ambos",
       "alternativeOf": null
@@ -91,11 +99,13 @@ var CURRICULUM_DATA = {
       "creditos": 4,
       "carga_horaria": 60,
       "horas_extensao": 0,
+      "carga_horaria_extensao": 0,
       "etapa_sugerida": 2,
       "tipo": "obrigatoria",
       "prerequisitos": [
         "MAT01353"
       ],
+      "corequisitos": [],
       "min_credits": 0,
       "periodicidade": "ambos",
       "alternativeOf": null
@@ -106,12 +116,14 @@ var CURRICULUM_DATA = {
       "creditos": 4,
       "carga_horaria": 60,
       "horas_extensao": 0,
+      "carga_horaria_extensao": 0,
       "etapa_sugerida": 2,
       "tipo": "obrigatoria",
       "prerequisitos": [
         "ECP99002",
         "INF01202"
       ],
+      "corequisitos": [],
       "min_credits": 0,
       "periodicidade": "ambos",
       "alternativeOf": null
@@ -122,11 +134,13 @@ var CURRICULUM_DATA = {
       "creditos": 6,
       "carga_horaria": 90,
       "horas_extensao": 0,
+      "carga_horaria_extensao": 0,
       "etapa_sugerida": 2,
       "tipo": "obrigatoria",
       "prerequisitos": [
         "MAT01353"
       ],
+      "corequisitos": [],
       "min_credits": 0,
       "periodicidade": "ambos",
       "alternativeOf": null
@@ -137,11 +151,13 @@ var CURRICULUM_DATA = {
       "creditos": 4,
       "carga_horaria": 60,
       "horas_extensao": 0,
+      "carga_horaria_extensao": 0,
       "etapa_sugerida": 2,
       "tipo": "obrigatoria",
       "prerequisitos": [
         "INF01202"
       ],
+      "corequisitos": [],
       "min_credits": 0,
       "periodicidade": "ambos",
       "alternativeOf": null
@@ -152,12 +168,14 @@ var CURRICULUM_DATA = {
       "creditos": 6,
       "carga_horaria": 90,
       "horas_extensao": 0,
+      "carga_horaria_extensao": 0,
       "etapa_sugerida": 2,
       "tipo": "obrigatoria",
       "prerequisitos": [
         "FIS01181",
         "MAT01353"
       ],
+      "corequisitos": [],
       "min_credits": 0,
       "periodicidade": "ambos",
       "alternativeOf": null
@@ -168,9 +186,11 @@ var CURRICULUM_DATA = {
       "creditos": 4,
       "carga_horaria": 60,
       "horas_extensao": 0,
+      "carga_horaria_extensao": 0,
       "etapa_sugerida": 2,
       "tipo": "obrigatoria",
       "prerequisitos": [],
+      "corequisitos": [],
       "min_credits": 0,
       "periodicidade": "ambos",
       "alternativeOf": null
@@ -181,11 +201,13 @@ var CURRICULUM_DATA = {
       "creditos": 4,
       "carga_horaria": 60,
       "horas_extensao": 0,
+      "carga_horaria_extensao": 0,
       "etapa_sugerida": 3,
       "tipo": "obrigatoria",
       "prerequisitos": [
         "INF01203"
       ],
+      "corequisitos": [],
       "min_credits": 0,
       "periodicidade": "ambos",
       "alternativeOf": null
@@ -196,12 +218,14 @@ var CURRICULUM_DATA = {
       "creditos": 6,
       "carga_horaria": 90,
       "horas_extensao": 0,
+      "carga_horaria_extensao": 0,
       "etapa_sugerida": 3,
       "tipo": "obrigatoria",
       "prerequisitos": [
         "MAT01354",
         "MAT01355"
       ],
+      "corequisitos": [],
       "min_credits": 0,
       "periodicidade": "ambos",
       "alternativeOf": null
@@ -212,11 +236,13 @@ var CURRICULUM_DATA = {
       "creditos": 6,
       "carga_horaria": 90,
       "horas_extensao": 0,
+      "carga_horaria_extensao": 0,
       "etapa_sugerida": 3,
       "tipo": "obrigatoria",
       "prerequisitos": [
         "FIS01182"
       ],
+      "corequisitos": [],
       "min_credits": 0,
       "periodicidade": "ambos",
       "alternativeOf": null
@@ -227,11 +253,13 @@ var CURRICULUM_DATA = {
       "creditos": 6,
       "carga_horaria": 90,
       "horas_extensao": 0,
+      "carga_horaria_extensao": 0,
       "etapa_sugerida": 3,
       "tipo": "obrigatoria",
       "prerequisitos": [
         "INF01075"
       ],
+      "corequisitos": [],
       "min_credits": 0,
       "periodicidade": "ambos",
       "alternativeOf": null
@@ -242,6 +270,7 @@ var CURRICULUM_DATA = {
       "creditos": 4,
       "carga_horaria": 60,
       "horas_extensao": 0,
+      "carga_horaria_extensao": 0,
       "etapa_sugerida": 3,
       "tipo": "obrigatoria",
       "prerequisitos": [
@@ -249,6 +278,7 @@ var CURRICULUM_DATA = {
         "MAT01353",
         "MAT01375"
       ],
+      "corequisitos": [],
       "min_credits": 0,
       "periodicidade": "ambos",
       "alternativeOf": null
@@ -259,12 +289,14 @@ var CURRICULUM_DATA = {
       "creditos": 4,
       "carga_horaria": 60,
       "horas_extensao": 0,
+      "carga_horaria_extensao": 0,
       "etapa_sugerida": 4,
       "tipo": "obrigatoria",
       "prerequisitos": [
         "FIS01182",
         "MAT01167"
       ],
+      "corequisitos": [],
       "min_credits": 0,
       "periodicidade": "ambos",
       "alternativeOf": null
@@ -275,11 +307,13 @@ var CURRICULUM_DATA = {
       "creditos": 6,
       "carga_horaria": 90,
       "horas_extensao": 0,
+      "carga_horaria_extensao": 0,
       "etapa_sugerida": 4,
       "tipo": "obrigatoria",
       "prerequisitos": [
         "MAT01167"
       ],
+      "corequisitos": [],
       "min_credits": 0,
       "periodicidade": "ambos",
       "alternativeOf": null
@@ -290,11 +324,13 @@ var CURRICULUM_DATA = {
       "creditos": 4,
       "carga_horaria": 60,
       "horas_extensao": 0,
+      "carga_horaria_extensao": 0,
       "etapa_sugerida": 4,
       "tipo": "obrigatoria",
       "prerequisitos": [
         "INF01086"
       ],
+      "corequisitos": [],
       "min_credits": 0,
       "periodicidade": "ambos",
       "alternativeOf": null
@@ -305,12 +341,14 @@ var CURRICULUM_DATA = {
       "creditos": 4,
       "carga_horaria": 60,
       "horas_extensao": 0,
+      "carga_horaria_extensao": 0,
       "etapa_sugerida": 4,
       "tipo": "obrigatoria",
       "prerequisitos": [
         "INF05508",
         "MAT01375"
       ],
+      "corequisitos": [],
       "min_credits": 0,
       "periodicidade": "ambos",
       "alternativeOf": null
@@ -321,11 +359,13 @@ var CURRICULUM_DATA = {
       "creditos": 4,
       "carga_horaria": 60,
       "horas_extensao": 0,
+      "carga_horaria_extensao": 0,
       "etapa_sugerida": 4,
       "tipo": "obrigatoria",
       "prerequisitos": [
         "MAT01353"
       ],
+      "corequisitos": [],
       "min_credits": 0,
       "periodicidade": "ambos",
       "alternativeOf": "MAT02050"
@@ -336,11 +376,13 @@ var CURRICULUM_DATA = {
       "creditos": 4,
       "carga_horaria": 60,
       "horas_extensao": 0,
+      "carga_horaria_extensao": 0,
       "etapa_sugerida": null,
-      "tipo": "Alternativa",
+      "tipo": "eletiva",
       "prerequisitos": [
         "MAT01353"
       ],
+      "corequisitos": [],
       "min_credits": 0,
       "periodicidade": "ambos",
       "alternativeOf": "MAT02219"
@@ -351,12 +393,13 @@ var CURRICULUM_DATA = {
       "creditos": 4,
       "carga_horaria": 60,
       "horas_extensao": 0,
-      "etapa_sugerida": 5,
+      "carga_horaria_extensao": 0,
+      "etapa_sugerida": null,
       "tipo": "eletiva",
       "prerequisitos": [
-        "MAT02219",
-        "MAT02050"
+        "MAT02219"
       ],
+      "corequisitos": [],
       "min_credits": 0,
       "periodicidade": "ambos",
       "alternativeOf": null
@@ -367,12 +410,14 @@ var CURRICULUM_DATA = {
       "creditos": 4,
       "carga_horaria": 60,
       "horas_extensao": 0,
+      "carga_horaria_extensao": 0,
       "etapa_sugerida": 5,
       "tipo": "obrigatoria",
       "prerequisitos": [
         "ENG10001",
         "MAT01168"
       ],
+      "corequisitos": [],
       "min_credits": 0,
       "periodicidade": "ambos",
       "alternativeOf": null
@@ -383,11 +428,13 @@ var CURRICULUM_DATA = {
       "creditos": 4,
       "carga_horaria": 60,
       "horas_extensao": 0,
+      "carga_horaria_extensao": 0,
       "etapa_sugerida": 5,
       "tipo": "obrigatoria",
       "prerequisitos": [
         "INF01120"
       ],
+      "corequisitos": [],
       "min_credits": 0,
       "periodicidade": "ambos",
       "alternativeOf": null
@@ -398,10 +445,12 @@ var CURRICULUM_DATA = {
       "creditos": 2,
       "carga_horaria": 30,
       "horas_extensao": 0,
-      "etapa_sugerida": 5,
+      "carga_horaria_extensao": 0,
+      "etapa_sugerida": null,
       "tipo": "eletiva",
       "prerequisitos": [],
-      "min_credits": 0,
+      "corequisitos": [],
+      "min_credits": 80,
       "periodicidade": "ambos",
       "alternativeOf": null
     },
@@ -411,11 +460,13 @@ var CURRICULUM_DATA = {
       "creditos": 4,
       "carga_horaria": 60,
       "horas_extensao": 0,
+      "carga_horaria_extensao": 0,
       "etapa_sugerida": 5,
       "tipo": "obrigatoria",
       "prerequisitos": [
         "INF01086"
       ],
+      "corequisitos": [],
       "min_credits": 0,
       "periodicidade": "ambos",
       "alternativeOf": null
@@ -426,12 +477,14 @@ var CURRICULUM_DATA = {
       "creditos": 4,
       "carga_horaria": 60,
       "horas_extensao": 0,
+      "carga_horaria_extensao": 0,
       "etapa_sugerida": 5,
       "tipo": "obrigatoria",
       "prerequisitos": [
         "INF01075",
         "INF01203"
       ],
+      "corequisitos": [],
       "min_credits": 0,
       "periodicidade": "ambos",
       "alternativeOf": null
@@ -442,12 +495,14 @@ var CURRICULUM_DATA = {
       "creditos": 4,
       "carga_horaria": 60,
       "horas_extensao": 0,
+      "carga_horaria_extensao": 0,
       "etapa_sugerida": 5,
       "tipo": "obrigatoria",
       "prerequisitos": [
         "FIS01183",
         "MAT01168"
       ],
+      "corequisitos": [],
       "min_credits": 0,
       "periodicidade": "ambos",
       "alternativeOf": null
@@ -458,11 +513,13 @@ var CURRICULUM_DATA = {
       "creditos": 6,
       "carga_horaria": 90,
       "horas_extensao": 0,
+      "carga_horaria_extensao": 0,
       "etapa_sugerida": 6,
       "tipo": "obrigatoria",
       "prerequisitos": [
         "ENG10002"
       ],
+      "corequisitos": [],
       "min_credits": 0,
       "periodicidade": "ambos",
       "alternativeOf": null
@@ -473,12 +530,14 @@ var CURRICULUM_DATA = {
       "creditos": 4,
       "carga_horaria": 60,
       "horas_extensao": 0,
+      "carga_horaria_extensao": 0,
       "etapa_sugerida": 6,
       "tipo": "obrigatoria",
       "prerequisitos": [
         "ENG10001",
         "INF01086"
       ],
+      "corequisitos": [],
       "min_credits": 0,
       "periodicidade": "ambos",
       "alternativeOf": null
@@ -489,13 +548,14 @@ var CURRICULUM_DATA = {
       "creditos": 4,
       "carga_horaria": 60,
       "horas_extensao": 0,
-      "etapa_sugerida": 6,
+      "carga_horaria_extensao": 0,
+      "etapa_sugerida": null,
       "tipo": "eletiva",
       "prerequisitos": [
         "INF05027",
-        "MAT02219",
-        "MAT02050"
+        "MAT02219"
       ],
+      "corequisitos": [],
       "min_credits": 0,
       "periodicidade": "ambos",
       "alternativeOf": null
@@ -506,11 +566,13 @@ var CURRICULUM_DATA = {
       "creditos": 2,
       "carga_horaria": 30,
       "horas_extensao": 0,
+      "carga_horaria_extensao": 0,
       "etapa_sugerida": 6,
       "tipo": "obrigatoria",
       "prerequisitos": [
         "ENG10002"
       ],
+      "corequisitos": [],
       "min_credits": 0,
       "periodicidade": "ambos",
       "alternativeOf": null
@@ -521,41 +583,47 @@ var CURRICULUM_DATA = {
       "creditos": 2,
       "carga_horaria": 30,
       "horas_extensao": 0,
+      "carga_horaria_extensao": 0,
       "etapa_sugerida": 6,
       "tipo": "obrigatoria",
       "prerequisitos": [
         "INF01075"
       ],
+      "corequisitos": [],
       "min_credits": 0,
       "periodicidade": "ambos",
       "alternativeOf": null
     },
     "INF01084": {
       "codigo": "INF01084",
-      "nome": "Redes de Computadores E Internet",
+      "nome": "Redes de Computadores e Internet",
       "creditos": 4,
       "carga_horaria": 60,
       "horas_extensao": 0,
+      "carga_horaria_extensao": 0,
       "etapa_sugerida": 6,
       "tipo": "obrigatoria",
       "prerequisitos": [
         "INF01075"
       ],
+      "corequisitos": [],
       "min_credits": 0,
       "periodicidade": "ambos",
       "alternativeOf": null
     },
     "ENG10017": {
       "codigo": "ENG10017",
-      "nome": "Sistemas E Sinais",
+      "nome": "Sistemas e Sinais",
       "creditos": 6,
       "carga_horaria": 90,
       "horas_extensao": 0,
-      "etapa_sugerida": 6,
+      "carga_horaria_extensao": 0,
+      "etapa_sugerida": null,
       "tipo": "eletiva",
       "prerequisitos": [
         "MAT01168"
       ],
+      "corequisitos": [],
       "min_credits": 0,
       "periodicidade": "ambos",
       "alternativeOf": null
@@ -566,11 +634,13 @@ var CURRICULUM_DATA = {
       "creditos": 4,
       "carga_horaria": 60,
       "horas_extensao": 0,
-      "etapa_sugerida": 7,
+      "carga_horaria_extensao": 0,
+      "etapa_sugerida": null,
       "tipo": "eletiva",
       "prerequisitos": [
         "INF01113"
       ],
+      "corequisitos": [],
       "min_credits": 0,
       "periodicidade": "ambos",
       "alternativeOf": null
@@ -581,12 +651,14 @@ var CURRICULUM_DATA = {
       "creditos": 6,
       "carga_horaria": 90,
       "horas_extensao": 0,
-      "etapa_sugerida": 8,
+      "carga_horaria_extensao": 0,
+      "etapa_sugerida": null,
       "tipo": "eletiva",
       "prerequisitos": [
         "INF01203",
         "MAT01167"
       ],
+      "corequisitos": [],
       "min_credits": 0,
       "periodicidade": "ambos",
       "alternativeOf": null
@@ -597,12 +669,14 @@ var CURRICULUM_DATA = {
       "creditos": 4,
       "carga_horaria": 60,
       "horas_extensao": 0,
-      "etapa_sugerida": 7,
+      "carga_horaria_extensao": 0,
+      "etapa_sugerida": null,
       "tipo": "eletiva",
       "prerequisitos": [
         "ENG04077",
         "ENG10002"
       ],
+      "corequisitos": [],
       "min_credits": 0,
       "periodicidade": "ambos",
       "alternativeOf": null
@@ -613,13 +687,15 @@ var CURRICULUM_DATA = {
       "creditos": 4,
       "carga_horaria": 60,
       "horas_extensao": 0,
-      "etapa_sugerida": 7,
+      "carga_horaria_extensao": 0,
+      "etapa_sugerida": null,
       "tipo": "eletiva",
       "prerequisitos": [
         "INF01203",
         "MAT01354",
         "MAT01355"
       ],
+      "corequisitos": [],
       "min_credits": 0,
       "periodicidade": "ambos",
       "alternativeOf": null
@@ -630,12 +706,14 @@ var CURRICULUM_DATA = {
       "creditos": 4,
       "carga_horaria": 60,
       "horas_extensao": 0,
+      "carga_horaria_extensao": 0,
       "etapa_sugerida": 7,
       "tipo": "obrigatoria",
       "prerequisitos": [
         "INF01175",
         "INF01185"
       ],
+      "corequisitos": [],
       "min_credits": 0,
       "periodicidade": "ambos",
       "alternativeOf": null
@@ -646,11 +724,13 @@ var CURRICULUM_DATA = {
       "creditos": 4,
       "carga_horaria": 60,
       "horas_extensao": 0,
-      "etapa_sugerida": 7,
+      "carga_horaria_extensao": 0,
+      "etapa_sugerida": null,
       "tipo": "eletiva",
       "prerequisitos": [
         "INF05035"
       ],
+      "corequisitos": [],
       "min_credits": 0,
       "periodicidade": "ambos",
       "alternativeOf": null
@@ -661,11 +741,13 @@ var CURRICULUM_DATA = {
       "creditos": 4,
       "carga_horaria": 60,
       "horas_extensao": 0,
-      "etapa_sugerida": 7,
+      "carga_horaria_extensao": 0,
+      "etapa_sugerida": null,
       "tipo": "eletiva",
       "prerequisitos": [
         "INF01142"
       ],
+      "corequisitos": [],
       "min_credits": 0,
       "periodicidade": "ambos",
       "alternativeOf": null
@@ -676,12 +758,14 @@ var CURRICULUM_DATA = {
       "creditos": 4,
       "carga_horaria": 60,
       "horas_extensao": 0,
-      "etapa_sugerida": 7,
+      "carga_horaria_extensao": 0,
+      "etapa_sugerida": null,
       "tipo": "eletiva",
       "prerequisitos": [
         "INF01203",
         "INF05035"
       ],
+      "corequisitos": [],
       "min_credits": 0,
       "periodicidade": "ambos",
       "alternativeOf": null
@@ -692,12 +776,14 @@ var CURRICULUM_DATA = {
       "creditos": 2,
       "carga_horaria": 30,
       "horas_extensao": 0,
-      "etapa_sugerida": 7,
+      "carga_horaria_extensao": 0,
+      "etapa_sugerida": null,
       "tipo": "eletiva",
       "prerequisitos": [
         "ENG04077",
         "INF01075"
       ],
+      "corequisitos": [],
       "min_credits": 0,
       "periodicidade": "ambos",
       "alternativeOf": null
@@ -708,11 +794,13 @@ var CURRICULUM_DATA = {
       "creditos": 4,
       "carga_horaria": 60,
       "horas_extensao": 0,
-      "etapa_sugerida": 7,
+      "carga_horaria_extensao": 0,
+      "etapa_sugerida": null,
       "tipo": "eletiva",
       "prerequisitos": [
         "ENG10017"
       ],
+      "corequisitos": [],
       "min_credits": 0,
       "periodicidade": "ambos",
       "alternativeOf": null
@@ -723,11 +811,13 @@ var CURRICULUM_DATA = {
       "creditos": 4,
       "carga_horaria": 60,
       "horas_extensao": 0,
+      "carga_horaria_extensao": 0,
       "etapa_sugerida": 7,
       "tipo": "obrigatoria",
       "prerequisitos": [
         "INF01142"
       ],
+      "corequisitos": [],
       "min_credits": 0,
       "periodicidade": "ambos",
       "alternativeOf": null
@@ -738,15 +828,16 @@ var CURRICULUM_DATA = {
       "creditos": 4,
       "carga_horaria": 60,
       "horas_extensao": 0,
-      "etapa_sugerida": 9,
+      "carga_horaria_extensao": 0,
+      "etapa_sugerida": null,
       "tipo": "eletiva",
       "prerequisitos": [
         "INF01203",
         "MAT01354",
         "MAT01355",
-        "MAT02219",
-        "MAT02050"
+        "MAT02219"
       ],
+      "corequisitos": [],
       "min_credits": 0,
       "periodicidade": "ambos",
       "alternativeOf": null
@@ -757,12 +848,14 @@ var CURRICULUM_DATA = {
       "creditos": 4,
       "carga_horaria": 60,
       "horas_extensao": 0,
-      "etapa_sugerida": 9,
+      "carga_horaria_extensao": 0,
+      "etapa_sugerida": null,
       "tipo": "eletiva",
       "prerequisitos": [
         "ENG04010",
         "ENG04078"
       ],
+      "corequisitos": [],
       "min_credits": 0,
       "periodicidade": "ambos",
       "alternativeOf": null
@@ -773,11 +866,13 @@ var CURRICULUM_DATA = {
       "creditos": 4,
       "carga_horaria": 60,
       "horas_extensao": 0,
-      "etapa_sugerida": 9,
+      "carga_horaria_extensao": 0,
+      "etapa_sugerida": null,
       "tipo": "eletiva",
       "prerequisitos": [
         "INF01185"
       ],
+      "corequisitos": [],
       "min_credits": 0,
       "periodicidade": "ambos",
       "alternativeOf": null
@@ -788,10 +883,12 @@ var CURRICULUM_DATA = {
       "creditos": 4,
       "carga_horaria": 60,
       "horas_extensao": 0,
-      "etapa_sugerida": 9,
+      "carga_horaria_extensao": 0,
+      "etapa_sugerida": null,
       "tipo": "eletiva",
       "prerequisitos": [],
-      "min_credits": 0,
+      "corequisitos": [],
+      "min_credits": 100,
       "periodicidade": "ambos",
       "alternativeOf": null
     },
@@ -801,11 +898,13 @@ var CURRICULUM_DATA = {
       "creditos": 2,
       "carga_horaria": 30,
       "horas_extensao": 0,
-      "etapa_sugerida": 9,
+      "carga_horaria_extensao": 0,
+      "etapa_sugerida": null,
       "tipo": "eletiva",
       "prerequisitos": [
         "ENG10004"
       ],
+      "corequisitos": [],
       "min_credits": 0,
       "periodicidade": "ambos",
       "alternativeOf": null
@@ -816,12 +915,14 @@ var CURRICULUM_DATA = {
       "creditos": 4,
       "carga_horaria": 60,
       "horas_extensao": 0,
-      "etapa_sugerida": 10,
+      "carga_horaria_extensao": 0,
+      "etapa_sugerida": null,
       "tipo": "eletiva",
       "prerequisitos": [
         "INF01075",
         "INF05029"
       ],
+      "corequisitos": [],
       "min_credits": 0,
       "periodicidade": "ambos",
       "alternativeOf": null
@@ -832,13 +933,15 @@ var CURRICULUM_DATA = {
       "creditos": 4,
       "carga_horaria": 60,
       "horas_extensao": 0,
-      "etapa_sugerida": 9,
+      "carga_horaria_extensao": 0,
+      "etapa_sugerida": null,
       "tipo": "eletiva",
       "prerequisitos": [
         "INF01203",
         "MAT01354",
         "MAT01355"
       ],
+      "corequisitos": [],
       "min_credits": 0,
       "periodicidade": "ambos",
       "alternativeOf": null
@@ -849,11 +952,13 @@ var CURRICULUM_DATA = {
       "creditos": 4,
       "carga_horaria": 60,
       "horas_extensao": 0,
-      "etapa_sugerida": 9,
+      "carga_horaria_extensao": 0,
+      "etapa_sugerida": null,
       "tipo": "eletiva",
       "prerequisitos": [
         "INF01142"
       ],
+      "corequisitos": [],
       "min_credits": 0,
       "periodicidade": "ambos",
       "alternativeOf": null
@@ -864,12 +969,14 @@ var CURRICULUM_DATA = {
       "creditos": 4,
       "carga_horaria": 60,
       "horas_extensao": 0,
-      "etapa_sugerida": 9,
+      "carga_horaria_extensao": 0,
+      "etapa_sugerida": null,
       "tipo": "eletiva",
       "prerequisitos": [
         "ENG10017",
         "ENG10032"
       ],
+      "corequisitos": [],
       "min_credits": 0,
       "periodicidade": "ambos",
       "alternativeOf": null
@@ -880,11 +987,13 @@ var CURRICULUM_DATA = {
       "creditos": 4,
       "carga_horaria": 60,
       "horas_extensao": 0,
-      "etapa_sugerida": 9,
+      "carga_horaria_extensao": 0,
+      "etapa_sugerida": null,
       "tipo": "eletiva",
       "prerequisitos": [
         "INF01084"
       ],
+      "corequisitos": [],
       "min_credits": 0,
       "periodicidade": "ambos",
       "alternativeOf": null
@@ -895,10 +1004,12 @@ var CURRICULUM_DATA = {
       "creditos": 4,
       "carga_horaria": 60,
       "horas_extensao": 0,
-      "etapa_sugerida": 10,
+      "carga_horaria_extensao": 0,
+      "etapa_sugerida": null,
       "tipo": "eletiva",
       "prerequisitos": [],
-      "min_credits": 0,
+      "corequisitos": [],
+      "min_credits": 100,
       "periodicidade": "ambos",
       "alternativeOf": null
     },
@@ -908,10 +1019,12 @@ var CURRICULUM_DATA = {
       "creditos": 2,
       "carga_horaria": 30,
       "horas_extensao": 0,
-      "etapa_sugerida": 9,
+      "carga_horaria_extensao": 0,
+      "etapa_sugerida": null,
       "tipo": "eletiva",
       "prerequisitos": [],
-      "min_credits": 0,
+      "corequisitos": [],
+      "min_credits": 100,
       "periodicidade": "ambos",
       "alternativeOf": null
     },
@@ -921,10 +1034,12 @@ var CURRICULUM_DATA = {
       "creditos": 2,
       "carga_horaria": 30,
       "horas_extensao": 0,
-      "etapa_sugerida": 10,
+      "carga_horaria_extensao": 0,
+      "etapa_sugerida": null,
       "tipo": "eletiva",
       "prerequisitos": [],
-      "min_credits": 0,
+      "corequisitos": [],
+      "min_credits": 100,
       "periodicidade": "ambos",
       "alternativeOf": null
     },
@@ -934,25 +1049,29 @@ var CURRICULUM_DATA = {
       "creditos": 4,
       "carga_horaria": 60,
       "horas_extensao": 0,
-      "etapa_sugerida": 9,
+      "carga_horaria_extensao": 0,
+      "etapa_sugerida": null,
       "tipo": "eletiva",
       "prerequisitos": [],
-      "min_credits": 0,
+      "corequisitos": [],
+      "min_credits": 100,
       "periodicidade": "ambos",
       "alternativeOf": null
     },
     "INF01205": {
       "codigo": "INF01205",
-      "nome": "Cad para Sistemas Digitais",
+      "nome": "CAD para Sistemas Digitais",
       "creditos": 4,
       "carga_horaria": 60,
       "horas_extensao": 0,
-      "etapa_sugerida": 9,
+      "carga_horaria_extensao": 0,
+      "etapa_sugerida": null,
       "tipo": "eletiva",
       "prerequisitos": [
         "INF01175",
         "INF01203"
       ],
+      "corequisitos": [],
       "min_credits": 0,
       "periodicidade": "ambos",
       "alternativeOf": null
@@ -963,13 +1082,14 @@ var CURRICULUM_DATA = {
       "creditos": 4,
       "carga_horaria": 60,
       "horas_extensao": 0,
-      "etapa_sugerida": 9,
+      "carga_horaria_extensao": 0,
+      "etapa_sugerida": null,
       "tipo": "eletiva",
       "prerequisitos": [
         "MAT01375",
-        "MAT02219",
-        "MAT02050"
+        "MAT02219"
       ],
+      "corequisitos": [],
       "min_credits": 0,
       "periodicidade": "ambos",
       "alternativeOf": null
@@ -980,27 +1100,31 @@ var CURRICULUM_DATA = {
       "creditos": 4,
       "carga_horaria": 60,
       "horas_extensao": 0,
-      "etapa_sugerida": 9,
+      "carga_horaria_extensao": 0,
+      "etapa_sugerida": null,
       "tipo": "eletiva",
       "prerequisitos": [
         "INF01084"
       ],
+      "corequisitos": [],
       "min_credits": 0,
       "periodicidade": "ambos",
       "alternativeOf": null
     },
     "ENG10051": {
       "codigo": "ENG10051",
-      "nome": "Dinmica E Controle de Robôs",
+      "nome": "Dinâmica e Controle de Robôs",
       "creditos": 4,
       "carga_horaria": 60,
       "horas_extensao": 0,
-      "etapa_sugerida": 9,
+      "carga_horaria_extensao": 0,
+      "etapa_sugerida": null,
       "tipo": "eletiva",
       "prerequisitos": [
         "ENG10004",
         "ENG10026"
       ],
+      "corequisitos": [],
       "min_credits": 0,
       "periodicidade": "ambos",
       "alternativeOf": null
@@ -1011,13 +1135,14 @@ var CURRICULUM_DATA = {
       "creditos": 4,
       "carga_horaria": 60,
       "horas_extensao": 0,
-      "etapa_sugerida": 9,
+      "carga_horaria_extensao": 0,
+      "etapa_sugerida": null,
       "tipo": "eletiva",
       "prerequisitos": [
         "ENG04077",
-        "MAT02219",
-        "MAT02050"
+        "MAT02219"
       ],
+      "corequisitos": [],
       "min_credits": 0,
       "periodicidade": "ambos",
       "alternativeOf": null
@@ -1028,11 +1153,13 @@ var CURRICULUM_DATA = {
       "creditos": 2,
       "carga_horaria": 30,
       "horas_extensao": 0,
-      "etapa_sugerida": 9,
+      "carga_horaria_extensao": 0,
+      "etapa_sugerida": null,
       "tipo": "eletiva",
       "prerequisitos": [
         "ENG10026"
       ],
+      "corequisitos": [],
       "min_credits": 0,
       "periodicidade": "ambos",
       "alternativeOf": null
@@ -1043,11 +1170,13 @@ var CURRICULUM_DATA = {
       "creditos": 5,
       "carga_horaria": 75,
       "horas_extensao": 0,
-      "etapa_sugerida": 9,
+      "carga_horaria_extensao": 0,
+      "etapa_sugerida": null,
       "tipo": "eletiva",
       "prerequisitos": [
         "ENG10032"
       ],
+      "corequisitos": [],
       "min_credits": 0,
       "periodicidade": "ambos",
       "alternativeOf": null
@@ -1058,9 +1187,11 @@ var CURRICULUM_DATA = {
       "creditos": 2,
       "carga_horaria": 30,
       "horas_extensao": 0,
+      "carga_horaria_extensao": 0,
       "etapa_sugerida": 9,
       "tipo": "obrigatoria",
       "prerequisitos": [],
+      "corequisitos": [],
       "min_credits": 150,
       "periodicidade": "ambos",
       "alternativeOf": null
@@ -1071,14 +1202,15 @@ var CURRICULUM_DATA = {
       "creditos": 4,
       "carga_horaria": 60,
       "horas_extensao": 0,
-      "etapa_sugerida": 9,
+      "carga_horaria_extensao": 0,
+      "etapa_sugerida": null,
       "tipo": "eletiva",
       "prerequisitos": [
         "INF01120",
         "INF05027",
-        "MAT02219",
-        "MAT02050"
+        "MAT02219"
       ],
+      "corequisitos": [],
       "min_credits": 0,
       "periodicidade": "ambos",
       "alternativeOf": null
@@ -1089,11 +1221,13 @@ var CURRICULUM_DATA = {
       "creditos": 4,
       "carga_horaria": 60,
       "horas_extensao": 0,
-      "etapa_sugerida": 9,
+      "carga_horaria_extensao": 0,
+      "etapa_sugerida": null,
       "tipo": "eletiva",
       "prerequisitos": [
         "ENG10004"
       ],
+      "corequisitos": [],
       "min_credits": 0,
       "periodicidade": "ambos",
       "alternativeOf": null
@@ -1104,11 +1238,13 @@ var CURRICULUM_DATA = {
       "creditos": 4,
       "carga_horaria": 60,
       "horas_extensao": 0,
-      "etapa_sugerida": 9,
+      "carga_horaria_extensao": 0,
+      "etapa_sugerida": null,
       "tipo": "eletiva",
       "prerequisitos": [
         "ENG10004"
       ],
+      "corequisitos": [],
       "min_credits": 0,
       "periodicidade": "ambos",
       "alternativeOf": null
@@ -1119,10 +1255,12 @@ var CURRICULUM_DATA = {
       "creditos": 4,
       "carga_horaria": 60,
       "horas_extensao": 0,
-      "etapa_sugerida": 9,
+      "carga_horaria_extensao": 0,
+      "etapa_sugerida": null,
       "tipo": "eletiva",
       "prerequisitos": [],
-      "min_credits": 0,
+      "corequisitos": [],
+      "min_credits": 100,
       "periodicidade": "ambos",
       "alternativeOf": null
     },
@@ -1132,10 +1270,12 @@ var CURRICULUM_DATA = {
       "creditos": 4,
       "carga_horaria": 60,
       "horas_extensao": 0,
-      "etapa_sugerida": 9,
+      "carga_horaria_extensao": 0,
+      "etapa_sugerida": null,
       "tipo": "eletiva",
       "prerequisitos": [],
-      "min_credits": 0,
+      "corequisitos": [],
+      "min_credits": 100,
       "periodicidade": "ambos",
       "alternativeOf": null
     },
@@ -1145,10 +1285,12 @@ var CURRICULUM_DATA = {
       "creditos": 2,
       "carga_horaria": 30,
       "horas_extensao": 0,
-      "etapa_sugerida": 9,
+      "carga_horaria_extensao": 0,
+      "etapa_sugerida": null,
       "tipo": "eletiva",
       "prerequisitos": [],
-      "min_credits": 0,
+      "corequisitos": [],
+      "min_credits": 100,
       "periodicidade": "ambos",
       "alternativeOf": null
     },
@@ -1158,10 +1300,27 @@ var CURRICULUM_DATA = {
       "creditos": 2,
       "carga_horaria": 30,
       "horas_extensao": 0,
-      "etapa_sugerida": 9,
+      "carga_horaria_extensao": 0,
+      "etapa_sugerida": null,
       "tipo": "eletiva",
       "prerequisitos": [],
-      "min_credits": 0,
+      "corequisitos": [],
+      "min_credits": 100,
+      "periodicidade": "ambos",
+      "alternativeOf": null
+    },
+    "ECP99003": {
+      "codigo": "ECP99003",
+      "nome": "Trabalho de Graduação I - ECP",
+      "creditos": 0,
+      "carga_horaria": 90,
+      "horas_extensao": 0,
+      "carga_horaria_extensao": 0,
+      "etapa_sugerida": 9,
+      "tipo": "obrigatoria",
+      "prerequisitos": [],
+      "corequisitos": [],
+      "min_credits": 150,
       "periodicidade": "ambos",
       "alternativeOf": null
     },
@@ -1171,11 +1330,13 @@ var CURRICULUM_DATA = {
       "creditos": 4,
       "carga_horaria": 60,
       "horas_extensao": 0,
-      "etapa_sugerida": 10,
+      "carga_horaria_extensao": 0,
+      "etapa_sugerida": null,
       "tipo": "eletiva",
       "prerequisitos": [
         "INF01203"
       ],
+      "corequisitos": [],
       "min_credits": 0,
       "periodicidade": "ambos",
       "alternativeOf": null
@@ -1186,12 +1347,14 @@ var CURRICULUM_DATA = {
       "creditos": 4,
       "carga_horaria": 60,
       "horas_extensao": 0,
-      "etapa_sugerida": 10,
+      "carga_horaria_extensao": 0,
+      "etapa_sugerida": null,
       "tipo": "eletiva",
       "prerequisitos": [
         "ENG04010",
         "INF01185"
       ],
+      "corequisitos": [],
       "min_credits": 0,
       "periodicidade": "ambos",
       "alternativeOf": null
@@ -1202,10 +1365,12 @@ var CURRICULUM_DATA = {
       "creditos": 4,
       "carga_horaria": 60,
       "horas_extensao": 0,
-      "etapa_sugerida": 10,
+      "carga_horaria_extensao": 0,
+      "etapa_sugerida": null,
       "tipo": "eletiva",
       "prerequisitos": [],
-      "min_credits": 0,
+      "corequisitos": [],
+      "min_credits": 100,
       "periodicidade": "ambos",
       "alternativeOf": null
     },
@@ -1215,11 +1380,13 @@ var CURRICULUM_DATA = {
       "creditos": 4,
       "carga_horaria": 60,
       "horas_extensao": 0,
-      "etapa_sugerida": 10,
+      "carga_horaria_extensao": 0,
+      "etapa_sugerida": null,
       "tipo": "eletiva",
       "prerequisitos": [
         "INF01046"
       ],
+      "corequisitos": [],
       "min_credits": 0,
       "periodicidade": "ambos",
       "alternativeOf": null
@@ -1230,9 +1397,11 @@ var CURRICULUM_DATA = {
       "creditos": 2,
       "carga_horaria": 30,
       "horas_extensao": 0,
-      "etapa_sugerida": 10,
+      "carga_horaria_extensao": 0,
+      "etapa_sugerida": null,
       "tipo": "eletiva",
       "prerequisitos": [],
+      "corequisitos": [],
       "min_credits": 0,
       "periodicidade": "ambos",
       "alternativeOf": null
@@ -1243,13 +1412,15 @@ var CURRICULUM_DATA = {
       "creditos": 4,
       "carga_horaria": 60,
       "horas_extensao": 0,
-      "etapa_sugerida": 10,
+      "carga_horaria_extensao": 0,
+      "etapa_sugerida": null,
       "tipo": "eletiva",
       "prerequisitos": [
         "ENG04010",
         "ENG04077",
         "ENG10017"
       ],
+      "corequisitos": [],
       "min_credits": 0,
       "periodicidade": "ambos",
       "alternativeOf": null
@@ -1260,28 +1431,32 @@ var CURRICULUM_DATA = {
       "creditos": 4,
       "carga_horaria": 60,
       "horas_extensao": 0,
-      "etapa_sugerida": 10,
+      "carga_horaria_extensao": 0,
+      "etapa_sugerida": null,
       "tipo": "eletiva",
       "prerequisitos": [
         "ENG10017",
         "ENG10032"
       ],
+      "corequisitos": [],
       "min_credits": 0,
       "periodicidade": "ambos",
       "alternativeOf": null
     },
     "INF01059": {
       "codigo": "INF01059",
-      "nome": "Sistemas Embarcados: Fundamentos E Arquiteturas",
+      "nome": "Sistemas Embarcados: Fundamentos e Arquiteturas",
       "creditos": 4,
       "carga_horaria": 60,
       "horas_extensao": 0,
-      "etapa_sugerida": 10,
+      "carga_horaria_extensao": 0,
+      "etapa_sugerida": null,
       "tipo": "eletiva",
       "prerequisitos": [
         "INF01086",
         "INF01142"
       ],
+      "corequisitos": [],
       "min_credits": 0,
       "periodicidade": "ambos",
       "alternativeOf": null
@@ -1292,12 +1467,14 @@ var CURRICULUM_DATA = {
       "creditos": 4,
       "carga_horaria": 60,
       "horas_extensao": 0,
-      "etapa_sugerida": 10,
+      "carga_horaria_extensao": 0,
+      "etapa_sugerida": null,
       "tipo": "eletiva",
       "prerequisitos": [
         "INF01113",
         "INF01185"
       ],
+      "corequisitos": [],
       "min_credits": 0,
       "periodicidade": "ambos",
       "alternativeOf": null
@@ -1308,9 +1485,29 @@ var CURRICULUM_DATA = {
       "creditos": 4,
       "carga_horaria": 60,
       "horas_extensao": 0,
-      "etapa_sugerida": 10,
+      "carga_horaria_extensao": 0,
+      "etapa_sugerida": null,
       "tipo": "eletiva",
       "prerequisitos": [],
+      "corequisitos": [],
+      "min_credits": 100,
+      "periodicidade": "ambos",
+      "alternativeOf": null
+    },
+    "ECP99004": {
+      "codigo": "ECP99004",
+      "nome": "Trabalho de Graduação II - ECP",
+      "creditos": 0,
+      "carga_horaria": 150,
+      "horas_extensao": 0,
+      "carga_horaria_extensao": 0,
+      "etapa_sugerida": 10,
+      "tipo": "obrigatoria",
+      "prerequisitos": [
+        "ECP99001",
+        "ECP99003"
+      ],
+      "corequisitos": [],
       "min_credits": 0,
       "periodicidade": "ambos",
       "alternativeOf": null
@@ -1321,15 +1518,16 @@ var CURRICULUM_DATA = {
       "creditos": 4,
       "carga_horaria": 60,
       "horas_extensao": 0,
+      "carga_horaria_extensao": 0,
       "etapa_sugerida": null,
       "tipo": "eletiva",
       "prerequisitos": [
         "INF01202",
         "MAT01354",
         "MAT01355",
-        "MAT02219",
-        "MAT02050"
+        "MAT02219"
       ],
+      "corequisitos": [],
       "min_credits": 0,
       "periodicidade": "ambos",
       "alternativeOf": null
@@ -1340,11 +1538,13 @@ var CURRICULUM_DATA = {
       "creditos": 4,
       "carga_horaria": 60,
       "horas_extensao": 0,
+      "carga_horaria_extensao": 0,
       "etapa_sugerida": null,
       "tipo": "eletiva",
       "prerequisitos": [
         "INF01075"
       ],
+      "corequisitos": [],
       "min_credits": 0,
       "periodicidade": "ambos",
       "alternativeOf": null
@@ -1355,12 +1555,14 @@ var CURRICULUM_DATA = {
       "creditos": 4,
       "carga_horaria": 60,
       "horas_extensao": 0,
+      "carga_horaria_extensao": 0,
       "etapa_sugerida": null,
       "tipo": "eletiva",
       "prerequisitos": [
         "INF05027",
         "INF05035"
       ],
+      "corequisitos": [],
       "min_credits": 0,
       "periodicidade": "ambos",
       "alternativeOf": null
@@ -1371,12 +1573,14 @@ var CURRICULUM_DATA = {
       "creditos": 6,
       "carga_horaria": 90,
       "horas_extensao": 0,
+      "carga_horaria_extensao": 0,
       "etapa_sugerida": null,
       "tipo": "eletiva",
       "prerequisitos": [
         "ENG04078",
         "ENG10017"
       ],
+      "corequisitos": [],
       "min_credits": 0,
       "periodicidade": "ambos",
       "alternativeOf": null
@@ -1387,11 +1591,13 @@ var CURRICULUM_DATA = {
       "creditos": 4,
       "carga_horaria": 60,
       "horas_extensao": 0,
+      "carga_horaria_extensao": 0,
       "etapa_sugerida": null,
       "tipo": "eletiva",
       "prerequisitos": [
         "INF01084"
       ],
+      "corequisitos": [],
       "min_credits": 0,
       "periodicidade": "ambos",
       "alternativeOf": null
@@ -1402,9 +1608,11 @@ var CURRICULUM_DATA = {
       "creditos": 4,
       "carga_horaria": 60,
       "horas_extensao": 0,
+      "carga_horaria_extensao": 0,
       "etapa_sugerida": null,
       "tipo": "eletiva",
       "prerequisitos": [],
+      "corequisitos": [],
       "min_credits": 0,
       "periodicidade": "ambos",
       "alternativeOf": null
@@ -1415,11 +1623,13 @@ var CURRICULUM_DATA = {
       "creditos": 4,
       "carga_horaria": 60,
       "horas_extensao": 0,
+      "carga_horaria_extensao": 0,
       "etapa_sugerida": null,
       "tipo": "eletiva",
       "prerequisitos": [
         "INF01127"
       ],
+      "corequisitos": [],
       "min_credits": 0,
       "periodicidade": "ambos",
       "alternativeOf": null
@@ -1430,11 +1640,13 @@ var CURRICULUM_DATA = {
       "creditos": 4,
       "carga_horaria": 60,
       "horas_extensao": 0,
+      "carga_horaria_extensao": 0,
       "etapa_sugerida": null,
       "tipo": "eletiva",
       "prerequisitos": [
         "INF05027"
       ],
+      "corequisitos": [],
       "min_credits": 0,
       "periodicidade": "ambos",
       "alternativeOf": null
@@ -1445,13 +1657,14 @@ var CURRICULUM_DATA = {
       "creditos": 4,
       "carga_horaria": 60,
       "horas_extensao": 0,
+      "carga_horaria_extensao": 0,
       "etapa_sugerida": null,
       "tipo": "eletiva",
       "prerequisitos": [
-        "ENG04055",
         "ENG04078",
         "INF01185"
       ],
+      "corequisitos": [],
       "min_credits": 0,
       "periodicidade": "ambos",
       "alternativeOf": null
@@ -1462,14 +1675,15 @@ var CURRICULUM_DATA = {
       "creditos": 4,
       "carga_horaria": 60,
       "horas_extensao": 0,
+      "carga_horaria_extensao": 0,
       "etapa_sugerida": null,
       "tipo": "eletiva",
       "prerequisitos": [
         "ENG04010",
-        "ENG04055",
         "ENG04078",
         "INF01185"
       ],
+      "corequisitos": [],
       "min_credits": 0,
       "periodicidade": "ambos",
       "alternativeOf": null
@@ -1480,11 +1694,13 @@ var CURRICULUM_DATA = {
       "creditos": 4,
       "carga_horaria": 60,
       "horas_extensao": 0,
+      "carga_horaria_extensao": 0,
       "etapa_sugerida": null,
       "tipo": "eletiva",
       "prerequisitos": [
         "INF05027"
       ],
+      "corequisitos": [],
       "min_credits": 0,
       "periodicidade": "ambos",
       "alternativeOf": null
@@ -1495,14 +1711,15 @@ var CURRICULUM_DATA = {
       "creditos": 4,
       "carga_horaria": 60,
       "horas_extensao": 0,
+      "carga_horaria_extensao": 0,
       "etapa_sugerida": null,
       "tipo": "eletiva",
       "prerequisitos": [
         "ENG10017",
         "INF01120",
-        "MAT02219",
-        "MAT02050"
+        "MAT02219"
       ],
+      "corequisitos": [],
       "min_credits": 0,
       "periodicidade": "ambos",
       "alternativeOf": null
@@ -1513,11 +1730,13 @@ var CURRICULUM_DATA = {
       "creditos": 4,
       "carga_horaria": 60,
       "horas_extensao": 0,
+      "carga_horaria_extensao": 0,
       "etapa_sugerida": null,
       "tipo": "eletiva",
       "prerequisitos": [
         "INF01113"
       ],
+      "corequisitos": [],
       "min_credits": 0,
       "periodicidade": "ambos",
       "alternativeOf": null
@@ -1528,11 +1747,13 @@ var CURRICULUM_DATA = {
       "creditos": 4,
       "carga_horaria": 60,
       "horas_extensao": 0,
+      "carga_horaria_extensao": 0,
       "etapa_sugerida": null,
       "tipo": "eletiva",
       "prerequisitos": [
         "INF01085"
       ],
+      "corequisitos": [],
       "min_credits": 0,
       "periodicidade": "ambos",
       "alternativeOf": null
@@ -1543,11 +1764,13 @@ var CURRICULUM_DATA = {
       "creditos": 4,
       "carga_horaria": 60,
       "horas_extensao": 0,
+      "carga_horaria_extensao": 0,
       "etapa_sugerida": null,
       "tipo": "eletiva",
       "prerequisitos": [
         "MAT01375"
       ],
+      "corequisitos": [],
       "min_credits": 0,
       "periodicidade": "ambos",
       "alternativeOf": null
@@ -1558,10 +1781,12 @@ var CURRICULUM_DATA = {
       "creditos": 4,
       "carga_horaria": 60,
       "horas_extensao": 0,
+      "carga_horaria_extensao": 0,
       "etapa_sugerida": null,
       "tipo": "eletiva",
       "prerequisitos": [],
-      "min_credits": 0,
+      "corequisitos": [],
+      "min_credits": 100,
       "periodicidade": "ambos",
       "alternativeOf": null
     },
@@ -1571,10 +1796,12 @@ var CURRICULUM_DATA = {
       "creditos": 4,
       "carga_horaria": 60,
       "horas_extensao": 0,
+      "carga_horaria_extensao": 0,
       "etapa_sugerida": null,
       "tipo": "eletiva",
       "prerequisitos": [],
-      "min_credits": 0,
+      "corequisitos": [],
+      "min_credits": 100,
       "periodicidade": "ambos",
       "alternativeOf": null
     },
@@ -1584,10 +1811,12 @@ var CURRICULUM_DATA = {
       "creditos": 4,
       "carga_horaria": 60,
       "horas_extensao": 0,
+      "carga_horaria_extensao": 0,
       "etapa_sugerida": null,
       "tipo": "eletiva",
       "prerequisitos": [],
-      "min_credits": 0,
+      "corequisitos": [],
+      "min_credits": 100,
       "periodicidade": "ambos",
       "alternativeOf": null
     },
@@ -1597,10 +1826,12 @@ var CURRICULUM_DATA = {
       "creditos": 4,
       "carga_horaria": 60,
       "horas_extensao": 0,
+      "carga_horaria_extensao": 0,
       "etapa_sugerida": null,
       "tipo": "eletiva",
       "prerequisitos": [],
-      "min_credits": 0,
+      "corequisitos": [],
+      "min_credits": 100,
       "periodicidade": "ambos",
       "alternativeOf": null
     },
@@ -1610,10 +1841,12 @@ var CURRICULUM_DATA = {
       "creditos": 4,
       "carga_horaria": 60,
       "horas_extensao": 0,
+      "carga_horaria_extensao": 0,
       "etapa_sugerida": null,
       "tipo": "eletiva",
       "prerequisitos": [],
-      "min_credits": 0,
+      "corequisitos": [],
+      "min_credits": 94,
       "periodicidade": "ambos",
       "alternativeOf": null
     },
@@ -1623,10 +1856,12 @@ var CURRICULUM_DATA = {
       "creditos": 4,
       "carga_horaria": 60,
       "horas_extensao": 0,
+      "carga_horaria_extensao": 0,
       "etapa_sugerida": null,
       "tipo": "eletiva",
       "prerequisitos": [],
-      "min_credits": 0,
+      "corequisitos": [],
+      "min_credits": 94,
       "periodicidade": "ambos",
       "alternativeOf": null
     },
@@ -1636,10 +1871,12 @@ var CURRICULUM_DATA = {
       "creditos": 4,
       "carga_horaria": 60,
       "horas_extensao": 0,
+      "carga_horaria_extensao": 0,
       "etapa_sugerida": null,
       "tipo": "eletiva",
       "prerequisitos": [],
-      "min_credits": 0,
+      "corequisitos": [],
+      "min_credits": 94,
       "periodicidade": "ambos",
       "alternativeOf": null
     },
@@ -1649,10 +1886,12 @@ var CURRICULUM_DATA = {
       "creditos": 4,
       "carga_horaria": 60,
       "horas_extensao": 0,
+      "carga_horaria_extensao": 0,
       "etapa_sugerida": null,
       "tipo": "eletiva",
       "prerequisitos": [],
-      "min_credits": 0,
+      "corequisitos": [],
+      "min_credits": 94,
       "periodicidade": "ambos",
       "alternativeOf": null
     },
@@ -1662,10 +1901,12 @@ var CURRICULUM_DATA = {
       "creditos": 4,
       "carga_horaria": 60,
       "horas_extensao": 0,
+      "carga_horaria_extensao": 0,
       "etapa_sugerida": null,
       "tipo": "eletiva",
       "prerequisitos": [],
-      "min_credits": 0,
+      "corequisitos": [],
+      "min_credits": 94,
       "periodicidade": "ambos",
       "alternativeOf": null
     },
@@ -1675,10 +1916,12 @@ var CURRICULUM_DATA = {
       "creditos": 4,
       "carga_horaria": 60,
       "horas_extensao": 0,
+      "carga_horaria_extensao": 0,
       "etapa_sugerida": null,
       "tipo": "eletiva",
       "prerequisitos": [],
-      "min_credits": 0,
+      "corequisitos": [],
+      "min_credits": 94,
       "periodicidade": "ambos",
       "alternativeOf": null
     },
@@ -1688,10 +1931,12 @@ var CURRICULUM_DATA = {
       "creditos": 4,
       "carga_horaria": 60,
       "horas_extensao": 0,
+      "carga_horaria_extensao": 0,
       "etapa_sugerida": null,
       "tipo": "eletiva",
       "prerequisitos": [],
-      "min_credits": 0,
+      "corequisitos": [],
+      "min_credits": 94,
       "periodicidade": "ambos",
       "alternativeOf": null
     },
@@ -1701,10 +1946,12 @@ var CURRICULUM_DATA = {
       "creditos": 4,
       "carga_horaria": 60,
       "horas_extensao": 0,
+      "carga_horaria_extensao": 0,
       "etapa_sugerida": null,
       "tipo": "eletiva",
       "prerequisitos": [],
-      "min_credits": 0,
+      "corequisitos": [],
+      "min_credits": 100,
       "periodicidade": "ambos",
       "alternativeOf": null
     },
@@ -1714,10 +1961,12 @@ var CURRICULUM_DATA = {
       "creditos": 4,
       "carga_horaria": 60,
       "horas_extensao": 0,
+      "carga_horaria_extensao": 0,
       "etapa_sugerida": null,
       "tipo": "eletiva",
       "prerequisitos": [],
-      "min_credits": 0,
+      "corequisitos": [],
+      "min_credits": 94,
       "periodicidade": "ambos",
       "alternativeOf": null
     },
@@ -1727,10 +1976,12 @@ var CURRICULUM_DATA = {
       "creditos": 4,
       "carga_horaria": 60,
       "horas_extensao": 0,
+      "carga_horaria_extensao": 0,
       "etapa_sugerida": null,
       "tipo": "eletiva",
       "prerequisitos": [],
-      "min_credits": 0,
+      "corequisitos": [],
+      "min_credits": 94,
       "periodicidade": "ambos",
       "alternativeOf": null
     },
@@ -1740,10 +1991,12 @@ var CURRICULUM_DATA = {
       "creditos": 4,
       "carga_horaria": 60,
       "horas_extensao": 0,
+      "carga_horaria_extensao": 0,
       "etapa_sugerida": null,
       "tipo": "eletiva",
       "prerequisitos": [],
-      "min_credits": 0,
+      "corequisitos": [],
+      "min_credits": 94,
       "periodicidade": "ambos",
       "alternativeOf": null
     },
@@ -1753,9 +2006,11 @@ var CURRICULUM_DATA = {
       "creditos": 4,
       "carga_horaria": 60,
       "horas_extensao": 0,
+      "carga_horaria_extensao": 0,
       "etapa_sugerida": null,
       "tipo": "eletiva",
       "prerequisitos": [],
+      "corequisitos": [],
       "min_credits": 0,
       "periodicidade": "ambos",
       "alternativeOf": null
@@ -1766,9 +2021,11 @@ var CURRICULUM_DATA = {
       "creditos": 2,
       "carga_horaria": 30,
       "horas_extensao": 0,
+      "carga_horaria_extensao": 0,
       "etapa_sugerida": null,
       "tipo": "eletiva",
       "prerequisitos": [],
+      "corequisitos": [],
       "min_credits": 0,
       "periodicidade": "ambos",
       "alternativeOf": null
@@ -1779,9 +2036,11 @@ var CURRICULUM_DATA = {
       "creditos": 6,
       "carga_horaria": 90,
       "horas_extensao": 0,
+      "carga_horaria_extensao": 0,
       "etapa_sugerida": null,
       "tipo": "eletiva",
       "prerequisitos": [],
+      "corequisitos": [],
       "min_credits": 0,
       "periodicidade": "ambos",
       "alternativeOf": null
@@ -1792,48 +2051,20 @@ var CURRICULUM_DATA = {
       "creditos": 4,
       "carga_horaria": 60,
       "horas_extensao": 0,
+      "carga_horaria_extensao": 0,
       "etapa_sugerida": null,
       "tipo": "eletiva",
       "prerequisitos": [
         "INF01046"
       ],
+      "corequisitos": [],
       "min_credits": 0,
       "periodicidade": "ambos",
       "alternativeOf": null
-    },
-    "ECP99003": {
-      "codigo": "ECP99003",
-      "nome": "Trabalho de Graduação I - ECP",
-      "creditos": 6,
-      "carga_horaria": 90,
-      "horas_extensao": 0,
-      "etapa_sugerida": 9,
-      "tipo": "obrigatoria",
-      "prerequisitos": [],
-      "min_credits": 150,
-      "periodicidade": "ambos",
-      "alternativeOf": null,
-      "originalSemester": 9
-    },
-    "ECP99004": {
-      "codigo": "ECP99004",
-      "nome": "Trabalho de Graduação II - ECP",
-      "creditos": 10,
-      "carga_horaria": 150,
-      "horas_extensao": 0,
-      "etapa_sugerida": 10,
-      "tipo": "obrigatoria",
-      "prerequisitos": [
-        "ECP99001",
-        "ECP99003"
-      ],
-      "min_credits": 180,
-      "periodicidade": "ambos",
-      "alternativeOf": null,
-      "originalSemester": 10
     }
   }
 };
+
 if (typeof globalThis !== 'undefined') {
   globalThis.CURRICULUM_DATA = CURRICULUM_DATA;
 }
