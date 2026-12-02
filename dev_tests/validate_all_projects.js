@@ -349,6 +349,240 @@ const projects = [
     exportPrefix: 'grade_teatro_ufrgs',
     minCourses: 100,
     hasFdc: false
+  },
+  // --- Batch 5: Economia, Gestão e Negócios (8) ---
+  {
+    name: 'Administração',
+    folder: 'administracao',
+    expectedKeys: [
+      'trajetoria_administracao_diurno_ufrgs_v1',
+      'trajetoria_administracao_noturno_ufrgs_v1',
+      'trajetoria_administracao_active_shift'
+    ],
+    exportPrefix: 'grade_administracao_ufrgs',
+    minCourses: 130,
+    hasFdc: false
+  },
+  {
+    name: 'Administração Pública e Social',
+    folder: 'administracao-publica-social',
+    expectedKeys: ['trajetoria_adm_publica_social_ufrgs_v1'],
+    exportPrefix: 'grade_adm_publica_social_ufrgs',
+    minCourses: 90,
+    hasFdc: false
+  },
+  {
+    name: 'Ciências Atuariais',
+    folder: 'ciencias-atuariais',
+    expectedKeys: ['trajetoria_ciencias_atuariais_ufrgs_v1'],
+    exportPrefix: 'grade_ciencias_atuariais_ufrgs',
+    minCourses: 65,
+    hasFdc: false
+  },
+  {
+    name: 'Ciências Contábeis',
+    folder: 'ciencias-contabeis',
+    expectedKeys: ['trajetoria_ciencias_contabeis_ufrgs_v1'],
+    exportPrefix: 'grade_ciencias_contabeis_ufrgs',
+    minCourses: 90,
+    hasFdc: false
+  },
+  {
+    name: 'Cooperativismo',
+    folder: 'cooperativismo',
+    expectedKeys: ['trajetoria_cooperativismo_ufrgs_v1'],
+    exportPrefix: 'grade_cooperativismo_ufrgs',
+    minCourses: 45,
+    hasFdc: false
+  },
+  {
+    name: 'Gestão Pública e Desenvolvimento Regional',
+    folder: 'gestao-publica-litoral-norte',
+    expectedKeys: ['trajetoria_gestao_publica_cln_ufrgs_v1'],
+    exportPrefix: 'grade_gestao_publica_cln_ufrgs',
+    minCourses: 75,
+    hasFdc: false
+  },
+  {
+    name: 'Políticas Públicas',
+    folder: 'politicas-publicas',
+    expectedKeys: ['trajetoria_politicas_publicas_ufrgs_v1'],
+    exportPrefix: 'grade_politicas_publicas_ufrgs',
+    minCourses: 120,
+    hasFdc: false
+  },
+  {
+    name: 'Relações Internacionais',
+    folder: 'relacoes-internacionais',
+    expectedKeys: ['trajetoria_relacoes_internacionais_ufrgs_v1'],
+    exportPrefix: 'grade_relacoes_internacionais_ufrgs',
+    minCourses: 130,
+    hasFdc: false
+  },
+  // --- Batch 5: Ciências da Saúde, Biológicas e Agrárias (19) ---
+  {
+    name: 'Agronomia',
+    folder: 'agronomia',
+    expectedKeys: ['trajetoria_agronomia_ufrgs_v1'],
+    exportPrefix: 'grade_agronomia_ufrgs',
+    minCourses: 160,
+    hasFdc: false
+  },
+  {
+    name: 'Bacharelado em Desenvolvimento Rural',
+    folder: 'desenvolvimento-rural',
+    expectedKeys: ['trajetoria_desenvolvimento_rural_ufrgs_v1'],
+    exportPrefix: 'grade_desenvolvimento_rural_ufrgs',
+    minCourses: 35,
+    hasFdc: false
+  },
+  {
+    name: 'Biomedicina',
+    folder: 'biomedicina',
+    expectedKeys: ['trajetoria_biomedicina_ufrgs_v1'],
+    exportPrefix: 'grade_biomedicina_ufrgs',
+    minCourses: 110,
+    hasFdc: false
+  },
+  {
+    name: 'Biotecnologia',
+    folder: 'biotecnologia',
+    expectedKeys: [
+      'trajetoria_biotecnologia_molecular_ufrgs_v1',
+      'trajetoria_biotecnologia_bioinformatica_ufrgs_v1',
+      'trajetoria_biotecnologia_active_shift'
+    ],
+    exportPrefix: 'grade_biotecnologia_ufrgs',
+    minCourses: 145,
+    hasFdc: false
+  },
+  {
+    name: 'Ciências Biológicas – Bacharelado',
+    folder: 'ciencias-biologicas-bacharelado',
+    expectedKeys: ['trajetoria_bio_bacharelado_ufrgs_v1'],
+    exportPrefix: 'grade_bio_bacharelado_ufrgs',
+    minCourses: 300,
+    hasFdc: false
+  },
+  {
+    name: 'Ciências Biológicas – Biologia Marinha',
+    folder: 'ciencias-biologicas-marinha',
+    expectedKeys: ['trajetoria_bio_marinha_ufrgs_v1'],
+    exportPrefix: 'grade_bio_marinha_ufrgs',
+    minCourses: 100,
+    hasFdc: false
+  },
+  {
+    name: 'Ciências Biológicas – Licenciatura',
+    folder: 'ciencias-biologicas-licenciatura',
+    expectedKeys: ['trajetoria_bio_licenciatura_ufrgs_v1'],
+    exportPrefix: 'grade_bio_licenciatura_ufrgs',
+    minCourses: 300,
+    hasFdc: false
+  },
+  {
+    name: 'Ciências Biológicas – Licenciatura EaD',
+    folder: 'ciencias-biologicas-licenciatura-ead',
+    expectedKeys: ['trajetoria_bio_licenciatura_ead_ufrgs_v1'],
+    exportPrefix: 'grade_bio_licenciatura_ead_ufrgs',
+    minCourses: 55,
+    hasFdc: false
+  },
+  {
+    name: 'Educação Física',
+    folder: 'educacao-fisica',
+    expectedKeys: [
+      'trajetoria_ed_fisica_bach_ufrgs_v1',
+      'trajetoria_ed_fisica_lic_ufrgs_v1',
+      'trajetoria_ed_fisica_active_shift'
+    ],
+    exportPrefix: 'grade_ed_fisica_ufrgs',
+    minCourses: 130,
+    hasFdc: false
+  },
+  {
+    name: 'Enfermagem',
+    folder: 'enfermagem',
+    expectedKeys: ['trajetoria_enfermagem_ufrgs_v1'],
+    exportPrefix: 'grade_enfermagem_ufrgs',
+    minCourses: 55,
+    hasFdc: false
+  },
+  {
+    name: 'Farmácia',
+    folder: 'farmacia',
+    expectedKeys: ['trajetoria_farmacia_ufrgs_v1'],
+    exportPrefix: 'grade_farmacia_ufrgs',
+    minCourses: 120,
+    hasFdc: false
+  },
+  {
+    name: 'Fisioterapia',
+    folder: 'fisioterapia',
+    expectedKeys: ['trajetoria_fisioterapia_ufrgs_v1'],
+    exportPrefix: 'grade_fisioterapia_ufrgs',
+    minCourses: 90,
+    hasFdc: false
+  },
+  {
+    name: 'Fonoaudiologia',
+    folder: 'fonoaudiologia',
+    expectedKeys: ['trajetoria_fonoaudiologia_ufrgs_v1'],
+    exportPrefix: 'grade_fonoaudiologia_ufrgs',
+    minCourses: 110,
+    hasFdc: false
+  },
+  {
+    name: 'Medicina',
+    folder: 'medicina',
+    expectedKeys: ['trajetoria_medicina_ufrgs_v1'],
+    exportPrefix: 'grade_medicina_ufrgs',
+    minCourses: 90,
+    hasFdc: false
+  },
+  {
+    name: 'Medicina Veterinária',
+    folder: 'medicina-veterinaria',
+    expectedKeys: ['trajetoria_med_veterinaria_ufrgs_v1'],
+    exportPrefix: 'grade_med_veterinaria_ufrgs',
+    minCourses: 145,
+    hasFdc: false
+  },
+  {
+    name: 'Nutrição',
+    folder: 'nutricao',
+    expectedKeys: ['trajetoria_nutricao_ufrgs_v1'],
+    exportPrefix: 'grade_nutricao_ufrgs',
+    minCourses: 90,
+    hasFdc: false
+  },
+  {
+    name: 'Odontologia',
+    folder: 'odontologia',
+    expectedKeys: [
+      'trajetoria_odontologia_diurno_ufrgs_v1',
+      'trajetoria_odontologia_noturno_ufrgs_v1',
+      'trajetoria_odontologia_active_shift'
+    ],
+    exportPrefix: 'grade_odontologia_ufrgs',
+    minCourses: 90,
+    hasFdc: false
+  },
+  {
+    name: 'Saúde Coletiva',
+    folder: 'saude-coletiva',
+    expectedKeys: ['trajetoria_saude_coletiva_ufrgs_v1'],
+    exportPrefix: 'grade_saude_coletiva_ufrgs',
+    minCourses: 55,
+    hasFdc: false
+  },
+  {
+    name: 'Zootecnia',
+    folder: 'zootecnia',
+    expectedKeys: ['trajetoria_zootecnia_ufrgs_v1'],
+    exportPrefix: 'grade_zootecnia_ufrgs',
+    minCourses: 95,
+    hasFdc: false
   }
 ];
 
