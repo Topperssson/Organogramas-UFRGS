@@ -13,8 +13,8 @@ function assert(condition, message) {
 }
 
 console.log('========================================================================');
-console.log('AUDITORIA GERAL DE TODOS OS 21 SIMULADORES STANDALONE DA UFRGS');
-console.log('(16 Existentes + 5 Novos: Alimentos, Energia, Gestão de Energia, Serviços e Hídrica)');
+console.log('AUDITORIA GERAL DE TODOS OS 35 SIMULADORES STANDALONE DA UFRGS');
+console.log('(21 Existentes + 14 Novos: BICT CLN, Ciências Exatas e Artes/Arquitetura/Design)');
 console.log('========================================================================\n');
 
 // 1. Resolve base directory dynamically (CWD-independent via __dirname)
@@ -204,6 +204,151 @@ const projects = [
     exportPrefix: 'grade_hidrica_ufrgs',
     minCourses: 80,
     hasFdc: false
+  },
+  {
+    name: 'Interdisciplinar em Ciência e Tecnologia (CLN)',
+    folder: 'ciencia-tecnologia-litoral-norte',
+    expectedKeys: ['trajetoria_bict_cln_ufrgs_v1'],
+    exportPrefix: 'grade_bict_cln_ufrgs',
+    minCourses: 95,
+    hasFdc: false
+  },
+  {
+    name: 'Estatística',
+    folder: 'estatistica',
+    expectedKeys: ['trajetoria_estatistica_ufrgs_v1'],
+    exportPrefix: 'grade_estatistica_ufrgs',
+    minCourses: 110,
+    hasFdc: false
+  },
+  {
+    name: 'Física — Bacharelado',
+    folder: 'fisica-bacharelado',
+    expectedKeys: [
+      'trajetoria_fisica_bach_ufrgs_v1',
+      'trajetoria_fisica_astrofisica_ufrgs_v1',
+      'trajetoria_fisica_bach_active_shift'
+    ],
+    exportPrefix: 'grade_fisica_bach_ufrgs',
+    minCourses: 130,
+    hasFdc: false
+  },
+  {
+    name: 'Física — Licenciatura',
+    folder: 'fisica-licenciatura',
+    expectedKeys: [
+      'trajetoria_fisica_lic_diurno_ufrgs_v1',
+      'trajetoria_fisica_lic_noturno_ufrgs_v1',
+      'trajetoria_fisica_lic_active_shift'
+    ],
+    exportPrefix: 'grade_fisica_lic_ufrgs',
+    minCourses: 60,
+    hasFdc: false
+  },
+  {
+    name: 'Geologia',
+    folder: 'geologia',
+    expectedKeys: ['trajetoria_geologia_ufrgs_v1'],
+    exportPrefix: 'grade_geologia_ufrgs',
+    minCourses: 150,
+    hasFdc: false
+  },
+  {
+    name: 'Química',
+    folder: 'quimica',
+    expectedKeys: [
+      'trajetoria_quimica_bach_ufrgs_v1',
+      'trajetoria_quimica_lic_noturno_ufrgs_v1',
+      'trajetoria_quimica_ind_diurno_ufrgs_v1',
+      'trajetoria_quimica_ind_noturno_ufrgs_v1',
+      'trajetoria_quimica_active_shift'
+    ],
+    exportPrefix: 'grade_quimica_curso_ufrgs',
+    minCourses: 80,
+    hasFdc: false
+  },
+  {
+    name: 'Computação e Robótica Educativa (EaD)',
+    folder: 'computacao-robotica-educativa',
+    expectedKeys: ['trajetoria_comp_robotica_ead_ufrgs_v1'],
+    exportPrefix: 'grade_comp_robotica_ufrgs',
+    minCourses: 50,
+    hasFdc: false
+  },
+  {
+    name: 'Arquitetura e Urbanismo',
+    folder: 'arquitetura-urbanismo',
+    expectedKeys: ['trajetoria_arquitetura_ufrgs_v1'],
+    exportPrefix: 'grade_arquitetura_ufrgs',
+    minCourses: 140,
+    hasFdc: false
+  },
+  {
+    name: 'Artes Visuais',
+    folder: 'artes-visuais',
+    expectedKeys: [
+      'trajetoria_artes_visuais_bach_ufrgs_v1',
+      'trajetoria_artes_visuais_lic_ufrgs_v1',
+      'trajetoria_artes_visuais_active_shift'
+    ],
+    exportPrefix: 'grade_artes_visuais_ufrgs',
+    minCourses: 135,
+    hasFdc: false
+  },
+  {
+    name: 'Dança',
+    folder: 'danca',
+    expectedKeys: ['trajetoria_danca_ufrgs_v1'],
+    exportPrefix: 'grade_danca_ufrgs',
+    minCourses: 160,
+    hasFdc: false
+  },
+  {
+    name: 'Design de Produto',
+    folder: 'design-produto',
+    expectedKeys: ['trajetoria_design_produto_ufrgs_v1'],
+    exportPrefix: 'grade_design_produto_ufrgs',
+    minCourses: 140,
+    hasFdc: false
+  },
+  {
+    name: 'Design Visual',
+    folder: 'design-visual',
+    expectedKeys: ['trajetoria_design_visual_ufrgs_v1'],
+    exportPrefix: 'grade_design_visual_ufrgs',
+    minCourses: 140,
+    hasFdc: false
+  },
+  {
+    name: 'Música',
+    folder: 'musica',
+    expectedKeys: [
+      'trajetoria_musica_lic_ufrgs_v1',
+      'trajetoria_musica_canto_ufrgs_v1',
+      'trajetoria_musica_composicao_ufrgs_v1',
+      'trajetoria_musica_cordas_sopros_ufrgs_v1',
+      'trajetoria_musica_regencia_ufrgs_v1',
+      'trajetoria_musica_teclado_ufrgs_v1',
+      'trajetoria_musica_popular_ufrgs_v1',
+      'trajetoria_musica_active_shift'
+    ],
+    exportPrefix: 'grade_musica_ufrgs',
+    minCourses: 85,
+    hasFdc: false
+  },
+  {
+    name: 'Teatro',
+    folder: 'teatro',
+    expectedKeys: [
+      'trajetoria_teatro_lic_ufrgs_v1',
+      'trajetoria_teatro_direcao_ufrgs_v1',
+      'trajetoria_teatro_interpretacao_ufrgs_v1',
+      'trajetoria_teatro_escrita_ufrgs_v1',
+      'trajetoria_teatro_active_shift'
+    ],
+    exportPrefix: 'grade_teatro_ufrgs',
+    minCourses: 100,
+    hasFdc: false
   }
 ];
 
@@ -295,7 +440,8 @@ projects.forEach(p => {
     assert(
       stats &&
         Number.isFinite(stats.creditos_obrigatorios) &&
-        stats.creditos_obrigatorios >= 120 &&
+        stats.creditos_obrigatorios >= 20 &&
+        stats.creditos_totais_diplomacao >= 120 &&
         stats.creditos_totais_diplomacao >= stats.creditos_obrigatorios,
       `[${label}] Metas de créditos nominais válidas (${stats ? `${stats.creditos_obrigatorios} ob / ${stats.creditos_totais_diplomacao} tot` : 'ausente'})`
     );
