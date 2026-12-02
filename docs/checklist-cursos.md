@@ -10,12 +10,12 @@
 ## 📈 Progresso Geral
 
 - **Total de Graduações Oficiais Mapeadas**: 88
-- **Concluídos**: 62
-- **Pendentes**: 26
-- **Taxa de Conclusão**: ~70.5%
+- **Concluídos**: 86
+- **Pendentes**: 2 *(Engenharia Industrial – Serra em construção; Biblioteconomia – EaD ausente/404 no portal ativo)*
+- **Taxa de Conclusão**: ~97.7%
 
 ```
-[███████████████████░░░░░░░] 62 / 88 Concluídos
+[█████████████████████████░] 86 / 88 Concluídos
 ```
 
 ---
@@ -98,31 +98,31 @@
 
 ## 5. 📚 Ciências Humanas, Educação e Comunicação
 
-- [ ] Arquivologia
-- [ ] Biblioteconomia
-- [ ] Biblioteconomia – EaD
-- [ ] Ciências Jurídicas e Sociais (Direito)
-- [ ] Ciências Sociais – Bacharelado / Licenciatura
-- [ ] Ciências Sociais – EaD
-- [ ] Comunicação Social – Jornalismo
-- [ ] Comunicação Social – Publicidade e Propaganda
-- [ ] Comunicação Social – Relações Públicas
-- [ ] Educação do Campo – Ciências da Natureza – CLN
-- [ ] Educação do Campo – Ciências da Natureza – Porto Alegre
-- [ ] Filosofia
-- [ ] Geografia – Bacharelado / Licenciatura
-- [ ] Geografia – EaD
-- [ ] Geografia – Litoral Norte
-- [ ] História – Bacharelado / Licenciatura
-- [ ] História da Arte
-- [ ] Letras (Português e Línguas Estrangeiras Modernas / Clássicas)
-- [ ] Letras – Língua Inglesa – EaD
-- [ ] Museologia
-- [ ] Pedagogia
-- [ ] Pedagogia – EaD
-- [ ] Pedagogia – Litoral Norte
-- [ ] Psicologia
-- [ ] Serviço Social
+- [x] **Arquivologia** — [`dist/arquivologia/`](file:///C:/dev/organogramas-ufrgs/dist/arquivologia/) (110 disc., 179 cr)
+- [x] **Biblioteconomia** — [`dist/biblioteconomia/`](file:///C:/dev/organogramas-ufrgs/dist/biblioteconomia/) (100 disc., 187 cr)
+- [ ] Biblioteconomia – EaD *(ausente / HTTP 404 no catálogo ativo de graduação da UFRGS)*
+- [x] **Ciências Jurídicas e Sociais (Direito)** — [`dist/direito/`](file:///C:/dev/organogramas-ufrgs/dist/direito/) (192–193 disc., 222 cr, Diurno e Noturno)
+- [x] **Ciências Sociais – Bacharelado / Licenciatura** — [`dist/ciencias-sociais/`](file:///C:/dev/organogramas-ufrgs/dist/ciencias-sociais/) (280–303 disc., 4 trilhas)
+- [x] **Ciências Sociais – EaD** — [`dist/ciencias-sociais-ead/`](file:///C:/dev/organogramas-ufrgs/dist/ciencias-sociais-ead/) (52 disc., 209 cr)
+- [x] **Comunicação Social – Jornalismo** — [`dist/jornalismo/`](file:///C:/dev/organogramas-ufrgs/dist/jornalismo/) (275 disc., 200 cr)
+- [x] **Comunicação Social – Publicidade e Propaganda** — [`dist/publicidade-propaganda/`](file:///C:/dev/organogramas-ufrgs/dist/publicidade-propaganda/) (267 disc., 176 cr)
+- [x] **Comunicação Social – Relações Públicas** — [`dist/relacoes-publicas/`](file:///C:/dev/organogramas-ufrgs/dist/relacoes-publicas/) (279 disc., 212 cr)
+- [x] **Educação do Campo – Ciências da Natureza – CLN** — [`dist/educacao-campo-litoral-norte/`](file:///C:/dev/organogramas-ufrgs/dist/educacao-campo-litoral-norte/) (69 disc., 260 cr)
+- [x] **Educação do Campo – Ciências da Natureza – Porto Alegre** — [`dist/educacao-campo-porto-alegre/`](file:///C:/dev/organogramas-ufrgs/dist/educacao-campo-porto-alegre/) (68 disc., 244 cr)
+- [x] **Filosofia** — [`dist/filosofia/`](file:///C:/dev/organogramas-ufrgs/dist/filosofia/) (209–244 disc., 2 trilhas)
+- [x] **Geografia – Bacharelado / Licenciatura** — [`dist/geografia/`](file:///C:/dev/organogramas-ufrgs/dist/geografia/) (112–123 disc., 4 trilhas)
+- [x] **Geografia – EaD** — [`dist/geografia-ead/`](file:///C:/dev/organogramas-ufrgs/dist/geografia-ead/) (48 disc., 218 cr)
+- [x] **Geografia – Litoral Norte** — [`dist/geografia-litoral-norte/`](file:///C:/dev/organogramas-ufrgs/dist/geografia-litoral-norte/) (150 disc., 246 cr)
+- [x] **História – Bacharelado / Licenciatura** — [`dist/historia/`](file:///C:/dev/organogramas-ufrgs/dist/historia/) (269–290 disc., 4 trilhas)
+- [x] **História da Arte** — [`dist/historia-da-arte/`](file:///C:/dev/organogramas-ufrgs/dist/historia-da-arte/) (125 disc., 168 cr)
+- [x] **Letras (Português e Línguas Estrangeiras Modernas / Clássicas)** — [`dist/letras/`](file:///C:/dev/organogramas-ufrgs/dist/letras/) (170–257 disc., 20 trilhas)
+- [x] **Letras – Língua Inglesa – EaD** — [`dist/letras-ingles-ead/`](file:///C:/dev/organogramas-ufrgs/dist/letras-ingles-ead/) (46 disc., 226 cr)
+- [x] **Museologia** — [`dist/museologia/`](file:///C:/dev/organogramas-ufrgs/dist/museologia/) (170 disc., 183 cr)
+- [x] **Pedagogia** — [`dist/pedagogia/`](file:///C:/dev/organogramas-ufrgs/dist/pedagogia/) (205–206 disc., 221 cr, Diurno 9 etapas e Noturno 11 etapas)
+- [x] **Pedagogia – EaD** — [`dist/pedagogia-ead/`](file:///C:/dev/organogramas-ufrgs/dist/pedagogia-ead/) (54 disc., 197 cr)
+- [x] **Pedagogia – Litoral Norte** — [`dist/pedagogia-litoral-norte/`](file:///C:/dev/organogramas-ufrgs/dist/pedagogia-litoral-norte/) (60 disc., 217 cr)
+- [x] **Psicologia** — [`dist/psicologia/`](file:///C:/dev/organogramas-ufrgs/dist/psicologia/) (218 disc., 266 cr, Diurno 10 etapas e Noturno 12 etapas)
+- [x] **Serviço Social** — [`dist/servico-social/`](file:///C:/dev/organogramas-ufrgs/dist/servico-social/) (106 disc., 203 cr)
 
 ---
 

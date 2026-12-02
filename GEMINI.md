@@ -93,6 +93,30 @@
   - **Odontologia**: `trajetoria_odontologia_diurno_ufrgs_v1` / `trajetoria_odontologia_noturno_ufrgs_v1` / `trajetoria_odontologia_active_shift` (prefix: `grade_odontologia_ufrgs`)
   - **Saúde Coletiva**: `trajetoria_saude_coletiva_ufrgs_v1` (prefix: `grade_saude_coletiva_ufrgs`)
   - **Zootecnia**: `trajetoria_zootecnia_ufrgs_v1` (prefix: `grade_zootecnia_ufrgs`)
+  - **Arquivologia**: `trajetoria_arquivologia_ufrgs_v1` (prefix: `grade_arquivologia_ufrgs`)
+  - **Biblioteconomia**: `trajetoria_biblioteconomia_ufrgs_v1` (prefix: `grade_biblioteconomia_ufrgs`)
+  - **Direito**: `trajetoria_direito_diurno_ufrgs_v1` / `trajetoria_direito_noturno_ufrgs_v1` / `trajetoria_direito_active_shift` (prefix: `grade_direito_ufrgs`)
+  - **Ciências Sociais**: `trajetoria_csoc_bach_d_ufrgs_v1` / `trajetoria_csoc_bach_n_ufrgs_v1` / `trajetoria_csoc_lic_d_ufrgs_v1` / `trajetoria_csoc_lic_n_ufrgs_v1` / `trajetoria_csoc_active_shift` (prefix: `grade_ciencias_sociais_ufrgs`)
+  - **Ciências Sociais – EaD**: `trajetoria_ciencias_sociais_ead_ufrgs_v1` (prefix: `grade_ciencias_sociais_ead_ufrgs`)
+  - **Jornalismo**: `trajetoria_jornalismo_ufrgs_v1` (prefix: `grade_jornalismo_ufrgs`)
+  - **Publicidade e Propaganda**: `trajetoria_publicidade_ufrgs_v1` (prefix: `grade_publicidade_ufrgs`)
+  - **Relações Públicas**: `trajetoria_relacoes_publicas_ufrgs_v1` (prefix: `grade_relacoes_publicas_ufrgs`)
+  - **Educação do Campo – CLN**: `trajetoria_ed_campo_cln_ufrgs_v1` (prefix: `grade_ed_campo_cln_ufrgs`)
+  - **Educação do Campo – Porto Alegre**: `trajetoria_ed_campo_poa_ufrgs_v1` (prefix: `grade_ed_campo_poa_ufrgs`)
+  - **Filosofia**: `trajetoria_filosofia_bach_ufrgs_v1` / `trajetoria_filosofia_lic_n_ufrgs_v1` / `trajetoria_filosofia_active_shift` (prefix: `grade_filosofia_ufrgs`)
+  - **Geografia**: `trajetoria_geografia_bach_d_ufrgs_v1` / `trajetoria_geografia_bach_n_ufrgs_v1` / `trajetoria_geografia_lic_d_ufrgs_v1` / `trajetoria_geografia_lic_n_ufrgs_v1` / `trajetoria_geografia_active_shift` (prefix: `grade_geografia_ufrgs`)
+  - **Geografia – EaD**: `trajetoria_geografia_ead_ufrgs_v1` (prefix: `grade_geografia_ead_ufrgs`)
+  - **Geografia – Litoral Norte**: `trajetoria_geografia_cln_ufrgs_v1` (prefix: `grade_geografia_cln_ufrgs`)
+  - **História**: `trajetoria_historia_bach_d_ufrgs_v1` / `trajetoria_historia_bach_n_ufrgs_v1` / `trajetoria_historia_lic_d_ufrgs_v1` / `trajetoria_historia_lic_n_ufrgs_v1` / `trajetoria_historia_active_shift` (prefix: `grade_historia_ufrgs`)
+  - **História da Arte**: `trajetoria_historia_arte_ufrgs_v1` (prefix: `grade_historia_arte_ufrgs`)
+  - **Letras**: `trajetoria_letras_<20_tracks>_ufrgs_v1` / `trajetoria_letras_active_shift` (prefix: `grade_letras_ufrgs`)
+  - **Letras – Língua Inglesa – EaD**: `trajetoria_letras_ingles_ead_ufrgs_v1` (prefix: `grade_letras_ingles_ead_ufrgs`)
+  - **Museologia**: `trajetoria_museologia_ufrgs_v1` (prefix: `grade_museologia_ufrgs`)
+  - **Pedagogia**: `trajetoria_pedagogia_diurno_ufrgs_v1` / `trajetoria_pedagogia_noturno_ufrgs_v1` / `trajetoria_pedagogia_active_shift` (prefix: `grade_pedagogia_ufrgs`)
+  - **Pedagogia – EaD**: `trajetoria_pedagogia_ead_ufrgs_v1` (prefix: `grade_pedagogia_ead_ufrgs`)
+  - **Pedagogia – Litoral Norte**: `trajetoria_pedagogia_cln_ufrgs_v1` (prefix: `grade_pedagogia_cln_ufrgs`)
+  - **Psicologia**: `trajetoria_psicologia_diurno_ufrgs_v1` / `trajetoria_psicologia_noturno_ufrgs_v1` / `trajetoria_psicologia_active_shift` (prefix: `grade_psicologia_ufrgs`)
+  - **Serviço Social**: `trajetoria_servico_social_ufrgs_v1` (prefix: `grade_servico_social_ufrgs`)
 
 ### 4. Mathematical DAG Constraint Solver Invariants
 - **Strict Temporal Dependency**: $\forall A \in \text{Prereqs}(B), \; \text{Semestre}(B) > \text{Semestre}(A)$.
@@ -123,4 +147,4 @@
 ```powershell
 node dev_tests/validate_all_projects.js
 ```
-All 62 curriculum simulators must achieve 100% PASS across syntax, DAG acyclicity, `localStorage` uniqueness, HTML interface cleanliness, and 6/6 distribution file hygiene.
+All 86 curriculum simulators must achieve 100% PASS across syntax, DAG acyclicity, `localStorage` uniqueness, HTML interface cleanliness, and 6/6 distribution file hygiene.
