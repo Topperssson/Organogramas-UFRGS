@@ -13,8 +13,8 @@ function assert(condition, message) {
 }
 
 console.log('========================================================================');
-console.log('AUDITORIA GERAL DE TODOS OS 35 SIMULADORES STANDALONE DA UFRGS');
-console.log('(21 Existentes + 14 Novos: BICT CLN, Ciências Exatas e Artes/Arquitetura/Design)');
+console.log('AUDITORIA GERAL DE TODOS OS 86 SIMULADORES STANDALONE DA UFRGS');
+console.log('(62 Existentes + 24 Novos: Ciências Humanas, Educação e Comunicação)');
 console.log('========================================================================\n');
 
 // 1. Resolve base directory dynamically (CWD-independent via __dirname)
@@ -582,6 +582,255 @@ const projects = [
     expectedKeys: ['trajetoria_zootecnia_ufrgs_v1'],
     exportPrefix: 'grade_zootecnia_ufrgs',
     minCourses: 95,
+    hasFdc: false
+  },
+  // --- Batch 6: Ciências Humanas, Educação e Comunicação (24) ---
+  {
+    name: 'Arquivologia',
+    folder: 'arquivologia',
+    expectedKeys: ['trajetoria_arquivologia_ufrgs_v1'],
+    exportPrefix: 'grade_arquivologia_ufrgs',
+    minCourses: 100,
+    hasFdc: false
+  },
+  {
+    name: 'Biblioteconomia',
+    folder: 'biblioteconomia',
+    expectedKeys: ['trajetoria_biblioteconomia_ufrgs_v1'],
+    exportPrefix: 'grade_biblioteconomia_ufrgs',
+    minCourses: 95,
+    hasFdc: false
+  },
+  {
+    name: 'Direito',
+    folder: 'direito',
+    expectedKeys: [
+      'trajetoria_direito_diurno_ufrgs_v1',
+      'trajetoria_direito_noturno_ufrgs_v1',
+      'trajetoria_direito_active_shift'
+    ],
+    exportPrefix: 'grade_direito_ufrgs',
+    minCourses: 180,
+    hasFdc: false
+  },
+  {
+    name: 'Ciências Sociais',
+    folder: 'ciencias-sociais',
+    expectedKeys: [
+      'trajetoria_csoc_bach_d_ufrgs_v1',
+      'trajetoria_csoc_bach_n_ufrgs_v1',
+      'trajetoria_csoc_lic_d_ufrgs_v1',
+      'trajetoria_csoc_lic_n_ufrgs_v1',
+      'trajetoria_csoc_active_shift'
+    ],
+    exportPrefix: 'grade_ciencias_sociais_ufrgs',
+    minCourses: 270,
+    hasFdc: false
+  },
+  {
+    name: 'Ciências Sociais – EaD',
+    folder: 'ciencias-sociais-ead',
+    expectedKeys: ['trajetoria_ciencias_sociais_ead_ufrgs_v1'],
+    exportPrefix: 'grade_ciencias_sociais_ead_ufrgs',
+    minCourses: 45,
+    hasFdc: false
+  },
+  {
+    name: 'Jornalismo',
+    folder: 'jornalismo',
+    expectedKeys: ['trajetoria_jornalismo_ufrgs_v1'],
+    exportPrefix: 'grade_jornalismo_ufrgs',
+    minCourses: 260,
+    hasFdc: false
+  },
+  {
+    name: 'Publicidade e Propaganda',
+    folder: 'publicidade-propaganda',
+    expectedKeys: ['trajetoria_publicidade_ufrgs_v1'],
+    exportPrefix: 'grade_publicidade_ufrgs',
+    minCourses: 250,
+    hasFdc: false
+  },
+  {
+    name: 'Relações Públicas',
+    folder: 'relacoes-publicas',
+    expectedKeys: ['trajetoria_relacoes_publicas_ufrgs_v1'],
+    exportPrefix: 'grade_relacoes_publicas_ufrgs',
+    minCourses: 260,
+    hasFdc: false
+  },
+  {
+    name: 'Educação do Campo – CLN',
+    folder: 'educacao-campo-litoral-norte',
+    expectedKeys: ['trajetoria_ed_campo_cln_ufrgs_v1'],
+    exportPrefix: 'grade_ed_campo_cln_ufrgs',
+    minCourses: 60,
+    hasFdc: false
+  },
+  {
+    name: 'Educação do Campo – Porto Alegre',
+    folder: 'educacao-campo-porto-alegre',
+    expectedKeys: ['trajetoria_ed_campo_poa_ufrgs_v1'],
+    exportPrefix: 'grade_ed_campo_poa_ufrgs',
+    minCourses: 60,
+    hasFdc: false
+  },
+  {
+    name: 'Filosofia',
+    folder: 'filosofia',
+    expectedKeys: [
+      'trajetoria_filosofia_bach_ufrgs_v1',
+      'trajetoria_filosofia_lic_n_ufrgs_v1',
+      'trajetoria_filosofia_active_shift'
+    ],
+    exportPrefix: 'grade_filosofia_ufrgs',
+    minCourses: 200,
+    hasFdc: false
+  },
+  {
+    name: 'Geografia',
+    folder: 'geografia',
+    expectedKeys: [
+      'trajetoria_geografia_bach_d_ufrgs_v1',
+      'trajetoria_geografia_bach_n_ufrgs_v1',
+      'trajetoria_geografia_lic_d_ufrgs_v1',
+      'trajetoria_geografia_lic_n_ufrgs_v1',
+      'trajetoria_geografia_active_shift'
+    ],
+    exportPrefix: 'grade_geografia_ufrgs',
+    minCourses: 105,
+    hasFdc: false
+  },
+  {
+    name: 'Geografia – EaD',
+    folder: 'geografia-ead',
+    expectedKeys: ['trajetoria_geografia_ead_ufrgs_v1'],
+    exportPrefix: 'grade_geografia_ead_ufrgs',
+    minCourses: 40,
+    hasFdc: false
+  },
+  {
+    name: 'Geografia – Litoral Norte',
+    folder: 'geografia-litoral-norte',
+    expectedKeys: ['trajetoria_geografia_cln_ufrgs_v1'],
+    exportPrefix: 'grade_geografia_cln_ufrgs',
+    minCourses: 140,
+    hasFdc: false
+  },
+  {
+    name: 'História',
+    folder: 'historia',
+    expectedKeys: [
+      'trajetoria_historia_bach_d_ufrgs_v1',
+      'trajetoria_historia_bach_n_ufrgs_v1',
+      'trajetoria_historia_lic_d_ufrgs_v1',
+      'trajetoria_historia_lic_n_ufrgs_v1',
+      'trajetoria_historia_active_shift'
+    ],
+    exportPrefix: 'grade_historia_ufrgs',
+    minCourses: 260,
+    hasFdc: false
+  },
+  {
+    name: 'História da Arte',
+    folder: 'historia-da-arte',
+    expectedKeys: ['trajetoria_historia_arte_ufrgs_v1'],
+    exportPrefix: 'grade_historia_arte_ufrgs',
+    minCourses: 115,
+    hasFdc: false
+  },
+  {
+    name: 'Letras',
+    folder: 'letras',
+    expectedKeys: [
+      'trajetoria_letras_lic_portugues_ufrgs_v1',
+      'trajetoria_letras_lic_port_ingles_ufrgs_v1',
+      'trajetoria_letras_lic_port_espanhol_ufrgs_v1',
+      'trajetoria_letras_lic_port_frances_ufrgs_v1',
+      'trajetoria_letras_lic_port_alemao_ufrgs_v1',
+      'trajetoria_letras_lic_port_italiano_ufrgs_v1',
+      'trajetoria_letras_lic_port_grego_ufrgs_v1',
+      'trajetoria_letras_lic_port_latim_ufrgs_v1',
+      'trajetoria_letras_lic_ingles_ufrgs_v1',
+      'trajetoria_letras_lic_espanhol_ufrgs_v1',
+      'trajetoria_letras_lic_frances_ufrgs_v1',
+      'trajetoria_letras_lic_alemao_ufrgs_v1',
+      'trajetoria_letras_lic_italiano_ufrgs_v1',
+      'trajetoria_letras_bach_ingles_ufrgs_v1',
+      'trajetoria_letras_bach_espanhol_ufrgs_v1',
+      'trajetoria_letras_bach_frances_ufrgs_v1',
+      'trajetoria_letras_bach_alemao_ufrgs_v1',
+      'trajetoria_letras_bach_italiano_ufrgs_v1',
+      'trajetoria_letras_bach_japones_ufrgs_v1',
+      'trajetoria_letras_bach_libras_ufrgs_v1',
+      'trajetoria_letras_active_shift'
+    ],
+    exportPrefix: 'grade_letras_ufrgs',
+    minCourses: 165,
+    hasFdc: false
+  },
+  {
+    name: 'Letras – Língua Inglesa – EaD',
+    folder: 'letras-ingles-ead',
+    expectedKeys: ['trajetoria_letras_ingles_ead_ufrgs_v1'],
+    exportPrefix: 'grade_letras_ingles_ead_ufrgs',
+    minCourses: 40,
+    hasFdc: false
+  },
+  {
+    name: 'Museologia',
+    folder: 'museologia',
+    expectedKeys: ['trajetoria_museologia_ufrgs_v1'],
+    exportPrefix: 'grade_museologia_ufrgs',
+    minCourses: 160,
+    hasFdc: false
+  },
+  {
+    name: 'Pedagogia',
+    folder: 'pedagogia',
+    expectedKeys: [
+      'trajetoria_pedagogia_diurno_ufrgs_v1',
+      'trajetoria_pedagogia_noturno_ufrgs_v1',
+      'trajetoria_pedagogia_active_shift'
+    ],
+    exportPrefix: 'grade_pedagogia_ufrgs',
+    minCourses: 195,
+    hasFdc: false
+  },
+  {
+    name: 'Pedagogia – EaD',
+    folder: 'pedagogia-ead',
+    expectedKeys: ['trajetoria_pedagogia_ead_ufrgs_v1'],
+    exportPrefix: 'grade_pedagogia_ead_ufrgs',
+    minCourses: 45,
+    hasFdc: false
+  },
+  {
+    name: 'Pedagogia – Litoral Norte',
+    folder: 'pedagogia-litoral-norte',
+    expectedKeys: ['trajetoria_pedagogia_cln_ufrgs_v1'],
+    exportPrefix: 'grade_pedagogia_cln_ufrgs',
+    minCourses: 55,
+    hasFdc: false
+  },
+  {
+    name: 'Psicologia',
+    folder: 'psicologia',
+    expectedKeys: [
+      'trajetoria_psicologia_diurno_ufrgs_v1',
+      'trajetoria_psicologia_noturno_ufrgs_v1',
+      'trajetoria_psicologia_active_shift'
+    ],
+    exportPrefix: 'grade_psicologia_ufrgs',
+    minCourses: 200,
+    hasFdc: false
+  },
+  {
+    name: 'Serviço Social',
+    folder: 'servico-social',
+    expectedKeys: ['trajetoria_servico_social_ufrgs_v1'],
+    exportPrefix: 'grade_servico_social_ufrgs',
+    minCourses: 100,
     hasFdc: false
   }
 ];
