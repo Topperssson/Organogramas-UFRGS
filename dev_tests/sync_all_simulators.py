@@ -1,0 +1,455 @@
+"""Deterministic generator that syncs all 16 standalone UFRGS simulators from dev_tests/canonical/.
+
+Usage:
+    python dev_tests/sync_all_simulators.py
+
+Guarantees:
+- Every folder in dist/<curso>/ keeps strictly 6 standalone file://-compatible files.
+- Identical canonical styles.css, semantic organograma.html, and unified app.js across all 16 courses.
+- Collision-free localStorage keys and export prefixes matching GEMINI.md and validate_all_projects.js.
+"""
+from __future__ import annotations
+
+import json
+from pathlib import Path
+from typing import Any
+
+REPO_ROOT = Path(__file__).resolve().parent.parent
+CANON_DIR = REPO_ROOT / "dev_tests" / "canonical"
+DIST_DIR = REPO_ROOT / "dist"
+
+COURSES_MANIFEST: list[dict[str, Any]] = [
+    {
+        "folder": "ciencia-computacao",
+        "course_name": "Ciência da Computação",
+        "h1": "Organograma Ciência da Computação",
+        "subtitle": "Ciência da Computação • Catálogo 2026/1",
+        "storage_key": "trajetoria_ciencia_computacao_ufrgs_v1",
+        "export_prefix": "grade_ciencia_computacao_ufrgs",
+        "has_fdc": False,
+        "curricula_var": "CURRICULUM_DATA",
+    },
+    {
+        "folder": "ciencias-economicas",
+        "course_name": "Ciências Econômicas",
+        "h1": "Organograma Economia",
+        "subtitle": None,
+        "storage_key": "trajetoria_economia_diurno_ufrgs_v1",
+        "active_shift_key": "trajetoria_economia_active_shift",
+        "export_prefix": "grade_economia",
+        "has_fdc": False,
+        "curricula_var": "ECONOMIA_CURRICULA",
+        "default_shift": "diurno",
+        "shifts": [
+            {
+                "id": "diurno",
+                "key": "trajetoria_economia_diurno_ufrgs_v1",
+                "suffix": "diurno",
+                "label": "Ciências Econômicas (Diurno)",
+                "option_label": "☀️ Ciências Econômicas • Diurno",
+                "defaultMaxStage": 8,
+            },
+            {
+                "id": "noturno",
+                "key": "trajetoria_economia_noturno_ufrgs_v1",
+                "suffix": "noturno",
+                "label": "Ciências Econômicas (Noturno)",
+                "option_label": "🌙 Ciências Econômicas • Noturno",
+                "defaultMaxStage": 10,
+            },
+        ],
+    },
+    {
+        "folder": "engenharia-ambiental",
+        "course_name": "Engenharia Ambiental",
+        "h1": "Organograma Ambiental",
+        "subtitle": "Engenharia Ambiental • Catálogo 2026/1",
+        "storage_key": "trajetoria_eng_ambiental_ufrgs_v1",
+        "export_prefix": "grade_ambiental_ufrgs",
+        "has_fdc": False,
+        "curricula_var": "CURRICULUM_DATA",
+    },
+    {
+        "folder": "engenharia-cartografica-agrimensura",
+        "course_name": "Engenharia Cartográfica e de Agrimensura",
+        "h1": "Organograma Cartográfica",
+        "subtitle": "Engenharia Cartográfica e de Agrimensura • Catálogo 2026/1",
+        "storage_key": "trajetoria_eng_cartografica_ufrgs_v1",
+        "export_prefix": "grade_cartografica_ufrgs",
+        "has_fdc": False,
+        "curricula_var": "CURRICULUM_DATA",
+    },
+    {
+        "folder": "engenharia-civil",
+        "course_name": "Engenharia Civil",
+        "h1": "Organograma Civil",
+        "subtitle": "Engenharia Civil • Catálogo 2026/1",
+        "storage_key": "trajetoria_eng_civil_ufrgs_v1",
+        "export_prefix": "grade_civil_ufrgs",
+        "has_fdc": False,
+        "curricula_var": "CURRICULUM_DATA",
+    },
+    {
+        "folder": "engenharia-computacao",
+        "course_name": "Engenharia de Computação",
+        "h1": "Organograma Computação",
+        "subtitle": "Engenharia de Computação • Catálogo 2026/1",
+        "storage_key": "trajetoria_eng_computacao_ufrgs_v1",
+        "export_prefix": "grade_computacao_ufrgs",
+        "has_fdc": False,
+        "curricula_var": "CURRICULUM_DATA",
+    },
+    {
+        "folder": "engenharia-controle-automacao",
+        "course_name": "Engenharia de Controle e Automação",
+        "h1": "Organograma ECA",
+        "subtitle": "Engenharia de Controle e Automação • Catálogo 2026/1",
+        "storage_key": "trajetoria_eca_ufrgs",
+        "export_prefix": "grade_eca_ufrgs",
+        "has_fdc": True,
+        "curricula_var": "CURRICULUM_DATA",
+        "fdc_chips": [
+            ("1", "FDC 1 CAD/CAM"),
+            ("2", "FDC 2 Mecânica"),
+            ("3", "FDC 3 Potência"),
+            ("4", "FDC 4 Digitais"),
+        ],
+    },
+    {
+        "folder": "engenharia-eletrica",
+        "course_name": "Engenharia Elétrica",
+        "h1": "Organograma Elétrica",
+        "subtitle": "Engenharia Elétrica • Catálogo 2026/1",
+        "storage_key": "trajetoria_eng_eletrica_ufrgs_v1",
+        "export_prefix": "grade_eletrica_ufrgs",
+        "has_fdc": False,
+        "curricula_var": "CURRICULUM_DATA",
+    },
+    {
+        "folder": "engenharia-fisica",
+        "course_name": "Engenharia Física",
+        "h1": "Organograma Eng. Física",
+        "subtitle": "Engenharia Física • Catálogo 2026/1",
+        "storage_key": "trajetoria_eng_fisica_ufrgs_v1",
+        "export_prefix": "grade_fisica_ufrgs",
+        "has_fdc": False,
+        "curricula_var": "CURRICULUM_DATA",
+    },
+    {
+        "folder": "engenharia-materiais",
+        "course_name": "Engenharia de Materiais",
+        "h1": "Organograma Materiais",
+        "subtitle": "Engenharia de Materiais • Catálogo 2026/1",
+        "storage_key": "trajetoria_eng_materiais_ufrgs_v1",
+        "export_prefix": "grade_materiais_ufrgs",
+        "has_fdc": False,
+        "curricula_var": "CURRICULUM_DATA",
+    },
+    {
+        "folder": "engenharia-mecanica",
+        "course_name": "Engenharia Mecânica",
+        "h1": "Organograma Mecânica",
+        "subtitle": "Engenharia Mecânica • Catálogo 2026/1",
+        "storage_key": "trajetoria_eng_mecanica_ufrgs_v1",
+        "export_prefix": "grade_mecanica_ufrgs",
+        "has_fdc": False,
+        "curricula_var": "CURRICULUM_DATA",
+    },
+    {
+        "folder": "engenharia-metalurgica",
+        "course_name": "Engenharia Metalúrgica",
+        "h1": "Organograma Metalúrgica",
+        "subtitle": "Engenharia Metalúrgica • Catálogo 2026/1",
+        "storage_key": "trajetoria_eng_metalurgica_ufrgs_v1",
+        "export_prefix": "grade_metalurgica_ufrgs",
+        "has_fdc": False,
+        "curricula_var": "CURRICULUM_DATA",
+    },
+    {
+        "folder": "engenharia-minas",
+        "course_name": "Engenharia de Minas",
+        "h1": "Organograma Minas",
+        "subtitle": "Engenharia de Minas • Catálogo 2026/1",
+        "storage_key": "trajetoria_eng_minas_ufrgs_v1",
+        "export_prefix": "grade_minas_ufrgs",
+        "has_fdc": False,
+        "curricula_var": "CURRICULUM_DATA",
+    },
+    {
+        "folder": "engenharia-producao",
+        "course_name": "Engenharia de Produção",
+        "h1": "Organograma Produção",
+        "subtitle": "Engenharia de Produção • Catálogo 2026/1",
+        "storage_key": "trajetoria_eng_producao_ufrgs_v1",
+        "export_prefix": "grade_producao_ufrgs",
+        "has_fdc": False,
+        "curricula_var": "CURRICULUM_DATA",
+    },
+    {
+        "folder": "engenharia-quimica",
+        "course_name": "Engenharia Química",
+        "h1": "Organograma Química",
+        "subtitle": "Engenharia Química • Catálogo 2026/1",
+        "storage_key": "trajetoria_eng_quimica_ufrgs_v1",
+        "export_prefix": "grade_quimica_ufrgs",
+        "has_fdc": False,
+        "curricula_var": "CURRICULUM_DATA",
+    },
+    {
+        "folder": "matematica",
+        "course_name": "Matemática",
+        "h1": "Organograma Matemática",
+        "subtitle": None,
+        "storage_key": "trajetoria_matematica_lic_diurno_ufrgs_v1",
+        "active_shift_key": "trajetoria_matematica_active_shift",
+        "export_prefix": "grade_matematica",
+        "has_fdc": True,
+        "curricula_var": "MATEMATICA_CURRICULA",
+        "default_shift": "lic_diurno",
+        "shifts": [
+            {
+                "id": "lic_diurno",
+                "key": "trajetoria_matematica_lic_diurno_ufrgs_v1",
+                "suffix": "lic_diurno",
+                "label": "Licenciatura em Matemática (Diurno)",
+                "option_label": "☀️ Licenciatura • Diurno",
+                "defaultMaxStage": 8,
+            },
+            {
+                "id": "lic_noturno",
+                "key": "trajetoria_matematica_lic_noturno_ufrgs_v1",
+                "suffix": "lic_noturno",
+                "label": "Licenciatura em Matemática (Noturno)",
+                "option_label": "🌙 Licenciatura • Noturno",
+                "defaultMaxStage": 10,
+            },
+            {
+                "id": "bach_pura",
+                "key": "trajetoria_matematica_bach_pura_ufrgs_v1",
+                "suffix": "bach_pura",
+                "label": "Bacharelado — Matemática Pura",
+                "option_label": "📐 Bacharelado • Matemática Pura",
+                "defaultMaxStage": 8,
+            },
+            {
+                "id": "bach_aplicada",
+                "key": "trajetoria_matematica_bach_aplicada_ufrgs_v1",
+                "suffix": "bach_aplicada",
+                "label": "Bacharelado — Matemática Aplicada e Computacional",
+                "option_label": "💻 Bacharelado • Aplicada e Comp.",
+                "defaultMaxStage": 8,
+            },
+        ],
+        "fdc_chips": [
+            ("1", "FDC 1 Acad. Aplicada"),
+            ("2", "FDC 2 Acad. Comput."),
+            ("3", "FDC 3 Profissional"),
+        ],
+    },
+]
+
+
+def inspect_curriculum_metrics(folder: str, default_shift: str | None) -> tuple[int, int, int, int, int]:
+    """Return (obrig, ele, total, default_max_stage, overall_max_stage) from curriculum_data.json."""
+    data = json.loads((DIST_DIR / folder / "curriculum_data.json").read_text(encoding="utf-8"))
+    if default_shift and default_shift in data:
+        primary = data[default_shift]
+        all_tracks = list(data.values())
+    else:
+        primary = data
+        all_tracks = [data]
+
+    stats = primary.get("estatisticas_nominais", {})
+    obrig = int(stats.get("creditos_obrigatorios", 0))
+    ele = int(stats.get("creditos_eletivos", 0))
+    total = int(stats.get("creditos_totais_diplomacao", obrig + ele))
+
+    def track_max_stage(tr: dict[str, Any]) -> int:
+        if tr.get("maxStage"):
+            return int(tr["maxStage"])
+        stages = [
+            int(d["etapa_sugerida"])
+            for d in tr.get("disciplinas", {}).values()
+            if d.get("etapa_sugerida")
+        ]
+        return max(stages) if stages else 10
+
+    default_max = track_max_stage(primary)
+    overall_max = max(track_max_stage(tr) for tr in all_tracks)
+    return obrig, ele, total, default_max, overall_max
+
+
+def build_stage_chips_html(overall_max: int) -> str:
+    lines = [
+        '            <button type="button" class="stage-chip active" data-stage="all" title="Mostrar todas as disciplinas normalmente">',
+        '              <span class="stage-chip-label">Todos</span>',
+        '            </button>',
+    ]
+    for st in range(1, overall_max + 1):
+        lines.extend([
+            f'            <button type="button" class="stage-chip" data-stage="{st}" title="Destacar disciplinas originais do {st}º Semestre">',
+            f'              <span class="stage-chip-dot dot-stage-{st}"></span>',
+            f'              <span class="stage-chip-label">{st}º</span>',
+            '            </button>',
+        ])
+    lines.extend([
+        '            <button type="button" class="stage-chip" data-stage="elet" title="Destacar disciplinas Eletivas / Sem etapa fixa">',
+        '              <span class="stage-chip-dot dot-stage-elet"></span>',
+        '              <span class="stage-chip-label">Elet</span>',
+        '            </button>',
+    ])
+    return "\n".join(lines)
+
+
+def build_course_config_js(spec: dict[str, Any], default_max_stage: int) -> str:
+    shifts = spec.get("shifts")
+    if shifts:
+        shift_entries = []
+        for s in shifts:
+            shift_entries.append(
+                f"    {s['id']}: {{\n"
+                f"      key: '{s['key']}',\n"
+                f"      suffix: '{s['suffix']}',\n"
+                f"      label: '{s['label']}',\n"
+                f"      defaultMaxStage: {s['defaultMaxStage']}\n"
+                f"    }}"
+            )
+        shifts_js = "{\n" + ",\n".join(shift_entries) + "\n  }"
+        default_shift = spec["default_shift"]
+        active_key = f"'{spec['active_shift_key']}'"
+    else:
+        shifts_js = (
+            "{\n"
+            f"    default: {{\n"
+            f"      key: '{spec['storage_key']}',\n"
+            f"      suffix: 'ufrgs',\n"
+            f"      label: '{spec['course_name']}',\n"
+            f"      defaultMaxStage: {default_max_stage}\n"
+            f"    }}\n"
+            "  }"
+        )
+        default_shift = "default"
+        active_key = "null"
+
+    return (
+        f"  const SHIFT_CONFIG = {shifts_js};\n"
+        f"  const DEFAULT_SHIFT = '{default_shift}';\n"
+        f"  const ACTIVE_SHIFT_KEY = {active_key};"
+    )
+
+
+def render_course(
+    spec: dict[str, Any],
+    css_tpl: str,
+    html_tpl: str,
+    js_tpl: str,
+) -> None:
+    folder = spec["folder"]
+    target_dir = DIST_DIR / folder
+    obrig, ele, total, default_max, overall_max = inspect_curriculum_metrics(
+        folder, spec.get("default_shift")
+    )
+
+    # 1. styles.css (identical canonical stylesheet across all 16 courses)
+    (target_dir / "styles.css").write_text(css_tpl, encoding="utf-8", newline="\n")
+
+    # 2. organograma.html
+    if spec.get("shifts"):
+        opts = "\n".join(
+            f'                <option value="{s["id"]}">{s["option_label"]}</option>'
+            for s in spec["shifts"]
+        )
+        subtitle_or_shift = (
+            '<div class="shift-selector-wrapper">\n'
+            f'              <select id="shift-select" class="shift-select" aria-label="Selecionar turno ou habilitação de {spec["course_name"]}" title="Alternar turno ou habilitação">\n'
+            f"{opts}\n"
+            "              </select>\n"
+            "            </div>"
+        )
+    else:
+        subtitle_or_shift = f'<p class="subtitle">{spec["subtitle"]}</p>'
+
+    if spec["has_fdc"]:
+        fdc_pills_class = " has-fdc"
+        fdc_pill_html = (
+            '              <div class="credit-pill pill-fdc" title="Créditos de FDC Concluídos">\n'
+            '                <span class="pill-dot dot-fdc"></span>\n'
+            '                <span class="pill-lbl">FDC:</span>\n'
+            '                <span class="pill-val" id="stat-done-fdc">0 cr</span>\n'
+            '              </div>\n'
+        )
+        chips_html = "\n".join(
+            f'            <button type="button" class="fdc-chip{" active" if idx == 0 else ""}" data-fdc="{fid}" title="{lbl}">{lbl}</button>'
+            for idx, (fid, lbl) in enumerate(spec["fdc_chips"])
+        )
+        fdc_selector_html = (
+            '      <!-- BLOCO 1.5: SELETOR DE ÊNFASE / FDC -->\n'
+            '      <div class="sidebar-block fdc-selector-section" id="fdc-selector-section">\n'
+            '        <div class="sidebar-label">Ênfase / FDC:</div>\n'
+            '        <div class="fdc-chips-group" id="fdc-chips-group" role="tablist" aria-label="Selecionar Formação Diversificada Complementar">\n'
+            f"{chips_html}\n"
+            "        </div>\n"
+            "      </div>\n\n"
+        )
+        tracker_obrig_title = "Obrigatórios + FDC" if not spec.get("shifts") else "Créditos Obrigatórios"
+    else:
+        fdc_pills_class = ""
+        fdc_pill_html = ""
+        fdc_selector_html = ""
+        tracker_obrig_title = "Créditos Obrigatórios"
+
+    html = html_tpl
+    replacements = {
+        "{{PAGE_TITLE}}": f"Organograma Interativo | {spec['course_name']} UFRGS",
+        "{{H1_TITLE}}": spec["h1"],
+        "{{SUBTITLE_OR_SHIFT_HTML}}": subtitle_or_shift,
+        "{{TRACKER_OBRIG_TITLE}}": tracker_obrig_title,
+        "{{TARGET_OBRIG}}": str(obrig),
+        "{{TARGET_ELE}}": str(ele),
+        "{{TARGET_TOTAL}}": str(total),
+        "{{MAX_STAGE}}": str(default_max),
+        "{{FDC_PILLS_CLASS}}": fdc_pills_class,
+        "{{FDC_PILL_HTML}}": fdc_pill_html,
+        "{{FDC_SELECTOR_HTML}}": fdc_selector_html,
+        "{{STAGE_CHIPS_HTML}}": build_stage_chips_html(overall_max),
+    }
+    for k, v in replacements.items():
+        html = html.replace(k, v)
+    (target_dir / "organograma.html").write_text(html, encoding="utf-8", newline="\n")
+
+    # 3. app.js
+    if spec.get("shifts"):
+        export_pattern = f"{spec['export_prefix']}_${{shiftSuffix}}_ufrgs_${{dateStr}}"
+    else:
+        export_pattern = f"{spec['export_prefix']}_${{dateStr}}"
+
+    js = js_tpl
+    js_replacements = {
+        "{{COURSE_NAME}}": spec["course_name"],
+        "{{COURSE_CONFIG_BLOCK}}": build_course_config_js(spec, default_max),
+        "{{CURRICULA_VAR}}": spec["curricula_var"],
+        "{{APP_ID}}": spec["storage_key"],
+        "{{EXPORT_FILE_PATTERN}}": export_pattern,
+    }
+    for k, v in js_replacements.items():
+        js = js.replace(k, v)
+
+    # Guard against any unreplaced template tokens
+    assert "{{" not in js and "{{" not in html, f"[{folder}] Unreplaced template token found!"
+    (target_dir / "app.js").write_text(js, encoding="utf-8", newline="\n")
+    print(f"[SYNCED] {folder:36} | obrig={obrig:3} ele={ele:2} tot={total:3} maxStg={default_max:2}/{overall_max:2} fdc={spec['has_fdc']}")
+
+
+def main() -> None:
+    css_tpl = (CANON_DIR / "styles.css").read_text(encoding="utf-8")
+    html_tpl = (CANON_DIR / "organograma.html").read_text(encoding="utf-8")
+    js_tpl = (CANON_DIR / "app.js").read_text(encoding="utf-8")
+
+    for spec in COURSES_MANIFEST:
+        render_course(spec, css_tpl, html_tpl, js_tpl)
+
+    print(f"\nALL {len(COURSES_MANIFEST)} SIMULATORS SYNCHRONIZED FROM dev_tests/canonical/.")
+
+
+if __name__ == "__main__":
+    main()
