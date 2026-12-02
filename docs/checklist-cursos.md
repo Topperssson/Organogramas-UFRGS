@@ -10,12 +10,12 @@
 ## 📈 Progresso Geral
 
 - **Total de Graduações Oficiais Mapeadas**: 88
-- **Concluídos**: 21
-- **Pendentes**: 67
-- **Taxa de Conclusão**: ~23.9%
+- **Concluídos**: 35
+- **Pendentes**: 53
+- **Taxa de Conclusão**: ~39.8%
 
 ```
-[██████░░░░░░░░░░░░░░░░░░░░] 21 / 88 Concluídos
+[██████████░░░░░░░░░░░░░░░░] 35 / 88 Concluídos
 ```
 
 ---
@@ -41,20 +41,20 @@
 - [x] **Engenharia Mecânica** — [`dist/engenharia-mecanica/`](file:///C:/dev/organogramas-ufrgs/dist/engenharia-mecanica/) (80 disc., 223 cr)
 - [x] **Engenharia Metalúrgica** — [`dist/engenharia-metalurgica/`](file:///C:/dev/organogramas-ufrgs/dist/engenharia-metalurgica/) (104 disc., 260 cr)
 - [x] **Engenharia Química** — [`dist/engenharia-quimica/`](file:///C:/dev/organogramas-ufrgs/dist/engenharia-quimica/) (171 disc., 239 cr)
-- [ ] Interdisciplinar em Ciência e Tecnologia – Litoral Norte
+- [x] **Interdisciplinar em Ciência e Tecnologia – Litoral Norte** — [`dist/ciencia-tecnologia-litoral-norte/`](file:///C:/dev/organogramas-ufrgs/dist/ciencia-tecnologia-litoral-norte/) (100 disc., 156 cr)
 
 ---
 
 ## 2. 💻 Ciências Exatas e da Natureza
 
 - [x] **Ciência da Computação** — [`dist/ciencia-computacao/`](file:///C:/dev/organogramas-ufrgs/dist/ciencia-computacao/) (144 disc., 204 cr, 9 etapas)
-- [ ] Computação e Robótica Educativa – EaD
-- [ ] Estatística
-- [ ] Física – Bacharelado
-- [ ] Física – Licenciatura
-- [ ] Geologia
+- [x] **Computação e Robótica Educativa – EaD** — [`dist/computacao-robotica-educativa/`](file:///C:/dev/organogramas-ufrgs/dist/computacao-robotica-educativa/) (56 disc., 224 cr)
+- [x] **Estatística** — [`dist/estatistica/`](file:///C:/dev/organogramas-ufrgs/dist/estatistica/) (115 disc., 196 cr)
+- [x] **Física – Bacharelado** — [`dist/fisica-bacharelado/`](file:///C:/dev/organogramas-ufrgs/dist/fisica-bacharelado/) (137 disc., 2 trilhas: Física e Astrofísica)
+- [x] **Física – Licenciatura** — [`dist/fisica-licenciatura/`](file:///C:/dev/organogramas-ufrgs/dist/fisica-licenciatura/) (67 disc., Diurno e Noturno)
+- [x] **Geologia** — [`dist/geologia/`](file:///C:/dev/organogramas-ufrgs/dist/geologia/) (156 disc., 349 cr)
 - [x] **Matemática – Bacharelado / Licenciatura** — [`dist/matematica/`](file:///C:/dev/organogramas-ufrgs/dist/matematica/) (191 disc. únicas, 4 habilitações/turnos + 3 FDCs)
-- [ ] Química – Bacharelado / Licenciatura / Tecnológica
+- [x] **Química – Bacharelado / Licenciatura / Tecnológica** — [`dist/quimica/`](file:///C:/dev/organogramas-ufrgs/dist/quimica/) (4 trilhas: Bach., Lic. Noturno, Industrial Diurno/Noturno)
 
 ---
 
@@ -128,13 +128,13 @@
 
 ## 6. 🎨 Artes, Arquitetura e Design
 
-- [ ] Arquitetura e Urbanismo
-- [ ] Artes Visuais – Bacharelado / Licenciatura
-- [ ] Dança – Licenciatura
-- [ ] Design de Produto
-- [ ] Design Visual
-- [ ] Música – Bacharelado / Licenciatura
-- [ ] Teatro – Licenciatura / Direção Teatral
+- [x] **Arquitetura e Urbanismo** — [`dist/arquitetura-urbanismo/`](file:///C:/dev/organogramas-ufrgs/dist/arquitetura-urbanismo/) (149 disc., 312 cr)
+- [x] **Artes Visuais – Bacharelado / Licenciatura** — [`dist/artes-visuais/`](file:///C:/dev/organogramas-ufrgs/dist/artes-visuais/) (140–142 disc., 2 trilhas)
+- [x] **Dança – Licenciatura** — [`dist/danca/`](file:///C:/dev/organogramas-ufrgs/dist/danca/) (167 disc., 201 cr)
+- [x] **Design de Produto** — [`dist/design-produto/`](file:///C:/dev/organogramas-ufrgs/dist/design-produto/) (149 disc., 259 cr)
+- [x] **Design Visual** — [`dist/design-visual/`](file:///C:/dev/organogramas-ufrgs/dist/design-visual/) (146 disc., 246 cr)
+- [x] **Música – Bacharelado / Licenciatura** — [`dist/musica/`](file:///C:/dev/organogramas-ufrgs/dist/musica/) (7 trilhas: Licenciatura + 6 habilitações)
+- [x] **Teatro – Licenciatura / Direção Teatral** — [`dist/teatro/`](file:///C:/dev/organogramas-ufrgs/dist/teatro/) (4 trilhas: Lic., Direção, Interpretação, Escrita)
 
 ---
 

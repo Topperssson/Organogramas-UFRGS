@@ -6,7 +6,7 @@
 [![Status](https://img.shields.io/badge/status-active-brightgreen.svg)](#)
 [![License](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
 [![UFRGS](https://img.shields.io/badge/UFRGS-Catálogo%202026%2F1-blue.svg)](https://www.ufrgs.br/)
-[![Validation](https://img.shields.io/badge/tests-100%25%20passed%20(21%20cursos)-brightgreen.svg)](#-suíte-de-testes-automatizados)
+[![Validation](https://img.shields.io/badge/tests-100%25%20passed%20(35%20cursos)-brightgreen.svg)](#-suíte-de-testes-automatizados)
 [![Zero-Server](https://img.shields.io/badge/zero--server-file%3A%2F%2F%20ready-purple.svg)](#-como-executar)
 
 ---
@@ -38,6 +38,20 @@ Cada curso possui um pacote de distribuição 100% independente e *standalone* e
 | **Engenharia de Serviços** | [`dist/engenharia-servicos/`](dist/engenharia-servicos/) | [⬇️ Baixar ZIP](https://downgit.github.io/#/home?url=https://github.com/Topperssson/Organogramas-UFRGS/tree/main/dist/engenharia-servicos) | 122 | 293 cr (222 ob) | Campus Litoral Norte, operações, logística, design de serviços, estágio e TCC | `Start-Process "dist/engenharia-servicos/organograma.html"` |
 | **Engenharia Hídrica** | [`dist/engenharia-hidrica/`](dist/engenharia-hidrica/) | [⬇️ Baixar ZIP](https://downgit.github.io/#/home?url=https://github.com/Topperssson/Organogramas-UFRGS/tree/main/dist/engenharia-hidrica) | 88 | 273 cr (232 ob) | IPH, hidráulica, hidrologia, recursos hídricos, saneamento, estágio e TCC | `Start-Process "dist/engenharia-hidrica/organograma.html"` |
 | **Matemática** | [`dist/matematica/`](dist/matematica/) | [⬇️ Baixar ZIP](https://downgit.github.io/#/home?url=https://github.com/Topperssson/Organogramas-UFRGS/tree/main/dist/matematica) | 191 únicas (4 trilhas) | 148–222 cr | Seletor unificado (Lic. Diurno/Noturno, Bach. Pura e Aplicada + 3 FDCs) | `Start-Process "dist/matematica/organograma.html"` |
+| **Interdisciplinar em Ciência e Tecnologia (CLN)** | [`dist/ciencia-tecnologia-litoral-norte/`](dist/ciencia-tecnologia-litoral-norte/) | [⬇️ Baixar ZIP](https://downgit.github.io/#/home?url=https://github.com/Topperssson/Organogramas-UFRGS/tree/main/dist/ciencia-tecnologia-litoral-norte) | 100 | 156 cr (24 ob) | Campus Litoral Norte, 2 etapas núcleo comum + 120 cr eletivos | `Start-Process "dist/ciencia-tecnologia-litoral-norte/organograma.html"` |
+| **Estatística** | [`dist/estatistica/`](dist/estatistica/) | [⬇️ Baixar ZIP](https://downgit.github.io/#/home?url=https://github.com/Topperssson/Organogramas-UFRGS/tree/main/dist/estatistica) | 115 | 196 cr (134 ob) | Probabilidade, inferência, modelagem estatística e TCC | `Start-Process "dist/estatistica/organograma.html"` |
+| **Física — Bacharelado** | [`dist/fisica-bacharelado/`](dist/fisica-bacharelado/) | [⬇️ Baixar ZIP](https://downgit.github.io/#/home?url=https://github.com/Topperssson/Organogramas-UFRGS/tree/main/dist/fisica-bacharelado) | 137 | 177–194 cr | Seletor unificado (Física Geral e Astrofísica) | `Start-Process "dist/fisica-bacharelado/organograma.html"` |
+| **Física — Licenciatura** | [`dist/fisica-licenciatura/`](dist/fisica-licenciatura/) | [⬇️ Baixar ZIP](https://downgit.github.io/#/home?url=https://github.com/Topperssson/Organogramas-UFRGS/tree/main/dist/fisica-licenciatura) | 67 | 226 cr (212 ob) | Seletor unificado (Diurno 9 etapas e Noturno 11 etapas) | `Start-Process "dist/fisica-licenciatura/organograma.html"` |
+| **Geologia** | [`dist/geologia/`](dist/geologia/) | [⬇️ Baixar ZIP](https://downgit.github.io/#/home?url=https://github.com/Topperssson/Organogramas-UFRGS/tree/main/dist/geologia) | 156 | 349 cr (304 ob) | 10 etapas, mapeamento geológico, campo, estágio e TCC | `Start-Process "dist/geologia/organograma.html"` |
+| **Química** | [`dist/quimica/`](dist/quimica/) | [⬇️ Baixar ZIP](https://downgit.github.io/#/home?url=https://github.com/Topperssson/Organogramas-UFRGS/tree/main/dist/quimica) | 82–121 (4 trilhas) | 211–220 cr | Seletor unificado (Bacharelado, Lic. Noturno, Industrial Diurno/Noturno) | `Start-Process "dist/quimica/organograma.html"` |
+| **Computação e Robótica Educativa (EaD)** | [`dist/computacao-robotica-educativa/`](dist/computacao-robotica-educativa/) | [⬇️ Baixar ZIP](https://downgit.github.io/#/home?url=https://github.com/Topperssson/Organogramas-UFRGS/tree/main/dist/computacao-robotica-educativa) | 56 | 224 cr (216 ob) | Licenciatura EaD, robótica educacional e prática docente | `Start-Process "dist/computacao-robotica-educativa/organograma.html"` |
+| **Arquitetura e Urbanismo** | [`dist/arquitetura-urbanismo/`](dist/arquitetura-urbanismo/) | [⬇️ Baixar ZIP](https://downgit.github.io/#/home?url=https://github.com/Topperssson/Organogramas-UFRGS/tree/main/dist/arquitetura-urbanismo) | 149 | 312 cr (266 ob) | 10 etapas, ateliês de projeto, urbanismo, estágio e TFG | `Start-Process "dist/arquitetura-urbanismo/organograma.html"` |
+| **Artes Visuais** | [`dist/artes-visuais/`](dist/artes-visuais/) | [⬇️ Baixar ZIP](https://downgit.github.io/#/home?url=https://github.com/Topperssson/Organogramas-UFRGS/tree/main/dist/artes-visuais) | 140–142 (2 trilhas) | 200–232 cr | Seletor unificado (Bacharelado e Licenciatura) | `Start-Process "dist/artes-visuais/organograma.html"` |
+| **Dança** | [`dist/danca/`](dist/danca/) | [⬇️ Baixar ZIP](https://downgit.github.io/#/home?url=https://github.com/Topperssson/Organogramas-UFRGS/tree/main/dist/danca) | 167 | 201 cr (153 ob) | Licenciatura, técnica corporal, coreografia e estágio docente | `Start-Process "dist/danca/organograma.html"` |
+| **Design de Produto** | [`dist/design-produto/`](dist/design-produto/) | [⬇️ Baixar ZIP](https://downgit.github.io/#/home?url=https://github.com/Topperssson/Organogramas-UFRGS/tree/main/dist/design-produto) | 149 | 259 cr (213 ob) | 10 etapas, ergonomia, materiais, prototipagem e TCC | `Start-Process "dist/design-produto/organograma.html"` |
+| **Design Visual** | [`dist/design-visual/`](dist/design-visual/) | [⬇️ Baixar ZIP](https://downgit.github.io/#/home?url=https://github.com/Topperssson/Organogramas-UFRGS/tree/main/dist/design-visual) | 146 | 246 cr (200 ob) | 10 etapas, tipografia, identidade visual, interfaces e TCC | `Start-Process "dist/design-visual/organograma.html"` |
+| **Música** | [`dist/musica/`](dist/musica/) | [⬇️ Baixar ZIP](https://downgit.github.io/#/home?url=https://github.com/Topperssson/Organogramas-UFRGS/tree/main/dist/musica) | 89–265 (7 trilhas) | 152–210 cr | Seletor unificado (Licenciatura + 6 habilitações de Bacharelado) | `Start-Process "dist/musica/organograma.html"` |
+| **Teatro** | [`dist/teatro/`](dist/teatro/) | [⬇️ Baixar ZIP](https://downgit.github.io/#/home?url=https://github.com/Topperssson/Organogramas-UFRGS/tree/main/dist/teatro) | 104–123 (4 trilhas) | 195–236 cr | Seletor unificado (Licenciatura, Direção, Interpretação e Escrita) | `Start-Process "dist/teatro/organograma.html"` |
 
 > 📋 Para o roadmap completo com o status de todas as graduações da UFRGS, consulte o [**Checklist Completo de Cursos**](docs/checklist-cursos.md).
 
@@ -91,6 +105,20 @@ Em seguida, acesse no navegador:
 - [http://localhost:8000/dist/engenharia-servicos/](http://localhost:8000/dist/engenharia-servicos/)
 - [http://localhost:8000/dist/engenharia-hidrica/](http://localhost:8000/dist/engenharia-hidrica/)
 - [http://localhost:8000/dist/matematica/](http://localhost:8000/dist/matematica/)
+- [http://localhost:8000/dist/ciencia-tecnologia-litoral-norte/](http://localhost:8000/dist/ciencia-tecnologia-litoral-norte/)
+- [http://localhost:8000/dist/estatistica/](http://localhost:8000/dist/estatistica/)
+- [http://localhost:8000/dist/fisica-bacharelado/](http://localhost:8000/dist/fisica-bacharelado/)
+- [http://localhost:8000/dist/fisica-licenciatura/](http://localhost:8000/dist/fisica-licenciatura/)
+- [http://localhost:8000/dist/geologia/](http://localhost:8000/dist/geologia/)
+- [http://localhost:8000/dist/quimica/](http://localhost:8000/dist/quimica/)
+- [http://localhost:8000/dist/computacao-robotica-educativa/](http://localhost:8000/dist/computacao-robotica-educativa/)
+- [http://localhost:8000/dist/arquitetura-urbanismo/](http://localhost:8000/dist/arquitetura-urbanismo/)
+- [http://localhost:8000/dist/artes-visuais/](http://localhost:8000/dist/artes-visuais/)
+- [http://localhost:8000/dist/danca/](http://localhost:8000/dist/danca/)
+- [http://localhost:8000/dist/design-produto/](http://localhost:8000/dist/design-produto/)
+- [http://localhost:8000/dist/design-visual/](http://localhost:8000/dist/design-visual/)
+- [http://localhost:8000/dist/musica/](http://localhost:8000/dist/musica/)
+- [http://localhost:8000/dist/teatro/](http://localhost:8000/dist/teatro/)
 
 ---
 

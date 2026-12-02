@@ -52,6 +52,20 @@
   - **Engenharia de Serviços**: `trajetoria_eng_servicos_ufrgs_v1` (prefix: `grade_servicos_ufrgs`)
   - **Engenharia Hídrica**: `trajetoria_eng_hidrica_ufrgs_v1` (prefix: `grade_hidrica_ufrgs`)
   - **Matemática**: `trajetoria_matematica_lic_diurno_ufrgs_v1` / `trajetoria_matematica_lic_noturno_ufrgs_v1` / `trajetoria_matematica_bach_pura_ufrgs_v1` / `trajetoria_matematica_bach_aplicada_ufrgs_v1` / `trajetoria_matematica_active_shift` (prefix: `grade_matematica`)
+  - **Interdisciplinar em Ciência e Tecnologia (CLN)**: `trajetoria_bict_cln_ufrgs_v1` (prefix: `grade_bict_cln_ufrgs`)
+  - **Estatística**: `trajetoria_estatistica_ufrgs_v1` (prefix: `grade_estatistica_ufrgs`)
+  - **Física — Bacharelado**: `trajetoria_fisica_bach_ufrgs_v1` / `trajetoria_fisica_astrofisica_ufrgs_v1` / `trajetoria_fisica_bach_active_shift` (prefix: `grade_fisica_bach_ufrgs`)
+  - **Física — Licenciatura**: `trajetoria_fisica_lic_diurno_ufrgs_v1` / `trajetoria_fisica_lic_noturno_ufrgs_v1` / `trajetoria_fisica_lic_active_shift` (prefix: `grade_fisica_lic_ufrgs`)
+  - **Geologia**: `trajetoria_geologia_ufrgs_v1` (prefix: `grade_geologia_ufrgs`)
+  - **Química**: `trajetoria_quimica_bach_ufrgs_v1` / `trajetoria_quimica_lic_noturno_ufrgs_v1` / `trajetoria_quimica_ind_diurno_ufrgs_v1` / `trajetoria_quimica_ind_noturno_ufrgs_v1` / `trajetoria_quimica_active_shift` (prefix: `grade_quimica_curso_ufrgs`)
+  - **Computação e Robótica Educativa (EaD)**: `trajetoria_comp_robotica_ead_ufrgs_v1` (prefix: `grade_comp_robotica_ufrgs`)
+  - **Arquitetura e Urbanismo**: `trajetoria_arquitetura_ufrgs_v1` (prefix: `grade_arquitetura_ufrgs`)
+  - **Artes Visuais**: `trajetoria_artes_visuais_bach_ufrgs_v1` / `trajetoria_artes_visuais_lic_ufrgs_v1` / `trajetoria_artes_visuais_active_shift` (prefix: `grade_artes_visuais_ufrgs`)
+  - **Dança**: `trajetoria_danca_ufrgs_v1` (prefix: `grade_danca_ufrgs`)
+  - **Design de Produto**: `trajetoria_design_produto_ufrgs_v1` (prefix: `grade_design_produto_ufrgs`)
+  - **Design Visual**: `trajetoria_design_visual_ufrgs_v1` (prefix: `grade_design_visual_ufrgs`)
+  - **Música**: `trajetoria_musica_lic_ufrgs_v1` / `trajetoria_musica_canto_ufrgs_v1` / `trajetoria_musica_composicao_ufrgs_v1` / `trajetoria_musica_cordas_sopros_ufrgs_v1` / `trajetoria_musica_regencia_ufrgs_v1` / `trajetoria_musica_teclado_ufrgs_v1` / `trajetoria_musica_popular_ufrgs_v1` / `trajetoria_musica_active_shift` (prefix: `grade_musica_ufrgs`)
+  - **Teatro**: `trajetoria_teatro_lic_ufrgs_v1` / `trajetoria_teatro_direcao_ufrgs_v1` / `trajetoria_teatro_interpretacao_ufrgs_v1` / `trajetoria_teatro_escrita_ufrgs_v1` / `trajetoria_teatro_active_shift` (prefix: `grade_teatro_ufrgs`)
 
 ### 4. Mathematical DAG Constraint Solver Invariants
 - **Strict Temporal Dependency**: $\forall A \in \text{Prereqs}(B), \; \text{Semestre}(B) > \text{Semestre}(A)$.
@@ -82,4 +96,4 @@
 ```powershell
 node dev_tests/validate_all_projects.js
 ```
-All 21 curriculum simulators must achieve 100% PASS across syntax, DAG acyclicity, `localStorage` uniqueness, HTML interface cleanliness, and 6/6 distribution file hygiene.
+All 35 curriculum simulators must achieve 100% PASS across syntax, DAG acyclicity, `localStorage` uniqueness, HTML interface cleanliness, and 6/6 distribution file hygiene.
