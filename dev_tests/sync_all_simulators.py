@@ -1,11 +1,11 @@
-"""Deterministic generator that syncs all 16 standalone UFRGS simulators from dev_tests/canonical/.
+"""Deterministic generator that syncs all 21 standalone UFRGS simulators from dev_tests/canonical/.
 
 Usage:
     python dev_tests/sync_all_simulators.py
 
 Guarantees:
 - Every folder in dist/<curso>/ keeps strictly 6 standalone file://-compatible files.
-- Identical canonical styles.css, semantic organograma.html, and unified app.js across all 16 courses.
+- Identical canonical styles.css, semantic organograma.html, and unified app.js across all 21 courses.
 - Collision-free localStorage keys and export prefixes matching GEMINI.md and validate_all_projects.js.
 """
 from __future__ import annotations
@@ -58,6 +58,16 @@ COURSES_MANIFEST: list[dict[str, Any]] = [
                 "defaultMaxStage": 10,
             },
         ],
+    },
+    {
+        "folder": "engenharia-alimentos",
+        "course_name": "Engenharia de Alimentos",
+        "h1": "Organograma Alimentos",
+        "subtitle": "Engenharia de Alimentos • Catálogo 2026/1",
+        "storage_key": "trajetoria_eng_alimentos_ufrgs_v1",
+        "export_prefix": "grade_alimentos_ufrgs",
+        "has_fdc": False,
+        "curricula_var": "CURRICULUM_DATA",
     },
     {
         "folder": "engenharia-ambiental",
@@ -126,12 +136,42 @@ COURSES_MANIFEST: list[dict[str, Any]] = [
         "curricula_var": "CURRICULUM_DATA",
     },
     {
+        "folder": "engenharia-energia",
+        "course_name": "Engenharia de Energia",
+        "h1": "Organograma Energia",
+        "subtitle": "Engenharia de Energia • Catálogo 2026/1",
+        "storage_key": "trajetoria_eng_energia_ufrgs_v1",
+        "export_prefix": "grade_energia_ufrgs",
+        "has_fdc": False,
+        "curricula_var": "CURRICULUM_DATA",
+    },
+    {
         "folder": "engenharia-fisica",
         "course_name": "Engenharia Física",
         "h1": "Organograma Eng. Física",
         "subtitle": "Engenharia Física • Catálogo 2026/1",
         "storage_key": "trajetoria_eng_fisica_ufrgs_v1",
         "export_prefix": "grade_fisica_ufrgs",
+        "has_fdc": False,
+        "curricula_var": "CURRICULUM_DATA",
+    },
+    {
+        "folder": "engenharia-gestao-energia",
+        "course_name": "Engenharia de Gestão de Energia",
+        "h1": "Organograma Gestão de Energia",
+        "subtitle": "Engenharia de Gestão de Energia (CLN) • Catálogo 2026/1",
+        "storage_key": "trajetoria_eng_gestao_energia_ufrgs_v1",
+        "export_prefix": "grade_gestao_energia_ufrgs",
+        "has_fdc": False,
+        "curricula_var": "CURRICULUM_DATA",
+    },
+    {
+        "folder": "engenharia-hidrica",
+        "course_name": "Engenharia Hídrica",
+        "h1": "Organograma Eng. Hídrica",
+        "subtitle": "Engenharia Hídrica • Catálogo 2026/1",
+        "storage_key": "trajetoria_eng_hidrica_ufrgs_v1",
+        "export_prefix": "grade_hidrica_ufrgs",
         "has_fdc": False,
         "curricula_var": "CURRICULUM_DATA",
     },
@@ -192,6 +232,16 @@ COURSES_MANIFEST: list[dict[str, Any]] = [
         "subtitle": "Engenharia Química • Catálogo 2026/1",
         "storage_key": "trajetoria_eng_quimica_ufrgs_v1",
         "export_prefix": "grade_quimica_ufrgs",
+        "has_fdc": False,
+        "curricula_var": "CURRICULUM_DATA",
+    },
+    {
+        "folder": "engenharia-servicos",
+        "course_name": "Engenharia de Serviços",
+        "h1": "Organograma Eng. Serviços",
+        "subtitle": "Engenharia de Serviços (CLN) • Catálogo 2026/1",
+        "storage_key": "trajetoria_eng_servicos_ufrgs_v1",
+        "export_prefix": "grade_servicos_ufrgs",
         "has_fdc": False,
         "curricula_var": "CURRICULUM_DATA",
     },
