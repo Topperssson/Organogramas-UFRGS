@@ -64,6 +64,7 @@ Acquire official curriculum structures from UFRGS systems (COMGRAD, Portal de Gr
        `https://www1.ufrgs.br/PortalEnsino/GraduacaoCurriculos/plone.php?r=grade&curso=<CURSO>&habilitacao=<HABILITACAO>&curriculo=<CURRICULO>`
    > [!IMPORTANT]
    > Never hand-craft curriculum JSONs or assume `curriculo=1`. Many active UFRGS curricula use 2–3 digit catalog IDs (e.g., `324/77/216` for Mecânica, `322/75/211` for Produção, `318/72/207` for Computação, `323/76/212` for Elétrica). Always discover the live `(curso, habilitacao, curriculo)` triple from the official graduation page (`https://www.ufrgs.br/site/ensino/graduacao/<curso>/`), run a pre-flight dry-run via `dev_tests/generate_batch2_curricula.py`'s `scrape_single_track(spec, session)` + `write_single_track_bundle(folder, payload)`, and verify the curriculum is populated. Some newly created UFRGS courses return HTTP 200 with *"em construção — Esta formação ainda não teve atividades cadastradas"* (0 credits); do **not** scaffold empty simulators for them — record them as pending in `docs/checklist-cursos.md`.
+   - **Variable-Credit Alternative Groups (`>2` items):** Some UFRGS curricula (e.g., *Artes Visuais – Licenciatura* `303/141/1`) define `Grupo de Alternativas` with `[N] Atividades Exigidas` and `[C] Créditos Exigidos` across options of differing credit weights (2/3/4 cr), where first-N selection can miss `creditos_obrigatorios` by 1–4 credits. Reuse `scrape_track_with_optional_balance()` / `balance_alternative_group_credits()` from `dev_tests/generate_batch4_curricula.py` to swap default promoted items within the same group until `sum(obrigatoria) == nominal`.
 
 2. **Schema Standardization:**
    Each course item must conform strictly to the standard schema:
@@ -123,6 +124,9 @@ if (typeof module !== 'undefined' && module.exports) {
   module.exports = { ECONOMIA_CURRICULA };
 }
 ```
+
+> [!TIP]
+> For any new multi-habilitação or multi-shift course (e.g., *Química*, *Física*, *Artes Visuais*, *Música*, *Teatro*), reuse `write_multi_track_bundle(folder, var_name, default_shift, payload)` in `dev_tests/generate_batch4_curricula.py` and register its `shifts` array + `curricula_var` in `dev_tests/sync_all_simulators.py`. `dev_tests/canonical/app.js` natively binds `{{CURRICULA_VAR}}` without requiring template edits.
 
 For FDC-enabled curricula (such as Engenharia de Controle e Automação):
 - Embed `fdc_tracks` metadata mapping each FDC (1 to 4) to its specific track subjects.
@@ -210,6 +214,7 @@ function cascadeMove(courseCode, targetSemester, visited = new Set()) {
    - Key format: `'trajetoria_<curso>_ufrgs_v1'` (or per shift: `'trajetoria_<curso>_<turno>_ufrgs_v1'`)
    - Export prefix: `'grade_<curso>_ufrgs'`
    - Zero cross-contamination between courses or shifts.
+   - **Substring-Disjoint Export Prefixes:** `validate_all_projects.js` asserts that no course's `exportPrefix + '_'` appears inside another course's `app.js`. When adding non-engineering courses that share a stem with an existing Engineering simulator, disambiguate the prefix (e.g., `grade_quimica_curso_ufrgs` vs `grade_quimica_ufrgs`; `grade_fisica_bach_ufrgs` / `grade_fisica_lic_ufrgs` vs `grade_fisica_ufrgs`).
 3. **Dual Credit Progress Bars:**
    - Mandatory Credits Bar: tracks core required credits.
    - Elective Credits Bar: tracks elective credits added to the trajectory.
@@ -234,7 +239,7 @@ The test suite must verify:
 1. **File Hygiene**: Strictly 6 permitted files in `dist/<curso>/`:
    `['organograma.html', 'styles.css', 'app.js', 'curriculum_data.js', 'curriculum_data.json', 'README.md']`.
 2. **Syntax Validation**: `node --check app.js` and `node --check curriculum_data.js` exit 0.
-3. **Curriculum Completeness**: All required credit goals match official pedagogical guidelines.
+3. **Curriculum Completeness**: All required credit goals match official pedagogical guidelines (`creditos_obrigatorios >= 20` and `creditos_totais_diplomacao >= 120`, accommodating interdisciplinary/high-elective programs such as BICT CLN with 24 ob / 120 el / 156 tot).
 4. **Referential Integrity**: 100% of codes listed in `prereqs` exist in the course catalog.
 5. **DAG Acyclicity**: Kahn's topological sort confirms zero dependency cycles.
 6. **Persistence Isolation**: Turn/course keys do not collide with other simulators.
