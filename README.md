@@ -6,7 +6,7 @@
 [![Status](https://img.shields.io/badge/status-active-brightgreen.svg)](#)
 [![License](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
 [![UFRGS](https://img.shields.io/badge/UFRGS-Catálogo%202026%2F1-blue.svg)](https://www.ufrgs.br/)
-[![Validation](https://img.shields.io/badge/tests-100%25%20passed%20(16%20cursos)-brightgreen.svg)](#-suíte-de-testes-automatizados)
+[![Validation](https://img.shields.io/badge/tests-100%25%20passed%20(21%20cursos)-brightgreen.svg)](#-suíte-de-testes-automatizados)
 [![Zero-Server](https://img.shields.io/badge/zero--server-file%3A%2F%2F%20ready-purple.svg)](#-como-executar)
 
 ---
@@ -32,6 +32,11 @@ Cada curso possui um pacote de distribuição 100% independente e *standalone* e
 | **Engenharia de Minas** | [`dist/engenharia-minas/`](dist/engenharia-minas/) | [⬇️ Baixar ZIP](https://downgit.github.io/#/home?url=https://github.com/Topperssson/Organogramas-UFRGS/tree/main/dist/engenharia-minas) | 96 | 281 cr (254 ob) | Lavra, tratamento de minérios, geomecânica, estágio e TCC | `Start-Process "dist/engenharia-minas/organograma.html"` |
 | **Engenharia Física** | [`dist/engenharia-fisica/`](dist/engenharia-fisica/) | [⬇️ Baixar ZIP](https://downgit.github.io/#/home?url=https://github.com/Topperssson/Organogramas-UFRGS/tree/main/dist/engenharia-fisica) | 81 | 238 cr (189 ob) | Física aplicada, instrumentação, fotônica, materiais, estágio e TCC | `Start-Process "dist/engenharia-fisica/organograma.html"` |
 | **Engenharia Cartográfica e de Agrimensura** | [`dist/engenharia-cartografica-agrimensura/`](dist/engenharia-cartografica-agrimensura/) | [⬇️ Baixar ZIP](https://downgit.github.io/#/home?url=https://github.com/Topperssson/Organogramas-UFRGS/tree/main/dist/engenharia-cartografica-agrimensura) | 105 | 240 cr (206 ob) | 11 etapas, geodésia, fotogrametria, sensoriamento remoto, estágio e TCC | `Start-Process "dist/engenharia-cartografica-agrimensura/organograma.html"` |
+| **Engenharia de Alimentos** | [`dist/engenharia-alimentos/`](dist/engenharia-alimentos/) | [⬇️ Baixar ZIP](https://downgit.github.io/#/home?url=https://github.com/Topperssson/Organogramas-UFRGS/tree/main/dist/engenharia-alimentos) | 98 | 284 cr (242 ob) | Ciência e tecnologia de alimentos, processos, microbiologia, estágio e TCC | `Start-Process "dist/engenharia-alimentos/organograma.html"` |
+| **Engenharia de Energia** | [`dist/engenharia-energia/`](dist/engenharia-energia/) | [⬇️ Baixar ZIP](https://downgit.github.io/#/home?url=https://github.com/Topperssson/Organogramas-UFRGS/tree/main/dist/engenharia-energia) | 108 | 258 cr (227 ob) | Conversão energética, termociências, renováveis, potência, estágio e TCC | `Start-Process "dist/engenharia-energia/organograma.html"` |
+| **Engenharia de Gestão de Energia** | [`dist/engenharia-gestao-energia/`](dist/engenharia-gestao-energia/) | [⬇️ Baixar ZIP](https://downgit.github.io/#/home?url=https://github.com/Topperssson/Organogramas-UFRGS/tree/main/dist/engenharia-gestao-energia) | 96 | 259 cr (221 ob) | Campus Litoral Norte, sistemas energéticos, planejamento, estágio e TCC | `Start-Process "dist/engenharia-gestao-energia/organograma.html"` |
+| **Engenharia de Serviços** | [`dist/engenharia-servicos/`](dist/engenharia-servicos/) | [⬇️ Baixar ZIP](https://downgit.github.io/#/home?url=https://github.com/Topperssson/Organogramas-UFRGS/tree/main/dist/engenharia-servicos) | 122 | 293 cr (222 ob) | Campus Litoral Norte, operações, logística, design de serviços, estágio e TCC | `Start-Process "dist/engenharia-servicos/organograma.html"` |
+| **Engenharia Hídrica** | [`dist/engenharia-hidrica/`](dist/engenharia-hidrica/) | [⬇️ Baixar ZIP](https://downgit.github.io/#/home?url=https://github.com/Topperssson/Organogramas-UFRGS/tree/main/dist/engenharia-hidrica) | 88 | 273 cr (232 ob) | IPH, hidráulica, hidrologia, recursos hídricos, saneamento, estágio e TCC | `Start-Process "dist/engenharia-hidrica/organograma.html"` |
 | **Matemática** | [`dist/matematica/`](dist/matematica/) | [⬇️ Baixar ZIP](https://downgit.github.io/#/home?url=https://github.com/Topperssson/Organogramas-UFRGS/tree/main/dist/matematica) | 191 únicas (4 trilhas) | 148–222 cr | Seletor unificado (Lic. Diurno/Noturno, Bach. Pura e Aplicada + 3 FDCs) | `Start-Process "dist/matematica/organograma.html"` |
 
 > 📋 Para o roadmap completo com o status de todas as graduações da UFRGS, consulte o [**Checklist Completo de Cursos**](docs/checklist-cursos.md).
@@ -80,6 +85,11 @@ Em seguida, acesse no navegador:
 - [http://localhost:8000/dist/engenharia-minas/](http://localhost:8000/dist/engenharia-minas/)
 - [http://localhost:8000/dist/engenharia-fisica/](http://localhost:8000/dist/engenharia-fisica/)
 - [http://localhost:8000/dist/engenharia-cartografica-agrimensura/](http://localhost:8000/dist/engenharia-cartografica-agrimensura/)
+- [http://localhost:8000/dist/engenharia-alimentos/](http://localhost:8000/dist/engenharia-alimentos/)
+- [http://localhost:8000/dist/engenharia-energia/](http://localhost:8000/dist/engenharia-energia/)
+- [http://localhost:8000/dist/engenharia-gestao-energia/](http://localhost:8000/dist/engenharia-gestao-energia/)
+- [http://localhost:8000/dist/engenharia-servicos/](http://localhost:8000/dist/engenharia-servicos/)
+- [http://localhost:8000/dist/engenharia-hidrica/](http://localhost:8000/dist/engenharia-hidrica/)
 - [http://localhost:8000/dist/matematica/](http://localhost:8000/dist/matematica/)
 
 ---

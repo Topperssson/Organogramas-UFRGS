@@ -46,6 +46,11 @@
   - **Engenharia de Minas**: `trajetoria_eng_minas_ufrgs_v1` (prefix: `grade_minas_ufrgs`)
   - **Engenharia Física**: `trajetoria_eng_fisica_ufrgs_v1` (prefix: `grade_fisica_ufrgs`)
   - **Engenharia Cartográfica e de Agrimensura**: `trajetoria_eng_cartografica_ufrgs_v1` (prefix: `grade_cartografica_ufrgs`)
+  - **Engenharia de Alimentos**: `trajetoria_eng_alimentos_ufrgs_v1` (prefix: `grade_alimentos_ufrgs`)
+  - **Engenharia de Energia**: `trajetoria_eng_energia_ufrgs_v1` (prefix: `grade_energia_ufrgs`)
+  - **Engenharia de Gestão de Energia**: `trajetoria_eng_gestao_energia_ufrgs_v1` (prefix: `grade_gestao_energia_ufrgs`)
+  - **Engenharia de Serviços**: `trajetoria_eng_servicos_ufrgs_v1` (prefix: `grade_servicos_ufrgs`)
+  - **Engenharia Hídrica**: `trajetoria_eng_hidrica_ufrgs_v1` (prefix: `grade_hidrica_ufrgs`)
   - **Matemática**: `trajetoria_matematica_lic_diurno_ufrgs_v1` / `trajetoria_matematica_lic_noturno_ufrgs_v1` / `trajetoria_matematica_bach_pura_ufrgs_v1` / `trajetoria_matematica_bach_aplicada_ufrgs_v1` / `trajetoria_matematica_active_shift` (prefix: `grade_matematica`)
 
 ### 4. Mathematical DAG Constraint Solver Invariants
@@ -71,10 +76,10 @@
 ---
 
 ## 3. Validation Gates & Pre-Commit Quality
-- **Scoped Conventional Commits**: `feat(eca): ...`, `feat(mecanica): ...`, `feat(producao): ...`, `feat(economia): ...`, `feat(eletrica): ...`, `feat(computacao): ...`, `feat(cic): ...`, `feat(civil): ...`, `feat(quimica): ...`, `feat(materiais): ...`, `feat(ambiental): ...`, `feat(metalurgica): ...`, `feat(minas): ...`, `feat(fisica): ...`, `feat(cartografica): ...`, `feat(matematica): ...`, `feat(scripts): ...`, `fix(dag): ...`, `test: ...`, `docs: ...`, `chore: ...`.
+- **Scoped Conventional Commits**: `feat(eca): ...`, `feat(mecanica): ...`, `feat(producao): ...`, `feat(economia): ...`, `feat(eletrica): ...`, `feat(computacao): ...`, `feat(cic): ...`, `feat(civil): ...`, `feat(quimica): ...`, `feat(materiais): ...`, `feat(ambiental): ...`, `feat(metalurgica): ...`, `feat(minas): ...`, `feat(fisica): ...`, `feat(cartografica): ...`, `feat(alimentos): ...`, `feat(energia): ...`, `feat(gestao-energia): ...`, `feat(servicos): ...`, `feat(hidrica): ...`, `feat(engenharias): ...`, `feat(matematica): ...`, `feat(scripts): ...`, `fix(dag): ...`, `test: ...`, `docs: ...`, `chore: ...`.
 - **Quick Check (per slice)**: `node --check dist/<curso>/app.js` or targeted validator: `node dev_tests/validate_<curso>.js`.
 - **Final Gate (pre-push)**:
 ```powershell
 node dev_tests/validate_all_projects.js
 ```
-All 16 curriculum simulators must achieve 100% PASS across syntax, DAG acyclicity, `localStorage` uniqueness, HTML interface cleanliness, and 6/6 distribution file hygiene.
+All 21 curriculum simulators must achieve 100% PASS across syntax, DAG acyclicity, `localStorage` uniqueness, HTML interface cleanliness, and 6/6 distribution file hygiene.

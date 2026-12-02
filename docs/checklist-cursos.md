@@ -9,13 +9,13 @@
 
 ## 📈 Progresso Geral
 
-- **Total de Graduações Oficiais Mapeadas**: 87
-- **Concluídos**: 16
-- **Pendentes**: 71
-- **Taxa de Conclusão**: ~18.4%
+- **Total de Graduações Oficiais Mapeadas**: 88
+- **Concluídos**: 21
+- **Pendentes**: 67
+- **Taxa de Conclusão**: ~23.9%
 
 ```
-[█████░░░░░░░░░░░░░░░░░░░░░] 16 / 87 Concluídos
+[██████░░░░░░░░░░░░░░░░░░░░] 21 / 88 Concluídos
 ```
 
 ---
@@ -30,14 +30,15 @@
 - [x] **Engenharia Ambiental** — [`dist/engenharia-ambiental/`](file:///C:/dev/organogramas-ufrgs/dist/engenharia-ambiental/) (148 disc., 279 cr)
 - [x] **Engenharia Cartográfica e de Agrimensura** — [`dist/engenharia-cartografica-agrimensura/`](file:///C:/dev/organogramas-ufrgs/dist/engenharia-cartografica-agrimensura/) (105 disc., 240 cr, 11 etapas)
 - [x] **Engenharia Civil** — [`dist/engenharia-civil/`](file:///C:/dev/organogramas-ufrgs/dist/engenharia-civil/) (161 disc., 291 cr)
-- [ ] Engenharia de Alimentos
-- [ ] Engenharia de Energia
-- [ ] Engenharia de Gestão de Energia – Litoral Norte
+- [x] **Engenharia de Alimentos** — [`dist/engenharia-alimentos/`](file:///C:/dev/organogramas-ufrgs/dist/engenharia-alimentos/) (98 disc., 284 cr)
+- [x] **Engenharia de Energia** — [`dist/engenharia-energia/`](file:///C:/dev/organogramas-ufrgs/dist/engenharia-energia/) (108 disc., 258 cr)
+- [x] **Engenharia de Gestão de Energia – Litoral Norte** — [`dist/engenharia-gestao-energia/`](file:///C:/dev/organogramas-ufrgs/dist/engenharia-gestao-energia/) (96 disc., 259 cr)
 - [x] **Engenharia de Materiais** — [`dist/engenharia-materiais/`](file:///C:/dev/organogramas-ufrgs/dist/engenharia-materiais/) (126 disc., 262 cr)
 - [x] **Engenharia de Minas** — [`dist/engenharia-minas/`](file:///C:/dev/organogramas-ufrgs/dist/engenharia-minas/) (96 disc., 281 cr)
-- [ ] Engenharia de Serviços – Litoral Norte
+- [x] **Engenharia de Serviços – Litoral Norte** — [`dist/engenharia-servicos/`](file:///C:/dev/organogramas-ufrgs/dist/engenharia-servicos/) (122 disc., 293 cr)
 - [x] **Engenharia Física** — [`dist/engenharia-fisica/`](file:///C:/dev/organogramas-ufrgs/dist/engenharia-fisica/) (81 disc., 238 cr)
-- [ ] Engenharia Hídrica
+- [x] **Engenharia Hídrica** — [`dist/engenharia-hidrica/`](file:///C:/dev/organogramas-ufrgs/dist/engenharia-hidrica/) (88 disc., 273 cr)
+- [ ] Engenharia Industrial – Campus Serra *(em construção no sistema UFRGS — 2140/220/2, sem atividades cadastradas)*
 - [x] **Engenharia Metalúrgica** — [`dist/engenharia-metalurgica/`](file:///C:/dev/organogramas-ufrgs/dist/engenharia-metalurgica/) (104 disc., 260 cr)
 - [x] **Engenharia Química** — [`dist/engenharia-quimica/`](file:///C:/dev/organogramas-ufrgs/dist/engenharia-quimica/) (171 disc., 239 cr)
 - [ ] Interdisciplinar em Ciência e Tecnologia – Litoral Norte
