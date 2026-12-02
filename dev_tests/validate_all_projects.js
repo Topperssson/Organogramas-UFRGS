@@ -13,8 +13,8 @@ function assert(condition, message) {
 }
 
 console.log('========================================================================');
-console.log('AUDITORIA GERAL DE TODOS OS 16 SIMULADORES STANDALONE DA UFRGS');
-console.log('(6 Existentes + 10 Novos: Engenharias, Ciência da Computação e Matemática)');
+console.log('AUDITORIA GERAL DE TODOS OS 21 SIMULADORES STANDALONE DA UFRGS');
+console.log('(16 Existentes + 5 Novos: Alimentos, Energia, Gestão de Energia, Serviços e Hídrica)');
 console.log('========================================================================\n');
 
 // 1. Resolve base directory dynamically (CWD-independent via __dirname)
@@ -164,6 +164,46 @@ const projects = [
     exportPrefix: 'grade_matematica',
     minCourses: 80,
     hasFdc: true
+  },
+  {
+    name: 'Engenharia de Alimentos',
+    folder: 'engenharia-alimentos',
+    expectedKeys: ['trajetoria_eng_alimentos_ufrgs_v1'],
+    exportPrefix: 'grade_alimentos_ufrgs',
+    minCourses: 90,
+    hasFdc: false
+  },
+  {
+    name: 'Engenharia de Energia',
+    folder: 'engenharia-energia',
+    expectedKeys: ['trajetoria_eng_energia_ufrgs_v1'],
+    exportPrefix: 'grade_energia_ufrgs',
+    minCourses: 100,
+    hasFdc: false
+  },
+  {
+    name: 'Engenharia de Gestão de Energia',
+    folder: 'engenharia-gestao-energia',
+    expectedKeys: ['trajetoria_eng_gestao_energia_ufrgs_v1'],
+    exportPrefix: 'grade_gestao_energia_ufrgs',
+    minCourses: 90,
+    hasFdc: false
+  },
+  {
+    name: 'Engenharia de Serviços',
+    folder: 'engenharia-servicos',
+    expectedKeys: ['trajetoria_eng_servicos_ufrgs_v1'],
+    exportPrefix: 'grade_servicos_ufrgs',
+    minCourses: 115,
+    hasFdc: false
+  },
+  {
+    name: 'Engenharia Hídrica',
+    folder: 'engenharia-hidrica',
+    expectedKeys: ['trajetoria_eng_hidrica_ufrgs_v1'],
+    exportPrefix: 'grade_hidrica_ufrgs',
+    minCourses: 80,
+    hasFdc: false
   }
 ];
 
