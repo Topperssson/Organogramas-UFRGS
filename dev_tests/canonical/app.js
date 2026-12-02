@@ -494,7 +494,7 @@
       const tipo = getCourseTypeInFdc(code, state.currentFdc);
       const etapa = getCourseStageInFdc(code, state.currentFdc);
 
-      if (tipo === 'obrigatoria' && etapa && etapa >= 1 && etapa <= 10) {
+      if (tipo === 'obrigatoria' && etapa && etapa >= 1 && etapa <= 16) {
         state.allocations[code] = {
           semester: etapa,
           completed: false,
@@ -1493,7 +1493,7 @@
     // Badge do Semestre Original (Etapa 1 a 10) com as 10 Cores Pastel
     let origStageBadgeHtml = '';
     const origStage = state.curriculum?.hasFdc ? getCourseStageInFdc(code, state.currentFdc) : course.etapa_sugerida;
-    if (typeof origStage === 'number' && origStage >= 1 && origStage <= 10) {
+    if (typeof origStage === 'number' && origStage >= 1 && origStage <= 16) {
       card.dataset.origStage = String(origStage);
       origStageBadgeHtml = `<span class="badge-orig-stage stage-${origStage}" title="Semestre original da grade oficial: ${origStage}º Semestre">${origStage}º Sem</span>`;
     } else {
@@ -2093,7 +2093,7 @@
       const course = state.courses[code];
       const origStage = state.curriculum?.hasFdc ? getCourseStageInFdc(code, state.currentFdc) : course?.etapa_sugerida;
       let cardStage = 'elet';
-      if (typeof origStage === 'number' && origStage >= 1 && origStage <= 10) {
+      if (typeof origStage === 'number' && origStage >= 1 && origStage <= 16) {
         cardStage = String(origStage);
       }
       if (cardStage === activeKey) {
@@ -3458,7 +3458,7 @@
         const c = engState.courses[code];
         const tipo = getCourseType(code, engState.currentFdc);
         const etapa = getCourseStage(code, engState.currentFdc);
-        if (tipo === 'obrigatoria' && etapa && etapa >= 1 && etapa <= 10) {
+        if (tipo === 'obrigatoria' && etapa && etapa >= 1 && etapa <= 16) {
           engState.allocations[code] = { semester: etapa, completed: false, hasOverflow: false };
         } else {
           engState.allocations[code] = { semester: null, completed: false, hasOverflow: false };

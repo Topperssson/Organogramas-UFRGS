@@ -2342,17 +2342,82 @@ button:disabled { opacity: 0.6; border-style: dashed; }
   --pastel-sem-11: #F9D976;
   --pastel-sem-11-fg: #422D00;
   --pastel-sem-11-bd: #D9A404;
+  --pastel-sem-12: #BAE6FD;
+  --pastel-sem-12-fg: #0C4A6E;
+  --pastel-sem-12-bd: #38BDF8;
+  --pastel-sem-13: #BBF7D0;
+  --pastel-sem-13-fg: #14532D;
+  --pastel-sem-13-bd: #4ADE80;
+  --pastel-sem-14: #FDE68A;
+  --pastel-sem-14-fg: #78350F;
+  --pastel-sem-14-bd: #FBBF24;
+  --pastel-sem-15: #E9D5FF;
+  --pastel-sem-15-fg: #581C87;
+  --pastel-sem-15-bd: #C084FC;
+  --pastel-sem-16: #FECDD3;
+  --pastel-sem-16-fg: #881337;
+  --pastel-sem-16-bd: #FB7185;
 }
 
 .dot-stage-11 {
   background-color: var(--pastel-sem-11);
   border: 1px solid var(--pastel-sem-11-bd);
 }
+.dot-stage-12 {
+  background-color: var(--pastel-sem-12);
+  border: 1px solid var(--pastel-sem-12-bd);
+}
+.dot-stage-13 {
+  background-color: var(--pastel-sem-13);
+  border: 1px solid var(--pastel-sem-13-bd);
+}
+.dot-stage-14 {
+  background-color: var(--pastel-sem-14);
+  border: 1px solid var(--pastel-sem-14-bd);
+}
+.dot-stage-15 {
+  background-color: var(--pastel-sem-15);
+  border: 1px solid var(--pastel-sem-15-bd);
+}
+.dot-stage-16 {
+  background-color: var(--pastel-sem-16);
+  border: 1px solid var(--pastel-sem-16-bd);
+}
 
 .badge-orig-stage.stage-11 {
   background-color: var(--pastel-sem-11);
   color: var(--pastel-sem-11-fg) !important;
   border: 1px solid var(--pastel-sem-11-bd);
+  font-weight: 700;
+}
+.badge-orig-stage.stage-12 {
+  background-color: var(--pastel-sem-12);
+  color: var(--pastel-sem-12-fg) !important;
+  border: 1px solid var(--pastel-sem-12-bd);
+  font-weight: 700;
+}
+.badge-orig-stage.stage-13 {
+  background-color: var(--pastel-sem-13);
+  color: var(--pastel-sem-13-fg) !important;
+  border: 1px solid var(--pastel-sem-13-bd);
+  font-weight: 700;
+}
+.badge-orig-stage.stage-14 {
+  background-color: var(--pastel-sem-14);
+  color: var(--pastel-sem-14-fg) !important;
+  border: 1px solid var(--pastel-sem-14-bd);
+  font-weight: 700;
+}
+.badge-orig-stage.stage-15 {
+  background-color: var(--pastel-sem-15);
+  color: var(--pastel-sem-15-fg) !important;
+  border: 1px solid var(--pastel-sem-15-bd);
+  font-weight: 700;
+}
+.badge-orig-stage.stage-16 {
+  background-color: var(--pastel-sem-16);
+  color: var(--pastel-sem-16-fg) !important;
+  border: 1px solid var(--pastel-sem-16-bd);
   font-weight: 700;
 }
 
