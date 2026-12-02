@@ -15,7 +15,7 @@
   const isBrowser = typeof window !== 'undefined' && typeof document !== 'undefined';
 
   // =========================================================================
-  // CONFIGURAÇÃO DAS 4 HABILITAÇÕES / TURNOS
+  // CONFIGURAÇÃO CANÔNICA DO CURSO
   // =========================================================================
   const SHIFT_CONFIG = {
     lic_diurno: {
@@ -43,13 +43,14 @@
       defaultMaxStage: 8
     }
   };
+  const DEFAULT_SHIFT = 'lic_diurno';
   const ACTIVE_SHIFT_KEY = 'trajetoria_matematica_active_shift';
 
   // =========================================================================
   // ESTADO GLOBAL DA APLICAÇÃO
   // =========================================================================
   const state = {
-    activeShift: 'lic_diurno', // 'lic_diurno' | 'lic_noturno' | 'bach_pura' | 'bach_aplicada'
+    activeShift: DEFAULT_SHIFT,
     curriculum: null,          // Dados brutos do curriculum_data.json
     courses: {},               // Mapa: codigo -> { ...dadosDisciplina }
     allocations: {},           // Mapa: codigo -> { semester: number|null, completed: boolean, hasOverflow: boolean }
@@ -213,18 +214,20 @@
   // GESTÃO DE HABILITAÇÕES / TURNOS & UI DE FDC
   // =========================================================================
   function getShiftStorageKey(shift = state.activeShift) {
-    return (SHIFT_CONFIG[shift] || SHIFT_CONFIG.lic_diurno).key;
+    return (SHIFT_CONFIG[shift] || SHIFT_CONFIG[DEFAULT_SHIFT]).key;
   }
 
   function updateStageChipsForShift(shift) {
-    if (!isBrowser || typeof document === 'undefined' || typeof document.querySelector !== 'function') return;
-    const maxStage = state.curriculum?.maxStage || SHIFT_CONFIG[shift]?.defaultMaxStage || 8;
-    const showExtended = maxStage >= 9;
-    const chip9 = document.querySelector('.stage-chip[data-stage="9"]');
-    const chip10 = document.querySelector('.stage-chip[data-stage="10"]');
-    if (chip9) chip9.style.display = showExtended ? 'inline-flex' : 'none';
-    if (chip10) chip10.style.display = showExtended ? 'inline-flex' : 'none';
-    if (!showExtended && (state.highlightStage === '9' || state.highlightStage === '10')) {
+    if (!isBrowser || typeof document === 'undefined' || typeof document.querySelectorAll !== 'function') return;
+    const maxStage = state.curriculum?.maxStage || SHIFT_CONFIG[shift]?.defaultMaxStage || 10;
+    document.querySelectorAll('.stage-chip[data-stage]').forEach(chip => {
+      const st = parseInt(chip.dataset.stage, 10);
+      if (!isNaN(st)) {
+        chip.style.display = st <= maxStage ? 'inline-flex' : 'none';
+      }
+    });
+    const curSt = parseInt(state.highlightStage, 10);
+    if (!isNaN(curSt) && curSt > maxStage) {
       state.highlightStage = null;
       updateStageHighlightChips();
       applyStageHighlightToCards();
@@ -233,7 +236,7 @@
 
   function updateFdcUiForCurriculum(curriculum = state.curriculum) {
     if (!isBrowser) return;
-    const hasFdc = Boolean(curriculum && curriculum.hasFdc);
+    const hasFdc = Boolean(curriculum && (curriculum.hasFdc || (curriculum.fdcs && Object.keys(curriculum.fdcs).length > 0)));
     if (dom.fdcSelectorSection) dom.fdcSelectorSection.style.display = hasFdc ? 'block' : 'none';
     if (dom.fdcChipsGroup) dom.fdcChipsGroup.style.display = hasFdc ? 'flex' : 'none';
     if (dom.pillFdc) dom.pillFdc.style.display = hasFdc ? 'flex' : 'none';
@@ -266,9 +269,9 @@
       saveToLocalStorage(false);
     }
 
-    state.activeShift = SHIFT_CONFIG[newShift] ? newShift : 'lic_diurno';
-    if (isBrowser && typeof localStorage !== 'undefined') {
-      localStorage.setItem(ACTIVE_SHIFT_KEY, state.activeShift);
+    state.activeShift = SHIFT_CONFIG[newShift] ? newShift : DEFAULT_SHIFT;
+    if (isBrowser && typeof localStorage !== 'undefined' && ACTIVE_SHIFT_KEY) {
+      if (ACTIVE_SHIFT_KEY) localStorage.setItem(ACTIVE_SHIFT_KEY, state.activeShift);
     }
 
     const curricula = (typeof window !== 'undefined' && (window.MATEMATICA_CURRICULA || window.CURRICULUM_DATA)) ||
@@ -307,7 +310,7 @@
   }
 
   function switchShift(newShift) {
-    const validShift = SHIFT_CONFIG[newShift] ? newShift : 'lic_diurno';
+    const validShift = SHIFT_CONFIG[newShift] ? newShift : DEFAULT_SHIFT;
     if (validShift === state.activeShift && state.curriculum) return;
     applyCurriculumShift(validShift, true);
     const shiftLabel = SHIFT_CONFIG[state.activeShift].label;
@@ -317,7 +320,7 @@
   }
 
   async function loadCurriculumData() {
-    if (isBrowser && typeof localStorage !== 'undefined') {
+    if (isBrowser && typeof localStorage !== 'undefined' && ACTIVE_SHIFT_KEY) {
       const savedShift = localStorage.getItem(ACTIVE_SHIFT_KEY);
       if (savedShift && SHIFT_CONFIG[savedShift]) {
         state.activeShift = savedShift;
@@ -348,7 +351,7 @@
       }
     }
 
-    if (loadedCurricula && loadedCurricula.lic_diurno && loadedCurricula.lic_noturno && loadedCurricula.bach_pura && loadedCurricula.bach_aplicada) {
+    if (loadedCurricula && !loadedCurricula.disciplinas && Object.keys(loadedCurricula).length > 0) {
       if (typeof window !== 'undefined') window.MATEMATICA_CURRICULA = loadedCurricula;
       if (typeof globalThis !== 'undefined') globalThis.MATEMATICA_CURRICULA = loadedCurricula;
     }
@@ -565,7 +568,7 @@
       updatedAt: new Date().toISOString()
     };
     localStorage.setItem(getShiftStorageKey(), JSON.stringify(payload));
-    localStorage.setItem(ACTIVE_SHIFT_KEY, state.activeShift);
+    if (ACTIVE_SHIFT_KEY) localStorage.setItem(ACTIVE_SHIFT_KEY, state.activeShift);
     if (showFeedback) {
       showToast('Planejamento salvo com sucesso no navegador!', 'success');
     }
@@ -582,10 +585,69 @@
     return Math.min(3, Math.max(1, id));
   }
 
-  /** Resolve a escolha ativa de um par de alternativas exclusivas (retorna 'obrigatoria'/'eletiva' ou null). */
+  /** Normaliza texto para busca insensível a acentos e maiúsculas/minúsculas. */
+  function normalizeSearchText(str) {
+    return String(str || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
+  }
+
+  /** Retorna o grupo ordenado de disciplinas mutuamente exclusivas, ou null. */
+  function getAlternativeGroup(code) {
+    const c = state.courses[code];
+    if (!c) return null;
+    if (Array.isArray(c.alternativeGroup) && c.alternativeGroup.length > 1) {
+      return [...c.alternativeGroup].sort();
+    }
+    if (c.alternativeOf && state.courses[c.alternativeOf]) {
+      return [code, c.alternativeOf].sort();
+    }
+    return null;
+  }
+
+  /** Retorna os pré-requisitos efetivos, colapsando membros de um mesmo grupo alternativo. */
+  function getEffectivePrereqs(code, allocs = state.allocations) {
+    const raw = state.prereqMap[code] || [];
+    const seenGroups = new Set();
+    const effective = [];
+    for (const pCode of raw) {
+      const grp = getAlternativeGroup(pCode);
+      if (!grp) {
+        effective.push(pCode);
+        continue;
+      }
+      const key = grp.join('|');
+      if (seenGroups.has(key)) continue;
+      seenGroups.add(key);
+      const activeMember = grp.find(m => allocs[m] && allocs[m].semester !== null) ||
+        grp.find(m => state.altChoice[key] === m) ||
+        pCode;
+      effective.push(activeMember);
+    }
+    return effective;
+  }
+
+  /**
+   * Resolve a barreira de créditos mínimos sem empurrar a disciplina para o Semestre 51
+   * quando o total de créditos atualmente no board ainda não atinge o requisito (ex: faltam eletivas).
+   */
+  function resolveMinCreditsSemester(baseSem, minCreds, reqPeriod, calcAccumFn, nextValidFn) {
+    let sem = nextValidFn ? nextValidFn(baseSem, reqPeriod) : baseSem;
+    if (!minCreds || minCreds <= 0) return sem;
+    if (calcAccumFn(sem) >= minCreds) return sem;
+    if (calcAccumFn(51) < minCreds) return sem;
+    while (sem <= 50 && calcAccumFn(sem) < minCreds) {
+      sem = nextValidFn ? nextValidFn(sem + 1, reqPeriod) : (sem + 1);
+    }
+    return sem;
+  }
+
+  /** Resolve a escolha ativa de um grupo de alternativas exclusivas (retorna 'obrigatoria'/'eletiva' ou null). */
   function resolveAlternativeType(code, course, altChoice) {
-    if (!course || !course.alternativeOf) return null;
-    const chosen = altChoice[[code, course.alternativeOf].sort().join('|')];
+    if (!course) return null;
+    const grp = Array.isArray(course.alternativeGroup) && course.alternativeGroup.length > 1
+      ? [...course.alternativeGroup].sort()
+      : (course.alternativeOf ? [code, course.alternativeOf].sort() : null);
+    if (!grp) return null;
+    const chosen = altChoice ? altChoice[grp.join('|')] : null;
     if (!chosen) return null;
     return chosen === code ? 'obrigatoria' : 'eletiva';
   }
@@ -596,21 +658,23 @@
     const altType = resolveAlternativeType(courseCode, c, state.altChoice);
     if (altType) return altType;
 
-    if (state.curriculum?.hasFdc && c.status_fdc) {
+    if ((state.curriculum?.hasFdc || state.curriculum?.fdcs) && c.status_fdc) {
       const fdcIdStr = String(fdcId || state.currentFdc);
       if (c.status_fdc[fdcIdStr]) {
         return c.status_fdc[fdcIdStr].tipo; // 'obrigatoria' ou 'eletiva'
       }
     }
 
-    return c.tipo || c.tipo_padrao || (c.etapa_sugerida ? 'obrigatoria' : 'eletiva');
+    const rawType = c.tipo || c.tipo_padrao;
+    if (rawType === 'Alternativa' || rawType === 'alternativa') return 'eletiva';
+    return rawType || (c.etapa_sugerida ? 'obrigatoria' : 'eletiva');
   }
 
   function getCourseStageInFdc(courseCode, fdcId) {
     const c = state.courses[courseCode];
     if (!c) return null;
 
-    if (state.curriculum?.hasFdc && c.status_fdc) {
+    if ((state.curriculum?.hasFdc || state.curriculum?.fdcs) && c.status_fdc) {
       const fdcIdStr = String(fdcId || state.currentFdc);
       if (c.status_fdc[fdcIdStr] && c.status_fdc[fdcIdStr].etapa !== undefined) {
         return c.status_fdc[fdcIdStr].etapa;
@@ -629,19 +693,36 @@
    * Se a alternativa ja foi cursada, permanece na grade contabilizada como Eletiva.
    */
   function swapAlternative(code, targetSemester = null, triggerNotify = true) {
-    pushHistoryState();
     const course = state.courses[code];
-    const otherCode = course && course.alternativeOf;
-    if (!otherCode || !state.courses[otherCode]) return false;
-    const other = state.allocations[otherCode];
-    const target = targetSemester || (other && other.semester) || getCourseStageInFdc(code, state.currentFdc) || course.etapa_sugerida || 5;
-    state.altChoice[[code, otherCode].sort().join('|')] = code;
-    if (other && other.semester !== null && !other.completed) {
-      other.previousSemester = other.semester;
-      moveCourse(otherCode, null, false, true);
-    }
+    const grp = getAlternativeGroup(code);
+    if (!course || !grp) return false;
+    pushHistoryState();
+
+    const groupKey = grp.join('|');
+    const others = grp.filter(m => m !== code);
+    let inheritedSemester = null;
+    const demotedCodes = [];
+
+    others.forEach(otherCode => {
+      const otherAlloc = state.allocations[otherCode];
+      if (otherAlloc && otherAlloc.semester !== null) {
+        if (inheritedSemester === null) inheritedSemester = otherAlloc.semester;
+        if (!otherAlloc.completed) {
+          otherAlloc.previousSemester = otherAlloc.semester;
+          otherAlloc.semester = null;
+          otherAlloc.hasOverflow = false;
+          demotedCodes.push(otherCode);
+        }
+      }
+    });
+
+    const target = targetSemester || inheritedSemester || getCourseStageInFdc(code, state.currentFdc) || course.etapa_sugerida || 5;
+    state.altChoice[groupKey] = code;
     moveCourse(code, target, false, true);
-    if (triggerNotify) showToast(`${code} agora é Obrigatória; ${otherCode} passou a Eletiva.`, 'info');
+    if (triggerNotify) {
+      const demotedText = demotedCodes.length > 0 ? demotedCodes.join(', ') : others.join(', ');
+      showToast(`${code} agora é Obrigatória; ${demotedText} passou a Eletiva.`, 'info');
+    }
     return true;
   }
 
@@ -649,8 +730,9 @@
   // RECONCILIAÇÃO E TRANSIÇÃO REATIVA DE FDCS
   // =========================================================================
   function switchFdc(newFdcId) {
-    if (state.curriculum && !state.curriculum.hasFdc) return;
-    const normalizedFdc = normalizeFdc(newFdcId, 3);
+    if (state.curriculum && !state.curriculum.hasFdc && !state.curriculum.fdcs) return;
+    const fdcCount = Array.isArray(state.curriculum?.fdcs) ? state.curriculum.fdcs.length : (state.curriculum?.fdcs ? Object.keys(state.curriculum.fdcs).length : 4);
+    const normalizedFdc = normalizeFdc(newFdcId, fdcCount || 4);
     const oldFdc = state.currentFdc;
     if (oldFdc === normalizedFdc) return;
 
@@ -863,34 +945,20 @@
       prereqAdjusted = true;
     }
 
-    // 2. Validação de barreira de créditos mínimos acumulados
+    // 2 & 3. Validação de periodicidade e barreira de créditos mínimos acumulados
     const minCreds = state.courses[courseCode]?.min_credits || 0;
-    let creditAdjusted = false;
-    if (minCreds > 0) {
-      if (calculateAccumulatedCredits(adjustedSemester) < minCreds) {
-        while (adjustedSemester <= 50 && calculateAccumulatedCredits(adjustedSemester) < minCreds) {
-          adjustedSemester++;
-        }
-        creditAdjusted = true;
-      }
-    }
-
-    // 3. Validação de periodicidade da própria disciplina
     const reqPeriod = state.courses[courseCode].periodicidade;
     const periodAdjustedSem = getNextValidPeriodSemester(adjustedSemester, reqPeriod);
-    let periodicityAdjusted = false;
-    if (periodAdjustedSem !== adjustedSemester) {
-      adjustedSemester = periodAdjustedSem;
-      periodicityAdjusted = true;
-    }
-
-    // Re-checa barreira de créditos caso o avanço de periodicidade tenha ocorrido
-    if (minCreds > 0 && calculateAccumulatedCredits(adjustedSemester) < minCreds) {
-      while (adjustedSemester <= 50 && calculateAccumulatedCredits(adjustedSemester) < minCreds) {
-        adjustedSemester = getNextValidPeriodSemester(adjustedSemester + 1, reqPeriod);
-      }
-      creditAdjusted = true;
-    }
+    let periodicityAdjusted = periodAdjustedSem !== adjustedSemester;
+    const creditResolvedSem = resolveMinCreditsSemester(
+      periodAdjustedSem,
+      minCreds,
+      reqPeriod,
+      calculateAccumulatedCredits,
+      getNextValidPeriodSemester
+    );
+    let creditAdjusted = creditResolvedSem !== periodAdjustedSem;
+    adjustedSemester = creditResolvedSem;
 
     state.allocations[courseCode].semester = adjustedSemester;
     state.allocations[courseCode].hasOverflow = adjustedSemester > 20;
@@ -912,23 +980,16 @@
           if (depAlloc.semester <= currSem) {
             let tentativeSem = currSem + 1;
 
-            // Restrição de créditos na dependente
+            // Restrição de periodicidade e créditos na dependente
             const depMinCreds = state.courses[depCode]?.min_credits || 0;
-            if (depMinCreds > 0) {
-              while (tentativeSem <= 50 && calculateAccumulatedCredits(tentativeSem) < depMinCreds) {
-                tentativeSem++;
-              }
-            }
-
-            // Restrição de periodicidade na dependente
             const depReqPeriod = state.courses[depCode].periodicidade;
-            let finalDepSem = getNextValidPeriodSemester(tentativeSem, depReqPeriod);
-
-            if (depMinCreds > 0 && calculateAccumulatedCredits(finalDepSem) < depMinCreds) {
-              while (finalDepSem <= 50 && calculateAccumulatedCredits(finalDepSem) < depMinCreds) {
-                finalDepSem = getNextValidPeriodSemester(finalDepSem + 1, depReqPeriod);
-              }
-            }
+            const finalDepSem = resolveMinCreditsSemester(
+              tentativeSem,
+              depMinCreds,
+              depReqPeriod,
+              calculateAccumulatedCredits,
+              getNextValidPeriodSemester
+            );
 
             depAlloc.semester = finalDepSem;
             depAlloc.hasOverflow = finalDepSem > 20;
@@ -1002,23 +1063,16 @@
 
         let targetSem = Math.max(alloc.semester, minSem);
 
-        // 2. Barreira de Créditos Mínimos
+        // 2 & 3. Barreira de Créditos Mínimos e Periodicidade
         const minCreds = state.courses[code]?.min_credits || 0;
-        if (minCreds > 0) {
-          while (targetSem <= 50 && calculateAccumulatedCredits(targetSem) < minCreds) {
-            targetSem++;
-          }
-        }
-
-        // 3. Periodicidade
         const reqPeriod = state.courses[code].periodicidade;
-        let validSem = getNextValidPeriodSemester(targetSem, reqPeriod);
-
-        if (minCreds > 0 && calculateAccumulatedCredits(validSem) < minCreds) {
-          while (validSem <= 50 && calculateAccumulatedCredits(validSem) < minCreds) {
-            validSem = getNextValidPeriodSemester(validSem + 1, reqPeriod);
-          }
-        }
+        const validSem = resolveMinCreditsSemester(
+          targetSem,
+          minCreds,
+          reqPeriod,
+          calculateAccumulatedCredits,
+          getNextValidPeriodSemester
+        );
 
         if (validSem !== alloc.semester) {
           alloc.semester = validSem;
@@ -1488,23 +1542,32 @@
     const minCreds = course.min_credits || 0;
     if (minCreds > 0) {
       const accum = alloc.semester ? calculateAccumulatedCredits(alloc.semester) : 0;
-      if (alloc.semester && accum < minCreds) {
+      if (alloc.semester && !isCompleted && accum < minCreds) {
         card.classList.add('card-credit-warning');
         creditBadgeHtml = `<span class="badge badge-credit-req badge-credit-warning" title="Requer ${minCreds} créditos acumulados em semestres anteriores (Atual: ${accum} cr)">🔒 Requer ${minCreds} cr; Atual: ${accum}</span>`;
+      } else if (alloc.semester && (isCompleted || accum >= minCreds)) {
+        creditBadgeHtml = `<span class="badge badge-credit-req badge-credit-ok" title="Requisito de ${minCreds} cr satisfeito (${accum} cr acumulados)">✓ Mín. ${minCreds} cr</span>`;
       } else {
         creditBadgeHtml = `<span class="badge badge-credit-req" title="Requisito de créditos acumulados: mínimo de ${minCreds} cr">🔒 Mín. ${minCreds} cr</span>`;
       }
     }
 
-    const prereqCount = (course.prerequisitos || []).length;
+    const prereqCount = getEffectivePrereqs(code).length;
     const prereqLabel = prereqCount > 0 ? `${prereqCount} pré-req${prereqCount > 1 ? 's' : ''}` : 'Sem pré-req';
 
-    const isAlternative = Boolean(course.is_alternative || course.alternativeOf);
-    const altCourse = course.alternativeOf ? state.courses[course.alternativeOf] : null;
+    const altGroup = getAlternativeGroup(code);
+    const isAlternative = Boolean(course.is_alternative || altGroup);
+    const nextAltCode = altGroup
+      ? altGroup[(altGroup.indexOf(code) + 1) % altGroup.length]
+      : (course.alternativeOf || null);
+    const nextAltCourse = nextAltCode ? state.courses[nextAltCode] : null;
     const altBadgeHtml = isAlternative ? `<span class="badge badge-alternative" title="Disciplina com opção alternativa no currículo">ALTERNATIVA</span>` : '';
-    const altSwapHtml = altCourse
-      ? `<button type="button" class="card-swap-alt" title="Alternar com ${altCourse.nome} (exclusão mútua)">⇄ Alternar disciplina</button>`
+    const altSwapHtml = (nextAltCourse && alloc.semester !== null)
+      ? `<button type="button" class="card-swap-alt" title="Alternar com ${nextAltCode} — ${nextAltCourse.nome} (exclusão mútua)">⇄ Alternar (${nextAltCode})</button>`
       : '';
+
+    card.setAttribute('role', 'button');
+    card.setAttribute('tabindex', '0');
 
     card.innerHTML = `
       <div class="card-header">
@@ -1512,7 +1575,7 @@
           <span class="card-code">${code}</span>
           ${origStageBadgeHtml}
         </div>
-        <button class="card-toggle-complete" title="${isCompleted ? 'Desmarcar aprovação' : 'Marcar como Cursada/Aprovada'}">
+        <button type="button" class="card-toggle-complete" aria-label="${isCompleted ? 'Desmarcar aprovação' : 'Marcar como Cursada/Aprovada'}" title="${isCompleted ? 'Desmarcar aprovação' : 'Marcar como Cursada/Aprovada'}">
           ${isCompleted ? '✓' : ''}
         </button>
       </div>
@@ -1534,10 +1597,10 @@
     `;
 
     const btnSwapAlt = card.querySelector('.card-swap-alt');
-    if (btnSwapAlt) {
+    if (btnSwapAlt && nextAltCode) {
       btnSwapAlt.addEventListener('click', (e) => {
         e.stopPropagation();
-        swapAlternative(course.alternativeOf);
+        swapAlternative(nextAltCode);
       });
       btnSwapAlt.addEventListener('mousedown', (e) => e.stopPropagation());
     }
@@ -1978,7 +2041,7 @@
   // BUSCA E FILTRAGEM
   // =========================================================================
   function applySearchAndFilter() {
-    const q = state.searchQuery.trim().toLowerCase();
+    const q = normalizeSearchText(state.searchQuery.trim());
     const filter = state.filter;
 
     document.querySelectorAll('.course-card').forEach(card => {
@@ -1989,7 +2052,7 @@
 
       let matchesSearch = true;
       if (q) {
-        matchesSearch = code.toLowerCase().includes(q) || (course && course.nome.toLowerCase().includes(q));
+        matchesSearch = normalizeSearchText(code).includes(q) || (course && normalizeSearchText(course.nome).includes(q));
       }
 
       let matchesFilter = true;
@@ -2317,7 +2380,7 @@
 
   function exportStateToJson() {
     const payload = {
-      app: 'trajetoria_matematica_ufrgs_v1',
+      app: 'trajetoria_matematica_lic_diurno_ufrgs_v1',
       version: '2.0.0',
       exportedAt: new Date().toISOString(),
       course: 'Matemática',
@@ -2338,7 +2401,7 @@
 
     const blob = new Blob([jsonStr], { type: 'application/json' });
     const dateStr = new Date().toISOString().slice(0, 10);
-    const shiftSuffix = (SHIFT_CONFIG[state.activeShift] || SHIFT_CONFIG.lic_diurno).suffix;
+    const shiftSuffix = (SHIFT_CONFIG[state.activeShift] || SHIFT_CONFIG[DEFAULT_SHIFT]).suffix;
     const suggestedName = `grade_matematica_${shiftSuffix}_ufrgs_${dateStr}.json`;
     saveFileWithDialog(blob, suggestedName, 'Arquivo JSON de Planejamento Curricular', 'application/json', '.json')
       .then(saved => {
@@ -2985,7 +3048,7 @@
    */
   async function exportToPng() {
     const dateStr = new Date().toISOString().slice(0, 10);
-    const shiftSuffix = (SHIFT_CONFIG[state.activeShift] || SHIFT_CONFIG.lic_diurno).suffix;
+    const shiftSuffix = (SHIFT_CONFIG[state.activeShift] || SHIFT_CONFIG[DEFAULT_SHIFT]).suffix;
     const suggestedName = `grade_matematica_${shiftSuffix}_ufrgs_${dateStr}.png`;
 
     // 1. Abre seletor de arquivo no momento exato do clique para manter user activation válido
@@ -3013,7 +3076,7 @@
    */
   async function exportToPdf() {
     const dateStr = new Date().toISOString().slice(0, 10);
-    const shiftSuffix = (SHIFT_CONFIG[state.activeShift] || SHIFT_CONFIG.lic_diurno).suffix;
+    const shiftSuffix = (SHIFT_CONFIG[state.activeShift] || SHIFT_CONFIG[DEFAULT_SHIFT]).suffix;
     const suggestedName = `grade_matematica_${shiftSuffix}_ufrgs_${dateStr}.pdf`;
 
     // 1. Abre seletor de arquivo no momento exato do clique para manter user activation válido
@@ -3224,14 +3287,24 @@
     });
 
     dom.drawerSearchInput.addEventListener('input', (e) => {
-      const q = e.target.value.toLowerCase();
+      const q = normalizeSearchText(e.target.value.trim());
       dom.drawerCardsList.querySelectorAll('.course-card').forEach(card => {
         const code = card.dataset.code;
         const c = state.courses[code];
-        const match = code.toLowerCase().includes(q) || (c && c.nome.toLowerCase().includes(q));
+        const match = normalizeSearchText(code).includes(q) || (c && normalizeSearchText(c.nome).includes(q));
         card.style.display = match ? '' : 'none';
       });
     });
+
+    // 6.1 Legenda recolhível (inicia recolhida por padrão para não sobrepor colunas)
+    const legendEl = document.getElementById('canvas-legend');
+    const btnToggleLegend = document.getElementById('btn-toggle-legend');
+    if (legendEl && btnToggleLegend) {
+      btnToggleLegend.addEventListener('click', () => {
+        const isCollapsed = legendEl.classList.toggle('collapsed');
+        btnToggleLegend.setAttribute('aria-expanded', String(!isCollapsed));
+      });
+    }
 
     // 7. Modal close
     dom.modalClose.addEventListener('click', () => dom.modalOverlay.classList.add('hidden'));
@@ -3387,7 +3460,9 @@
         const fdcStr = String(fdcId || engState.currentFdc);
         if (c.status_fdc[fdcStr]) return c.status_fdc[fdcStr].tipo;
       }
-      return c.tipo || c.tipo_padrao || (c.etapa_sugerida ? 'obrigatoria' : 'eletiva');
+      const rawType = c.tipo || c.tipo_padrao;
+    if (rawType === 'Alternativa' || rawType === 'alternativa') return 'eletiva';
+    return rawType || (c.etapa_sugerida ? 'obrigatoria' : 'eletiva');
     }
 
     function getCourseStage(code, fdcId) {
@@ -3547,19 +3622,8 @@
 
           let target = Math.max(alloc.semester, minSem);
           const minCreds = engState.courses[code]?.min_credits || 0;
-          if (minCreds > 0) {
-            while (target <= 50 && calculateAccumCredits(target) < minCreds) {
-              target++;
-            }
-          }
-
           const req = engState.courses[code].periodicidade;
-          let valid = getNextValid(target, req);
-          if (minCreds > 0 && calculateAccumCredits(valid) < minCreds) {
-            while (valid <= 50 && calculateAccumCredits(valid) < minCreds) {
-              valid = getNextValid(valid + 1, req);
-            }
-          }
+          const valid = resolveMinCreditsSemester(target, minCreds, req, calculateAccumCredits, getNextValid);
 
           if (valid !== alloc.semester) {
             alloc.semester = valid;
@@ -3587,8 +3651,9 @@
     }
 
     function switchFdc(newFdcId) {
-      if (activeCurriculum && !activeCurriculum.hasFdc) return { newlyPromoted: [], newlyDemoted: [] };
-      const normalizedFdc = normalizeFdc(newFdcId, 3);
+      if (activeCurriculum && !activeCurriculum.hasFdc && !activeCurriculum.fdcs) return { newlyPromoted: [], newlyDemoted: [] };
+      const fdcCount = Array.isArray(state.curriculum?.fdcs) ? state.curriculum.fdcs.length : (state.curriculum?.fdcs ? Object.keys(state.curriculum.fdcs).length : 4);
+    const normalizedFdc = normalizeFdc(newFdcId, fdcCount || 4);
       const oldFdc = engState.currentFdc;
       if (oldFdc === normalizedFdc) return { newlyPromoted: [], newlyDemoted: [] };
       const newlyPromoted = [];
@@ -3736,7 +3801,7 @@
 
     function exportEngineStateToJson() {
       const payload = {
-        app: 'trajetoria_matematica_ufrgs_v1',
+        app: 'trajetoria_matematica_lic_diurno_ufrgs_v1',
         version: '2.0.0',
         exportedAt: new Date().toISOString(),
         course: 'Matemática',

@@ -46,7 +46,7 @@
           <!-- BARRA 1: CRÉDITOS OBRIGATÓRIOS -->
           <div class="tracker-bar-group tracker-group-obrig">
             <div class="tracker-title-row">
-              <span class="tracker-title">Créditos Obrigatórios</span>
+              <span class="tracker-title" id="tracker-obrig-title">Créditos Obrigatórios</span>
               <div class="tracker-right-stats">
                 <span class="tracker-count-text"><span id="stat-obrig-done">0</span> / <span id="stat-obrig-target">246</span> cr</span>
                 <span class="tracker-percentage" id="credits-percent-text">0%</span>
@@ -116,8 +116,8 @@
       <div class="sidebar-block block-cycle">
         <div class="sidebar-label label-cycle">Ciclo Inicial:</div>
         <div class="cycle-inputs-row">
-          <input type="number" id="base-year-input" value="2024" min="2000" max="2050" class="custom-input-year" title="Ano inicial" />
-          <select id="base-period-select" class="custom-select custom-select-period" title="Período inicial">
+          <input type="number" id="base-year-input" aria-label="Ano inicial do ciclo" value="2024" min="2000" max="2050" class="custom-input-year" title="Ano inicial" />
+          <select id="base-period-select" aria-label="Período inicial do ciclo" class="custom-select custom-select-period" title="Período inicial">
             <option value="1">/1</option>
             <option value="2">/2</option>
           </select>
@@ -135,11 +135,11 @@
             <circle cx="11" cy="11" r="8"></circle>
             <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
           </svg>
-          <input type="text" id="course-search" placeholder="Buscar código ou nome..." autocomplete="off" />
+          <input type="text" id="course-search" aria-label="Buscar disciplina por código ou nome" placeholder="Buscar código ou nome..." autocomplete="off" />
           <button id="search-clear" class="btn-clear hidden" title="Limpar busca">&times;</button>
         </div>
 
-        <select id="filter-select" class="custom-select full-width" title="Filtrar matérias">
+        <select id="filter-select" aria-label="Filtrar disciplinas" class="custom-select full-width" title="Filtrar matérias">
           <option value="all">Todas as Disciplinas</option>
           <option value="mandatory">Apenas Obrigatórias</option>
           <option value="elective">Apenas Eletivas</option>
@@ -195,7 +195,7 @@
               <span class="stage-chip-dot dot-stage-10"></span>
               <span class="stage-chip-label">10º</span>
             </button>
-            <button type="button" class="stage-chip" data-stage="elet" title="Destacar disciplinas eletivas (sem etapa fixa)">
+            <button type="button" class="stage-chip" data-stage="elet" title="Destacar disciplinas Eletivas / Sem etapa fixa">
               <span class="stage-chip-dot dot-stage-elet"></span>
               <span class="stage-chip-label">Elet</span>
             </button>
@@ -292,10 +292,10 @@
     </div>
 
     <!-- GUIA DE ATALHOS / LEGENDA DE CORES -->
-    <div class="canvas-legend" id="canvas-legend">
+    <div class="canvas-legend collapsed" id="canvas-legend">
       <div class="legend-header">
         <span>Legenda &amp; Atalhos</span>
-        <button type="button" class="legend-toggle-btn" id="btn-toggle-legend" aria-expanded="true" aria-controls="legend-body" title="Recolher ou expandir legenda">▾</button>
+        <button type="button" class="legend-toggle-btn" id="btn-toggle-legend" aria-expanded="false" aria-controls="legend-body" title="Recolher ou expandir legenda">▾</button>
       </div>
       <div class="legend-body" id="legend-body">
         <div class="legend-items">
@@ -320,7 +320,7 @@
       </div>
       <p class="drawer-subtitle">Disciplinas eletivas, complementares ou ainda não alocadas no organograma.</p>
       <div class="drawer-search">
-        <input type="text" id="drawer-search-input" placeholder="Filtrar no banco..." />
+        <input type="text" id="drawer-search-input" aria-label="Filtrar disciplinas no banco" placeholder="Filtrar no banco..." />
       </div>
     </div>
 

@@ -15,14 +15,29 @@
   const isBrowser = typeof window !== 'undefined' && typeof document !== 'undefined';
 
   // =========================================================================
+  // CONFIGURAÇÃO CANÔNICA DO CURSO
+  // =========================================================================
+  const SHIFT_CONFIG = {
+    default: {
+      key: 'trajetoria_eng_eletrica_ufrgs_v1',
+      suffix: 'ufrgs',
+      label: 'Engenharia Elétrica',
+      defaultMaxStage: 10
+    }
+  };
+  const DEFAULT_SHIFT = 'default';
+  const ACTIVE_SHIFT_KEY = null;
+
+  // =========================================================================
   // ESTADO GLOBAL DA APLICAÇÃO
   // =========================================================================
   const state = {
+    activeShift: DEFAULT_SHIFT,
     curriculum: null,          // Dados brutos do curriculum_data.json
     courses: {},               // Mapa: codigo -> { ...dadosDisciplina }
     allocations: {},           // Mapa: codigo -> { semester: number|null, completed: boolean, hasOverflow: boolean }
     altChoice: {},            // Alternativas mutuamente exclusivas: chave 'A|B' -> codigo obrigatorio escolhido
-    currentFdc: 1,             // FDC ativa padrão (2 = Sistemas Discretos CAD/CAM)
+    currentFdc: 1,             // FDC ativa padrão (1 = Acadêmica Aplicada)
     columnNames: {},           // Mapa: semestre (1..20) -> string customizada (ex: '2024/1')
     searchQuery: '',
     filter: 'all',
@@ -63,12 +78,14 @@
     pathsGroup: document.getElementById('paths-group'),
     
     // Sidebar & Navigation
+    shiftSelect: document.getElementById('shift-select'),
     leftSidebar: document.getElementById('left-sidebar'),
     btnToggleSidebar: document.getElementById('btn-toggle-sidebar'),
     sidebarToggleIcon: document.getElementById('sidebar-toggle-icon'),
 
     // Credits Tracker & Stats (Barras Duplas & Totais)
     creditsTrackerCard: document.getElementById('credits-tracker-card'),
+    trackerObrigTitle: document.getElementById('tracker-obrig-title'),
     statObrigDone: document.getElementById('stat-obrig-done'),
     statObrigTarget: document.getElementById('stat-obrig-target'),
     creditsPercentText: document.getElementById('credits-percent-text'),
@@ -79,6 +96,8 @@
     creditsEleProgressFill: document.getElementById('credits-ele-progress-fill'),
     statCompletedCredits: document.getElementById('stat-completed-credits'),
     statTargetCredits: document.getElementById('stat-target-credits'),
+    creditsCategoryPills: document.querySelector('.credits-category-pills'),
+    pillFdc: document.querySelector('.pill-fdc'),
     statDoneObr: document.getElementById('stat-done-obr'),
     statDoneFdc: document.getElementById('stat-done-fdc'),
     statDoneEle: document.getElementById('stat-done-ele'),
@@ -90,8 +109,9 @@
     // Controls
     courseSearch: document.getElementById('course-search'),
     searchClear: document.getElementById('search-clear'),
-    fdcSelect: null,
-    fdcChipsGroup: null,
+    fdcSelectorSection: document.getElementById('fdc-selector-section'),
+    fdcSelect: document.getElementById('fdc-select'),
+    fdcChipsGroup: document.getElementById('fdc-chips-group'),
     filterSelect: document.getElementById('filter-select'),
     stageChipsGrid: document.getElementById('stage-chips-grid'),
     baseYearInput: document.getElementById('base-year-input'),
@@ -156,10 +176,8 @@
   async function init() {
     setupEventListeners();
     try {
-      await loadCurriculumData();
-      buildDagMaps();
-      loadOrInitializeAllocations();
       renderBoardSkeleton();
+      await loadCurriculumData();
       renderAllCards();
       updateDashboardMetrics();
       scheduleConnectionRedraw();
@@ -173,35 +191,154 @@
   // =========================================================================
   // CARREGAMENTO DOS DADOS CURRICULARES
   // =========================================================================
-  async function loadCurriculumData() {
-    // 1. Resolve fallback pré-carregado via <script src="curriculum_data.js">
-    const localFallback = (typeof window !== 'undefined' && (window.CURRICULUM_DATA_FALLBACK || window.CURRICULUM_DATA)) ||
-                          (typeof CURRICULUM_DATA !== 'undefined' ? CURRICULUM_DATA : null) ||
-                          (typeof globalThis !== 'undefined' && (globalThis.CURRICULUM_DATA_FALLBACK || globalThis.CURRICULUM_DATA));
+  
+  // =========================================================================
+  // GESTÃO DE HABILITAÇÕES / TURNOS & UI DE FDC
+  // =========================================================================
+  function getShiftStorageKey(shift = state.activeShift) {
+    return (SHIFT_CONFIG[shift] || SHIFT_CONFIG[DEFAULT_SHIFT]).key;
+  }
 
-    // Se estiver executando via protocolo file:// (duplo clique local), prioriza o fallback para evitar bloqueio de CORS de fetch
-    const isFileProtocol = typeof window !== 'undefined' && window.location && window.location.protocol === 'file:';
-    if (isFileProtocol && localFallback) {
-      state.curriculum = localFallback;
-      state.courses = state.curriculum.disciplinas || {};
-      return;
+  function updateStageChipsForShift(shift) {
+    if (!isBrowser || typeof document === 'undefined' || typeof document.querySelectorAll !== 'function') return;
+    const maxStage = state.curriculum?.maxStage || SHIFT_CONFIG[shift]?.defaultMaxStage || 10;
+    document.querySelectorAll('.stage-chip[data-stage]').forEach(chip => {
+      const st = parseInt(chip.dataset.stage, 10);
+      if (!isNaN(st)) {
+        chip.style.display = st <= maxStage ? 'inline-flex' : 'none';
+      }
+    });
+    const curSt = parseInt(state.highlightStage, 10);
+    if (!isNaN(curSt) && curSt > maxStage) {
+      state.highlightStage = null;
+      updateStageHighlightChips();
+      applyStageHighlightToCards();
+    }
+  }
+
+  function updateFdcUiForCurriculum(curriculum = state.curriculum) {
+    if (!isBrowser) return;
+    const hasFdc = Boolean(curriculum && (curriculum.hasFdc || (curriculum.fdcs && Object.keys(curriculum.fdcs).length > 0)));
+    if (dom.fdcSelectorSection) dom.fdcSelectorSection.style.display = hasFdc ? 'block' : 'none';
+    if (dom.fdcChipsGroup) dom.fdcChipsGroup.style.display = hasFdc ? 'flex' : 'none';
+    if (dom.pillFdc) dom.pillFdc.style.display = hasFdc ? 'flex' : 'none';
+    if (dom.creditsCategoryPills && dom.creditsCategoryPills.classList) {
+      dom.creditsCategoryPills.classList.toggle('has-fdc', hasFdc);
+    }
+    if (dom.trackerObrigTitle) {
+      dom.trackerObrigTitle.textContent = hasFdc ? 'Obrigatórios + FDC' : 'Créditos Obrigatórios';
+    }
+    if (hasFdc) {
+      if (Array.isArray(curriculum.fdcs) && dom.fdcChipsGroup && typeof dom.fdcChipsGroup.querySelectorAll === 'function') {
+        const fdcById = {};
+        curriculum.fdcs.forEach(f => { fdcById[String(f.id)] = f; });
+        dom.fdcChipsGroup.querySelectorAll('.fdc-chip').forEach(chip => {
+          const f = fdcById[chip.dataset.fdc];
+          if (f) chip.title = `FDC ${f.id}: ${f.nome}`;
+        });
+      }
+      if (dom.fdcSelect) dom.fdcSelect.value = state.currentFdc;
+      if (dom.fdcChipsGroup && typeof dom.fdcChipsGroup.querySelectorAll === 'function') {
+        dom.fdcChipsGroup.querySelectorAll('.fdc-chip').forEach(chip => {
+          chip.classList.toggle('active', chip.dataset.fdc === String(state.currentFdc));
+        });
+      }
+    }
+  }
+
+  function applyCurriculumShift(newShift, savePrevious = true) {
+    if (savePrevious) {
+      saveToLocalStorage(false);
     }
 
-    try {
-      const resp = await fetch('curriculum_data.json');
-      if (!resp.ok) throw new Error(`HTTP ${resp.status}`);
-      state.curriculum = await resp.json();
-    } catch (e) {
-      console.warn('Fetch de curriculum_data.json falhou, utilizando fallback local em memória:', e);
-      if (localFallback) {
-        state.curriculum = localFallback;
-      } else {
-        showToast('Não foi possível carregar curriculum_data.json. Verifique o servidor estático.', 'error');
-        throw new Error('Falha ao carregar dados curriculares: curriculum_data.json inacessível e fallback indisponível.');
+    state.activeShift = SHIFT_CONFIG[newShift] ? newShift : DEFAULT_SHIFT;
+    if (isBrowser && typeof localStorage !== 'undefined' && ACTIVE_SHIFT_KEY) {
+      if (ACTIVE_SHIFT_KEY) localStorage.setItem(ACTIVE_SHIFT_KEY, state.activeShift);
+    }
+
+    const curricula = (typeof window !== 'undefined' && (window.CURRICULUM_DATA || window.CURRICULUM_DATA)) ||
+                      (typeof CURRICULUM_DATA !== 'undefined' ? CURRICULUM_DATA : null) ||
+                      (typeof globalThis !== 'undefined' && (globalThis.CURRICULUM_DATA || globalThis.CURRICULUM_DATA));
+
+    if (curricula && curricula[state.activeShift]) {
+      state.curriculum = curricula[state.activeShift];
+    } else if (curricula && curricula.disciplinas) {
+      state.curriculum = curricula;
+    }
+
+    state.courses = state.curriculum?.disciplinas || {};
+    state.currentFdc = 1;
+
+    if (dom.shiftSelect) {
+      dom.shiftSelect.value = state.activeShift;
+    }
+
+    updateStageChipsForShift(state.activeShift);
+    buildDagMaps();
+    loadOrInitializeAllocations();
+    updateFdcUiForCurriculum(state.curriculum);
+
+    if (isBrowser) {
+      updateDynamicColumnVisibility();
+      revalidateAllCascades();
+      renderAllCards();
+      updateDashboardMetrics();
+      scheduleConnectionRedraw();
+    }
+
+    undoStack.length = 0;
+    redoStack.length = 0;
+    updateHistoryButtons();
+  }
+
+  function switchShift(newShift) {
+    const validShift = SHIFT_CONFIG[newShift] ? newShift : DEFAULT_SHIFT;
+    if (validShift === state.activeShift && state.curriculum) return;
+    applyCurriculumShift(validShift, true);
+    const shiftLabel = SHIFT_CONFIG[state.activeShift].label;
+    if (isBrowser && typeof showToast === 'function') {
+      showToast(`Habilitação alterada para ${shiftLabel}.`, 'info');
+    }
+  }
+
+  async function loadCurriculumData() {
+    if (isBrowser && typeof localStorage !== 'undefined' && ACTIVE_SHIFT_KEY) {
+      const savedShift = localStorage.getItem(ACTIVE_SHIFT_KEY);
+      if (savedShift && SHIFT_CONFIG[savedShift]) {
+        state.activeShift = savedShift;
       }
     }
 
-    state.courses = state.curriculum.disciplinas || {};
+    const localFallback = (typeof window !== 'undefined' && (window.CURRICULUM_DATA || window.CURRICULUM_DATA)) ||
+                          (typeof CURRICULUM_DATA !== 'undefined' ? CURRICULUM_DATA : null) ||
+                          (typeof globalThis !== 'undefined' && (globalThis.CURRICULUM_DATA || globalThis.CURRICULUM_DATA));
+
+    let loadedCurricula = null;
+    const isFileProtocol = typeof window !== 'undefined' && window.location && window.location.protocol === 'file:';
+    if (isFileProtocol && localFallback) {
+      loadedCurricula = localFallback;
+    } else {
+      try {
+        const resp = await fetch('curriculum_data.json');
+        if (!resp.ok) throw new Error(`HTTP ${resp.status}`);
+        loadedCurricula = await resp.json();
+      } catch (e) {
+        console.warn('Fetch de curriculum_data.json falhou, utilizando fallback local em memória:', e);
+        if (localFallback) {
+          loadedCurricula = localFallback;
+        } else {
+          showToast('Não foi possível carregar curriculum_data.json. Verifique o servidor estático.', 'error');
+          throw new Error('Falha ao carregar dados curriculares.');
+        }
+      }
+    }
+
+    if (loadedCurricula && !loadedCurricula.disciplinas && Object.keys(loadedCurricula).length > 0) {
+      if (typeof window !== 'undefined') window.CURRICULUM_DATA = loadedCurricula;
+      if (typeof globalThis !== 'undefined') globalThis.CURRICULUM_DATA = loadedCurricula;
+    }
+
+    applyCurriculumShift(state.activeShift, false);
   }
 
   // =========================================================================
@@ -300,19 +437,46 @@
   // =========================================================================
   // ALOCAÇÃO INICIAL / PERSISTÊNCIA LOCAL
   // =========================================================================
+  function normalizeAllocations(rawAllocations, coursesDict) {
+    const normalized = {};
+    Object.keys(coursesDict || {}).forEach(code => {
+      const entry = rawAllocations && rawAllocations[code];
+      if (entry && typeof entry === 'object' && !Array.isArray(entry)) {
+        const rawSem = entry.semester;
+        const parsedSem = (rawSem === null || rawSem === undefined || rawSem === '') ? null : parseInt(rawSem, 10);
+        const validSem = (parsedSem !== null && !isNaN(parsedSem) && parsedSem >= 1) ? parsedSem : null;
+        normalized[code] = {
+          semester: validSem,
+          completed: Boolean(entry.completed),
+          hasOverflow: Boolean(entry.hasOverflow || (validSem !== null && validSem > 20))
+        };
+        if (entry.previousSemester !== undefined) {
+          normalized[code].previousSemester = entry.previousSemester;
+        }
+      } else {
+        normalized[code] = {
+          semester: null,
+          completed: false,
+          hasOverflow: false
+        };
+      }
+    });
+    return normalized;
+  }
+
   function loadOrInitializeAllocations() {
     if (isBrowser && typeof localStorage !== 'undefined') {
-      const saved = localStorage.getItem('trajetoria_eng_eletrica_ufrgs_v1');
+      const saved = localStorage.getItem(getShiftStorageKey());
       if (saved) {
         try {
           const parsed = JSON.parse(saved);
           if (parsed && parsed.allocations && parsed.fdcSchema === 3) {
-            state.allocations = parsed.allocations;
- state.altChoice = (parsed.altChoice && typeof parsed.altChoice === 'object') ? parsed.altChoice : {};
-            state.currentFdc = normalizeFdc(parsed.currentFdc, parsed.fdcSchema);
+            state.allocations = normalizeAllocations(parsed.allocations, state.courses);
+            state.altChoice = (parsed.altChoice && typeof parsed.altChoice === 'object') ? parsed.altChoice : {};
+            state.currentFdc = state.curriculum?.hasFdc ? normalizeFdc(parsed.currentFdc, parsed.fdcSchema) : 1;
             state.columnNames = parsed.columnNames || {};
             if (dom.fdcSelect) dom.fdcSelect.value = state.currentFdc;
-            if (dom.fdcChipsGroup) {
+            if (dom.fdcChipsGroup && typeof dom.fdcChipsGroup.querySelectorAll === 'function') {
               dom.fdcChipsGroup.querySelectorAll('.fdc-chip').forEach(chip => {
                 chip.classList.toggle('active', chip.dataset.fdc === String(state.currentFdc));
               });
@@ -356,7 +520,7 @@
     });
 
     if (dom.fdcSelect) dom.fdcSelect.value = state.currentFdc;
-    if (dom.fdcChipsGroup) {
+    if (dom.fdcChipsGroup && typeof dom.fdcChipsGroup.querySelectorAll === 'function') {
       dom.fdcChipsGroup.querySelectorAll('.fdc-chip').forEach(chip => {
         chip.classList.toggle('active', chip.dataset.fdc === String(state.currentFdc));
       });
@@ -374,6 +538,8 @@
   function saveToLocalStorage(showFeedback = true) {
     if (!isBrowser || typeof localStorage === 'undefined') return;
     const payload = {
+      course: 'Matemática',
+      shift: state.activeShift,
       allocations: state.allocations,
       currentFdc: state.currentFdc,
       fdcSchema: 3,
@@ -383,7 +549,8 @@
       basePeriod: dom.basePeriodSelect?.value || '1',
       updatedAt: new Date().toISOString()
     };
-    localStorage.setItem('trajetoria_eng_eletrica_ufrgs_v1', JSON.stringify(payload));
+    localStorage.setItem(getShiftStorageKey(), JSON.stringify(payload));
+    if (ACTIVE_SHIFT_KEY) localStorage.setItem(ACTIVE_SHIFT_KEY, state.activeShift);
     if (showFeedback) {
       showToast('Planejamento salvo com sucesso no navegador!', 'success');
     }
@@ -392,7 +559,7 @@
   // =========================================================================
   // CLASSIFICAÇÃO DE CURSOS CONFORME A FDC
   // =========================================================================
-  /** Normaliza o id de FDC para 1..3 (esquema legado v2: 1=Essencial, 2=CAD/CAM, 3=Mecanica, 4=Potencia). */
+  /** Normaliza o id de FDC para 1..3. */
   function normalizeFdc(value, schema) {
     let id = parseInt(value, 10);
     if (isNaN(id)) return 1;
@@ -400,7 +567,12 @@
     return Math.min(3, Math.max(1, id));
   }
 
-  /** Retorna o grupo ordenado de disciplinas mutuamente exclusivas para um código. */
+  /** Normaliza texto para busca insensível a acentos e maiúsculas/minúsculas. */
+  function normalizeSearchText(str) {
+    return String(str || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
+  }
+
+  /** Retorna o grupo ordenado de disciplinas mutuamente exclusivas, ou null. */
   function getAlternativeGroup(code) {
     const c = state.courses[code];
     if (!c) return null;
@@ -435,9 +607,19 @@
     return effective;
   }
 
-  /** Normaliza texto para busca insensível a acentos e maiúsculas/minúsculas. */
-  function normalizeSearchText(str) {
-    return String(str || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
+  /**
+   * Resolve a barreira de créditos mínimos sem empurrar a disciplina para o Semestre 51
+   * quando o total de créditos atualmente no board ainda não atinge o requisito (ex: faltam eletivas).
+   */
+  function resolveMinCreditsSemester(baseSem, minCreds, reqPeriod, calcAccumFn, nextValidFn) {
+    let sem = nextValidFn ? nextValidFn(baseSem, reqPeriod) : baseSem;
+    if (!minCreds || minCreds <= 0) return sem;
+    if (calcAccumFn(sem) >= minCreds) return sem;
+    if (calcAccumFn(51) < minCreds) return sem;
+    while (sem <= 50 && calcAccumFn(sem) < minCreds) {
+      sem = nextValidFn ? nextValidFn(sem + 1, reqPeriod) : (sem + 1);
+    }
+    return sem;
   }
 
   /** Resolve a escolha ativa de um grupo de alternativas exclusivas (retorna 'obrigatoria'/'eletiva' ou null). */
@@ -457,14 +639,30 @@
     if (!c) return 'inexistente';
     const altType = resolveAlternativeType(courseCode, c, state.altChoice);
     if (altType) return altType;
-    const raw = c.tipo || c.tipo_padrao;
-    if (raw === 'Alternativa') return 'eletiva';
-    return raw || (c.etapa_sugerida ? 'obrigatoria' : 'eletiva');
+
+    if ((state.curriculum?.hasFdc || state.curriculum?.fdcs) && c.status_fdc) {
+      const fdcIdStr = String(fdcId || state.currentFdc);
+      if (c.status_fdc[fdcIdStr]) {
+        return c.status_fdc[fdcIdStr].tipo; // 'obrigatoria' ou 'eletiva'
+      }
+    }
+
+    const rawType = c.tipo || c.tipo_padrao;
+    if (rawType === 'Alternativa' || rawType === 'alternativa') return 'eletiva';
+    return rawType || (c.etapa_sugerida ? 'obrigatoria' : 'eletiva');
   }
 
   function getCourseStageInFdc(courseCode, fdcId) {
     const c = state.courses[courseCode];
     if (!c) return null;
+
+    if ((state.curriculum?.hasFdc || state.curriculum?.fdcs) && c.status_fdc) {
+      const fdcIdStr = String(fdcId || state.currentFdc);
+      if (c.status_fdc[fdcIdStr] && c.status_fdc[fdcIdStr].etapa !== undefined) {
+        return c.status_fdc[fdcIdStr].etapa;
+      }
+    }
+
     return c.etapa_sugerida || null;
   }
 
@@ -473,8 +671,8 @@
   }
 
   /**
-   * Promove 'code' a Obrigatória e rebaixa as demais alternativas do grupo a Eletiva (Banco de Eletivas).
-   * Se alguma alternativa já foi cursada, permanece na grade contabilizada como Eletiva.
+   * Promove 'code' a Obrigatoria e rebaixa sua alternativa exclusiva a Eletiva (Banco de Eletivas).
+   * Se a alternativa ja foi cursada, permanece na grade contabilizada como Eletiva.
    */
   function swapAlternative(code, targetSemester = null, triggerNotify = true) {
     const course = state.courses[code];
@@ -502,17 +700,10 @@
 
     const target = targetSemester || inheritedSemester || getCourseStageInFdc(code, state.currentFdc) || course.etapa_sugerida || 5;
     state.altChoice[groupKey] = code;
-    moveCourse(code, target, false);
-    revalidateAllCascades();
-    updateDynamicColumnVisibility();
-    renderAllCards();
-    updateDashboardMetrics();
-    scheduleConnectionRedraw();
-    saveToLocalStorage(false);
-
+    moveCourse(code, target, false, true);
     if (triggerNotify) {
-      const demotedText = demotedCodes.length > 0 ? `${demotedCodes.join(', ')} movida(s) para o Banco.` : 'Demais opções mantidas como Eletiva.';
-      showToast(`${code} agora é Obrigatória. ${demotedText}`, 'info');
+      const demotedText = demotedCodes.length > 0 ? demotedCodes.join(', ') : others.join(', ');
+      showToast(`${code} agora é Obrigatória; ${demotedText} passou a Eletiva.`, 'info');
     }
     return true;
   }
@@ -521,8 +712,13 @@
   // RECONCILIAÇÃO E TRANSIÇÃO REATIVA DE FDCS
   // =========================================================================
   function switchFdc(newFdcId) {
+    if (state.curriculum && !state.curriculum.hasFdc && !state.curriculum.fdcs) return;
+    const fdcCount = Array.isArray(state.curriculum?.fdcs) ? state.curriculum.fdcs.length : (state.curriculum?.fdcs ? Object.keys(state.curriculum.fdcs).length : 4);
+    const normalizedFdc = normalizeFdc(newFdcId, fdcCount || 4);
     const oldFdc = state.currentFdc;
-    if (oldFdc === newFdcId) return;
+    if (oldFdc === normalizedFdc) return;
+
+    pushHistoryState();
 
     const newlyPromoted = [];
     const newlyDemoted = [];
@@ -530,7 +726,7 @@
     Object.keys(state.courses).forEach(code => {
       const course = state.courses[code];
       const oldType = getCourseTypeInFdc(code, oldFdc);
-      const newType = getCourseTypeInFdc(code, newFdcId);
+      const newType = getCourseTypeInFdc(code, normalizedFdc);
       const alloc = state.allocations[code];
       if (!alloc) return;
 
@@ -549,23 +745,23 @@
       } else if (newType === 'obrigatoria' && alloc.semester === null) {
         // Disciplina que estava no banco e se tornou Obrigatória na nova FDC
         // Promove para o grid na etapa padrão curricular
-        const defaultStage = getCourseStageInFdc(code, newFdcId) || course.etapa_sugerida || 8;
+        const defaultStage = getCourseStageInFdc(code, normalizedFdc) || course.etapa_sugerida || 8;
         alloc.semester = defaultStage;
         newlyPromoted.push({ code, targetStage: defaultStage });
       }
     });
 
-    state.currentFdc = newFdcId;
-    if (dom.fdcSelect) dom.fdcSelect.value = newFdcId;
-    if (dom.fdcChipsGroup) {
+    state.currentFdc = normalizedFdc;
+    if (dom.fdcSelect) dom.fdcSelect.value = normalizedFdc;
+    if (dom.fdcChipsGroup && typeof dom.fdcChipsGroup.querySelectorAll === 'function') {
       dom.fdcChipsGroup.querySelectorAll('.fdc-chip').forEach(chip => {
-        chip.classList.toggle('active', chip.dataset.fdc === String(newFdcId));
+        chip.classList.toggle('active', chip.dataset.fdc === String(normalizedFdc));
       });
     }
 
     // Resolve pré-requisitos e restrições de periodicidade para disciplinas promovidas
     newlyPromoted.forEach(item => {
-      moveCourse(item.code, item.targetStage, false);
+      moveCourse(item.code, item.targetStage, false, true);
     });
 
     // Revalidação em cascata completa do grafo
@@ -575,7 +771,7 @@
     scheduleConnectionRedraw();
     saveToLocalStorage(false);
 
-    let msg = `Trilha comutada para FDC ${newFdcId}.`;
+    let msg = `Trilha comutada para FDC ${normalizedFdc}.`;
     if (newlyPromoted.length > 0 || newlyDemoted.length > 0) {
       msg += ` (+${newlyPromoted.length} obrigatória(s) no grid, ${newlyDemoted.length} movida(s) ao banco)`;
     }
@@ -610,6 +806,7 @@
     }
     const altChoiceCopy = state && state.altChoice ? { ...state.altChoice } : {};
     return {
+      shift: state ? state.activeShift : null,
       allocations: allocationsCopy,
       altChoice: altChoiceCopy,
       currentFdc: state ? state.currentFdc : null
@@ -624,6 +821,7 @@
   }
 
   function updateHistoryButtons() {
+    if (!isBrowser || typeof document === 'undefined' || typeof document.getElementById !== 'function') return;
     const btnUndo = document.getElementById('btn-undo');
     const btnRedo = document.getElementById('btn-redo');
     if (btnUndo) btnUndo.disabled = undoStack.length === 0;
@@ -632,13 +830,16 @@
 
   function applyStateSnapshot(snapshot) {
     if (!snapshot || !snapshot.allocations) return;
+    if (snapshot.shift && snapshot.shift !== state.activeShift) return;
     if (snapshot.altChoice) {
       state.altChoice = { ...snapshot.altChoice };
     }
-    if (snapshot.currentFdc !== undefined) {
+    if (snapshot.currentFdc !== undefined && snapshot.currentFdc !== null) {
       state.currentFdc = snapshot.currentFdc;
+      updateFdcUiForCurriculum(state.curriculum);
     }
     for (const [code, saved] of Object.entries(snapshot.allocations)) {
+      if (!state.courses[code]) continue;
       if (state.allocations[code]) {
         state.allocations[code].semester = saved.semester;
         state.allocations[code].completed = saved.completed;
@@ -647,38 +848,51 @@
         state.allocations[code] = { ...saved };
       }
     }
+    updateDynamicColumnVisibility();
+    revalidateAllCascades();
     renderAllCards();
     updateDashboardMetrics();
     scheduleConnectionRedraw();
     saveToLocalStorage(false);
   }
 
-  window.undoAction = function() {
-    if (undoStack.length === 0) return;
-    redoStack.push(captureStateSnapshot());
-    const previousState = undoStack.pop();
-    applyStateSnapshot(previousState);
-    updateHistoryButtons();
-    showToast('Ação desfeita (Ctrl+Z)', 'info');
-  };
+  if (isBrowser && typeof window !== 'undefined') {
+    window.undoAction = function() {
+      if (undoStack.length === 0) return;
+      const previousState = undoStack.pop();
+      if (previousState && previousState.shift && previousState.shift !== state.activeShift) {
+        updateHistoryButtons();
+        return;
+      }
+      redoStack.push(captureStateSnapshot());
+      applyStateSnapshot(previousState);
+      updateHistoryButtons();
+      showToast('Ação desfeita (Ctrl+Z)', 'info');
+    };
 
-  window.redoAction = function() {
-    if (redoStack.length === 0) return;
-    undoStack.push(captureStateSnapshot());
-    const nextState = redoStack.pop();
-    applyStateSnapshot(nextState);
-    updateHistoryButtons();
-    showToast('Ação refeita (Ctrl+Y)', 'info');
-  };
+    window.redoAction = function() {
+      if (redoStack.length === 0) return;
+      const nextState = redoStack.pop();
+      if (nextState && nextState.shift && nextState.shift !== state.activeShift) {
+        updateHistoryButtons();
+        return;
+      }
+      undoStack.push(captureStateSnapshot());
+      applyStateSnapshot(nextState);
+      updateHistoryButtons();
+      showToast('Ação refeita (Ctrl+Y)', 'info');
+    };
+  }
 
-  function moveCourse(courseCode, targetSemester, triggerNotify = true) {
-    pushHistoryState();
+  function moveCourse(courseCode, targetSemester, triggerNotify = true, skipHistory = false) {
+    if (!skipHistory) pushHistoryState();
     if (!state.courses[courseCode]) return;
 
     // Se alvo for nulo, move para o drawer (desaloca)
     if (targetSemester === null || targetSemester === undefined) {
       state.allocations[courseCode].semester = null;
       state.allocations[courseCode].hasOverflow = false;
+      revalidateAllCascades();
       updateDynamicColumnVisibility();
       renderAllCards();
       updateDashboardMetrics();
@@ -692,7 +906,7 @@
     if (isNaN(targetSemester) || targetSemester < 1) targetSemester = 1;
 
     // 1. Validação a montante: Alvo não pode ser <= semestre de nenhum pré-requisito alocado
-    const prereqs = getEffectivePrereqs(courseCode);
+    const prereqs = state.prereqMap[courseCode] || [];
     let maxPrereqSem = 0;
     let limitingPrereq = null;
 
@@ -713,34 +927,20 @@
       prereqAdjusted = true;
     }
 
-    // 2. Validação de barreira de créditos mínimos acumulados
+    // 2 & 3. Validação de periodicidade e barreira de créditos mínimos acumulados
     const minCreds = state.courses[courseCode]?.min_credits || 0;
-    let creditAdjusted = false;
-    if (minCreds > 0) {
-      if (calculateAccumulatedCredits(adjustedSemester) < minCreds) {
-        while (adjustedSemester <= 50 && calculateAccumulatedCredits(adjustedSemester) < minCreds) {
-          adjustedSemester++;
-        }
-        creditAdjusted = true;
-      }
-    }
-
-    // 3. Validação de periodicidade da própria disciplina
     const reqPeriod = state.courses[courseCode].periodicidade;
     const periodAdjustedSem = getNextValidPeriodSemester(adjustedSemester, reqPeriod);
-    let periodicityAdjusted = false;
-    if (periodAdjustedSem !== adjustedSemester) {
-      adjustedSemester = periodAdjustedSem;
-      periodicityAdjusted = true;
-    }
-
-    // Re-checa barreira de créditos caso o avanço de periodicidade tenha ocorrido
-    if (minCreds > 0 && calculateAccumulatedCredits(adjustedSemester) < minCreds) {
-      while (adjustedSemester <= 50 && calculateAccumulatedCredits(adjustedSemester) < minCreds) {
-        adjustedSemester = getNextValidPeriodSemester(adjustedSemester + 1, reqPeriod);
-      }
-      creditAdjusted = true;
-    }
+    let periodicityAdjusted = periodAdjustedSem !== adjustedSemester;
+    const creditResolvedSem = resolveMinCreditsSemester(
+      periodAdjustedSem,
+      minCreds,
+      reqPeriod,
+      calculateAccumulatedCredits,
+      getNextValidPeriodSemester
+    );
+    let creditAdjusted = creditResolvedSem !== periodAdjustedSem;
+    adjustedSemester = creditResolvedSem;
 
     state.allocations[courseCode].semester = adjustedSemester;
     state.allocations[courseCode].hasOverflow = adjustedSemester > 20;
@@ -762,23 +962,16 @@
           if (depAlloc.semester <= currSem) {
             let tentativeSem = currSem + 1;
 
-            // Restrição de créditos na dependente
+            // Restrição de periodicidade e créditos na dependente
             const depMinCreds = state.courses[depCode]?.min_credits || 0;
-            if (depMinCreds > 0) {
-              while (tentativeSem <= 50 && calculateAccumulatedCredits(tentativeSem) < depMinCreds) {
-                tentativeSem++;
-              }
-            }
-
-            // Restrição de periodicidade na dependente
             const depReqPeriod = state.courses[depCode].periodicidade;
-            let finalDepSem = getNextValidPeriodSemester(tentativeSem, depReqPeriod);
-
-            if (depMinCreds > 0 && calculateAccumulatedCredits(finalDepSem) < depMinCreds) {
-              while (finalDepSem <= 50 && calculateAccumulatedCredits(finalDepSem) < depMinCreds) {
-                finalDepSem = getNextValidPeriodSemester(finalDepSem + 1, depReqPeriod);
-              }
-            }
+            const finalDepSem = resolveMinCreditsSemester(
+              tentativeSem,
+              depMinCreds,
+              depReqPeriod,
+              calculateAccumulatedCredits,
+              getNextValidPeriodSemester
+            );
 
             depAlloc.semester = finalDepSem;
             depAlloc.hasOverflow = finalDepSem > 20;
@@ -792,7 +985,8 @@
       });
     }
 
-    // 5. Atualiza UI e emite aviso caso disciplinas tenham sido empurradas
+    // 5. Revalida restrições globais (ex.: barreiras min_credits não dependentes) e atualiza UI
+    revalidateAllCascades();
     updateDynamicColumnVisibility();
     renderAllCards();
     updateDashboardMetrics();
@@ -838,7 +1032,7 @@
         if (!alloc || alloc.semester === null) return;
 
         // 1. Pré-requisitos
-        const prereqs = getEffectivePrereqs(code);
+        const prereqs = state.prereqMap[code] || [];
         let minSem = 1;
         prereqs.forEach(p => {
           const pAlloc = state.allocations[p];
@@ -851,23 +1045,16 @@
 
         let targetSem = Math.max(alloc.semester, minSem);
 
-        // 2. Barreira de Créditos Mínimos
+        // 2 & 3. Barreira de Créditos Mínimos e Periodicidade
         const minCreds = state.courses[code]?.min_credits || 0;
-        if (minCreds > 0) {
-          while (targetSem <= 50 && calculateAccumulatedCredits(targetSem) < minCreds) {
-            targetSem++;
-          }
-        }
-
-        // 3. Periodicidade
         const reqPeriod = state.courses[code].periodicidade;
-        let validSem = getNextValidPeriodSemester(targetSem, reqPeriod);
-
-        if (minCreds > 0 && calculateAccumulatedCredits(validSem) < minCreds) {
-          while (validSem <= 50 && calculateAccumulatedCredits(validSem) < minCreds) {
-            validSem = getNextValidPeriodSemester(validSem + 1, reqPeriod);
-          }
-        }
+        const validSem = resolveMinCreditsSemester(
+          targetSem,
+          minCreds,
+          reqPeriod,
+          calculateAccumulatedCredits,
+          getNextValidPeriodSemester
+        );
 
         if (validSem !== alloc.semester) {
           alloc.semester = validSem;
@@ -931,7 +1118,7 @@
 
       if (alloc.semester !== null && !alloc.completed) {
         // Pré-requisitos
-        const prereqs = getEffectivePrereqs(code);
+        const prereqs = state.prereqMap[code] || [];
         prereqs.forEach(pCode => {
           const pAlloc = state.allocations[pCode];
           if (pAlloc && pAlloc.semester !== null && !pAlloc.completed) {
@@ -1227,7 +1414,7 @@
     dom.grid.querySelectorAll('.cards-container').forEach(container => {
       container.innerHTML = '<div class="cards-placeholder">Solte disciplinas aqui</div>';
     });
-    dom.drawerCardsList.innerHTML = '';
+    if (dom.drawerCardsList) dom.drawerCardsList.innerHTML = '';
 
     let drawerCount = 0;
     const maxSem = Math.max(20, state.visibleColumnsCount || 20);
@@ -1254,7 +1441,7 @@
         }
       } else {
         // No drawer (não alocada ou eletiva livre)
-        dom.drawerCardsList.appendChild(cardEl);
+        if (dom.drawerCardsList) dom.drawerCardsList.appendChild(cardEl);
         drawerCount++;
       }
     });
@@ -1271,7 +1458,7 @@
       if (cntBadge) cntBadge.textContent = `${cnt} d`;
     });
 
-    dom.drawerCount.textContent = drawerCount;
+    if (dom.drawerCount) dom.drawerCount.textContent = drawerCount;
     applySearchAndFilter();
     applyStageHighlightToCards();
   }
@@ -1283,9 +1470,7 @@
     const card = document.createElement('div');
     card.className = 'course-card';
     card.dataset.code = code;
-    card.tabIndex = 0;
-    card.setAttribute('role', 'button');
-    card.setAttribute('aria-label', `${code} — ${course.nome} (${course.creditos} créditos)`);
+    card.draggable = true;
 
     const tipoAtual = getCourseTypeInCurrentFdc(code);
     const isCompleted = alloc.completed;
@@ -1306,7 +1491,7 @@
       card.classList.add('card-type-eletiva');
       badgeClass = 'badge-ele';
       badgeText = 'Eletiva';
-    } else if (course.fdc_especifica) {
+    } else if (state.curriculum?.hasFdc && course.fdc_especifica) {
       card.classList.add('card-type-fdc', `fdc-${course.fdc_especifica}`);
       badgeClass = `badge-fdc badge-fdc-${course.fdc_especifica}`;
       badgeText = `FDC ${course.fdc_especifica}`;
@@ -1316,7 +1501,7 @@
 
     // Badge do Semestre Original (Etapa 1 a 10) com as 10 Cores Pastel
     let origStageBadgeHtml = '';
-    const origStage = course.etapa_sugerida;
+    const origStage = state.curriculum?.hasFdc ? getCourseStageInFdc(code, state.currentFdc) : course.etapa_sugerida;
     if (typeof origStage === 'number' && origStage >= 1 && origStage <= 10) {
       card.dataset.origStage = String(origStage);
       origStageBadgeHtml = `<span class="badge-orig-stage stage-${origStage}" title="Semestre original da grade oficial: ${origStage}º Semestre">${origStage}º Sem</span>`;
@@ -1325,7 +1510,7 @@
       origStageBadgeHtml = `<span class="badge-orig-stage stage-elet" title="Disciplina Eletiva / Sem etapa fixa">Eletiva</span>`;
     }
 
-    // Badge de periodicidade estilo CEECA (1º Sem / 2º Sem)
+    // Badge de periodicidade (1º Sem / 2º Sem)
     let periodBadgeHtml = '';
     const periodicidade = course.periodicidade;
     if (periodicidade === '1') {
@@ -1363,21 +1548,8 @@
       ? `<button type="button" class="card-swap-alt" title="Alternar com ${nextAltCode} — ${nextAltCourse.nome} (exclusão mútua)">⇄ Alternar (${nextAltCode})</button>`
       : '';
 
-    let quickAllocHtml = '';
-    if (alloc.semester === null) {
-      const maxCols = Math.max(10, state.visibleColumnsCount || 10);
-      const defaultTarget = course.etapa_sugerida && course.etapa_sugerida >= 1 ? course.etapa_sugerida : 1;
-      const opts = Array.from({ length: maxCols }, (_, idx) => {
-        const s = idx + 1;
-        return `<option value="${s}" ${s === defaultTarget ? 'selected' : ''}>${getColumnTitle(s)}</option>`;
-      }).join('');
-      quickAllocHtml = `
-        <div class="card-quick-alloc">
-          <select class="quick-alloc-select" aria-label="Selecionar semestre para alocar ${code}">${opts}</select>
-          <button type="button" class="quick-alloc-btn" title="Alocar ${code} no semestre escolhido">+ Alocar</button>
-        </div>
-      `;
-    }
+    card.setAttribute('role', 'button');
+    card.setAttribute('tabindex', '0');
 
     card.innerHTML = `
       <div class="card-header">
@@ -1404,7 +1576,6 @@
         </div>
       </div>
       ${altSwapHtml}
-      ${quickAllocHtml}
     `;
 
     const btnSwapAlt = card.querySelector('.card-swap-alt');
@@ -1414,23 +1585,6 @@
         swapAlternative(nextAltCode);
       });
       btnSwapAlt.addEventListener('mousedown', (e) => e.stopPropagation());
-    }
-
-    const quickAllocBox = card.querySelector('.card-quick-alloc');
-    if (quickAllocBox) {
-      const sel = quickAllocBox.querySelector('.quick-alloc-select');
-      const btn = quickAllocBox.querySelector('.quick-alloc-btn');
-      quickAllocBox.addEventListener('click', (e) => e.stopPropagation());
-      quickAllocBox.addEventListener('mousedown', (e) => e.stopPropagation());
-      if (btn && sel) {
-        btn.addEventListener('click', (e) => {
-          e.stopPropagation();
-          const targetSem = parseInt(sel.value, 10);
-          if (!isNaN(targetSem)) {
-            moveCourse(code, targetSem, true);
-          }
-        });
-      }
     }
 
     // Eventos de Drag & Drop
@@ -1481,15 +1635,6 @@
       openCourseModal(code);
     });
 
-    card.addEventListener('keydown', (e) => {
-      if ((e.key === 'Enter' || e.key === ' ') && e.target === card) {
-        e.preventDefault();
-        state.selectedCourse = code;
-        highlightConnectedNodes(code);
-        openCourseModal(code);
-      }
-    });
-
     return card;
   }
 
@@ -1528,13 +1673,16 @@
 
       const code = e.dataTransfer.getData('text/plain') || state.draggedCourseCode;
       if (code) {
-        const grp = getAlternativeGroup(code);
+        const dropped = state.courses[code];
         const inBank = state.allocations[code] && state.allocations[code].semester === null;
-        if (grp && semester !== null && inBank) {
-          const sameSemOther = grp.find(m => m !== code && state.allocations[m]?.semester === semester && !state.allocations[m]?.completed);
-          if (sameSemOther) {
+        if (dropped && dropped.alternativeOf && semester !== null && inBank) {
+          const altCode = dropped.alternativeOf;
+          const altAlloc = state.allocations[altCode];
+          // Se soltou exatamente no mesmo semestre da alternativa não concluída, substitui
+          if (altAlloc && altAlloc.semester === semester && !altAlloc.completed) {
             swapAlternative(code, semester, true);
           } else {
+            // Caso contrário, aloca no semestre selecionado mantendo ambas no board (uma obrigatória e outra eletiva)
             moveCourse(code, semester, true);
           }
         } else {
@@ -1581,7 +1729,7 @@
   }
 
   function scheduleConnectionRedraw() {
-    if (!isBrowser) return;
+    if (!isBrowser || typeof requestAnimationFrame === 'undefined') return;
     if (state.rafPending) return;
     state.rafPending = true;
     requestAnimationFrame(() => {
@@ -1591,7 +1739,7 @@
   }
 
   function drawAllConnections() {
-    if (!isBrowser) return;
+    if (!isBrowser || !dom.pathsGroup || !dom.canvas) return;
     dom.pathsGroup.innerHTML = '';
     const boardRect = dom.canvas.getBoundingClientRect();
     const currentScale = state.scale;
@@ -1608,7 +1756,7 @@
       const destCard = dom.canvas.querySelector(`.course-card[data-code="${destCode}"]`);
       if (!destCard) return;
 
-      const prereqs = getEffectivePrereqs(destCode);
+      const prereqs = state.prereqMap[destCode] || [];
       prereqs.forEach(srcCode => {
         const srcAlloc = state.allocations[srcCode];
         if (!srcAlloc || srcAlloc.semester === null) return;
@@ -1655,7 +1803,7 @@
     const queue = [startCode];
     while (queue.length > 0) {
       const code = queue.shift();
-      const prereqs = getEffectivePrereqs(code);
+      const prereqs = state.prereqMap[code] || [];
       prereqs.forEach(p => {
         if (!ancestors.has(p)) {
           ancestors.add(p);
@@ -1686,7 +1834,7 @@
     const upstream = getUpstreamAncestors(targetCode);
     const downstream = getDownstreamDescendants(targetCode);
 
-    dom.grid.querySelectorAll('.course-card').forEach(card => {
+    document.querySelectorAll('.course-card').forEach(card => {
       const code = card.dataset.code;
       card.classList.remove('highlight-upstream', 'highlight-downstream', 'dimmed', 'selected-card');
 
@@ -1706,11 +1854,9 @@
 
   function clearHighlights() {
     state.selectedCourse = null;
-    if (dom.grid) {
-      dom.grid.querySelectorAll('.course-card').forEach(card => {
-        card.classList.remove('highlight-upstream', 'highlight-downstream', 'dimmed', 'selected-card');
-      });
-    }
+    document.querySelectorAll('.course-card').forEach(card => {
+      card.classList.remove('highlight-upstream', 'highlight-downstream', 'dimmed', 'selected-card');
+    });
     scheduleConnectionRedraw();
   }
 
@@ -1743,38 +1889,9 @@
   }
 
   function fitBoardToView() {
-    if (!dom.viewport || !dom.grid) return;
-    const vw = dom.viewport.clientWidth;
-    const vh = dom.viewport.clientHeight;
-    const visibleCols = Array.from(dom.grid.querySelectorAll('.semester-column')).filter(c => c.style.display !== 'none');
-    if (visibleCols.length === 0) {
-      state.panX = 24;
-      state.panY = 20;
-      state.scale = 1.0;
-      dom.btnZoomReset.textContent = '100%';
-      applyCanvasTransform();
-      return;
-    }
-
-    let maxRight = 0;
-    let maxBottom = 0;
-    visibleCols.forEach(col => {
-      const r = col.offsetLeft + col.offsetWidth;
-      const b = col.offsetTop + col.offsetHeight;
-      if (r > maxRight) maxRight = r;
-      if (b > maxBottom) maxBottom = b;
-    });
-
-    const contentW = Math.max(maxRight, 300);
-    const contentH = Math.max(maxBottom, 300);
-    const pad = 32;
-    const scaleX = (vw - pad * 2) / contentW;
-    const scaleY = (vh - pad * 2) / contentH;
-    const targetScale = Math.min(Math.max(Math.min(scaleX, scaleY), 0.15), 1.0);
-
-    state.scale = targetScale;
-    state.panX = Math.max(16, Math.round((vw - contentW * targetScale) / 2));
-    state.panY = 18;
+    state.panX = 30;
+    state.panY = 20;
+    state.scale = 0.85;
     dom.btnZoomReset.textContent = `${Math.round(state.scale * 100)}%`;
     applyCanvasTransform();
   }
@@ -1821,18 +1938,20 @@
         doneTotal += cr;
         if (tipo === 'eletiva') {
           doneEle += cr;
+        } else if (state.curriculum?.hasFdc && course.fdc_especifica) {
+          doneFdc += cr;
         } else {
           doneObr += cr;
         }
       }
     });
 
-    const metaObrig = state.curriculum?.estatisticas_nominais?.creditos_obrigatorios || 210;
-    const metaEle = state.curriculum?.estatisticas_nominais?.creditos_eletivos || 20;
+    const metaObrig = state.curriculum?.estatisticas_nominais?.creditos_obrigatorios ?? state.curriculum?.totalMandatoryCredits ?? 204;
+    const metaEle = state.curriculum?.estatisticas_nominais?.creditos_eletivos ?? state.curriculum?.totalElectiveCredits ?? 8;
     const totalTarget = metaObrig + metaEle;
 
     // Barra 1: Obrigatórios + FDC
-    const doneObrigCombined = doneObr;
+    const doneObrigCombined = doneObr + doneFdc;
     const pctObrig = metaObrig > 0 ? Math.min(100, Math.round((doneObrigCombined / metaObrig) * 100)) : 0;
 
     // Barra 2: Créditos Eletivos
@@ -1855,7 +1974,7 @@
     if (dom.statCompletedCredits) dom.statCompletedCredits.textContent = doneTotal;
     if (dom.statTargetCredits) dom.statTargetCredits.textContent = totalTarget;
     if (dom.statDoneObr) dom.statDoneObr.textContent = `${doneObr} cr`;
-    // statDoneFdc removed for Mecanica
+    if (dom.statDoneFdc) dom.statDoneFdc.textContent = `${doneFdc} cr`;
     if (dom.statDoneEle) dom.statDoneEle.textContent = `${doneEle} cr`;
 
     // Métricas da grade planejada
@@ -1981,9 +2100,10 @@
     cards.forEach(card => {
       const code = card.dataset.code;
       const course = state.courses[code];
+      const origStage = state.curriculum?.hasFdc ? getCourseStageInFdc(code, state.currentFdc) : course?.etapa_sugerida;
       let cardStage = 'elet';
-      if (course && typeof course.etapa_sugerida === 'number' && course.etapa_sugerida >= 1 && course.etapa_sugerida <= 10) {
-        cardStage = String(course.etapa_sugerida);
+      if (typeof origStage === 'number' && origStage >= 1 && origStage <= 10) {
+        cardStage = String(origStage);
       }
       if (cardStage === activeKey) {
         card.classList.add('stage-highlighted');
@@ -2003,12 +2123,14 @@
     const alloc = state.allocations[code];
     if (!course) return;
 
+    const origStage = state.curriculum?.hasFdc ? getCourseStageInFdc(code, state.currentFdc) : course.etapa_sugerida;
+
     dom.modalCode.textContent = code;
     dom.modalName.textContent = course.nome;
     dom.modalCredits.textContent = `${course.creditos} cr`;
     dom.modalCh.textContent = `${course.carga_horaria}h`;
-    dom.modalChe.textContent = `${course.horas_extensao || course.carga_horaria_extensao || 0}h`;
-    dom.modalEtapa.textContent = course.etapa_sugerida ? `${course.etapa_sugerida}ª Etapa` : 'Sem Etapa Sugerida';
+    dom.modalChe.textContent = `${course.carga_horaria_extensao ?? course.horas_extensao ?? 0}h`;
+    dom.modalEtapa.textContent = origStage ? `${origStage}ª Etapa` : 'Sem Etapa Sugerida';
     dom.modalCurrentSem.textContent = alloc?.semester ? getColumnTitle(alloc.semester) : 'No Banco de Eletivas';
     
     const pText = course.periodicidade === '1' ? '1º Semestre' : (course.periodicidade === '2' ? '2º Semestre' : 'Ambos os Semestres (1º e 2º)');
@@ -2021,7 +2143,7 @@
       <span class="badge ${tipo === 'obrigatoria' ? 'badge-obr' : 'badge-ele'}">
         ${tipo === 'obrigatoria' ? 'Obrigatória' : 'Eletiva'}
       </span>
-      ${course.fdc_especifica && tipo === 'obrigatoria' ? `<span class="badge badge-fdc badge-fdc-${course.fdc_especifica}">FDC ${course.fdc_especifica}</span>` : ''}
+      ${state.curriculum?.hasFdc && course.fdc_especifica && tipo === 'obrigatoria' ? `<span class="badge badge-fdc badge-fdc-${course.fdc_especifica}">FDC ${course.fdc_especifica}</span>` : ''}
       ${course.periodicidade && course.periodicidade !== 'ambos' ? `<span class="badge badge-period badge-p${course.periodicidade}">Oferta: ${course.periodicidade}º Sem</span>` : ''}
       ${course.min_credits > 0 ? `<span class="badge badge-warning" style="background:#f59e0b;color:#0f172a;font-weight:600;">Mín. ${course.min_credits} cr acumulados</span>` : ''}
       ${alloc?.completed ? `<span class="badge badge-compl">Cursada</span>` : ''}
@@ -2029,7 +2151,7 @@
 
     // Pré-requisitos chips
     dom.modalPrereqs.innerHTML = '';
-    const prereqs = getEffectivePrereqs(code);
+    const prereqs = state.prereqMap[code] || [];
     if (prereqs.length === 0) {
       dom.modalPrereqs.innerHTML = '<span class="text-muted" style="font-size:11px">Nenhum pré-requisito necessário.</span>';
     } else {
@@ -2071,34 +2193,6 @@
       toggleCourseCompletion(code);
       openCourseModal(code);
     };
-
-    const modalAllocateBox = document.getElementById('modal-allocate-box');
-    const modalAllocateSelect = document.getElementById('modal-allocate-select');
-    const modalBtnAllocate = document.getElementById('modal-btn-allocate');
-    const isUnallocated = !alloc || alloc.semester === null;
-
-    if (isUnallocated) {
-      dom.modalBtnUnallocate.classList.add('hidden');
-      dom.modalBtnLocate.classList.add('hidden');
-      if (modalAllocateBox && modalAllocateSelect && modalBtnAllocate) {
-        const maxCols = Math.max(10, state.visibleColumnsCount || 10);
-        const defSem = course.etapa_sugerida && course.etapa_sugerida >= 1 ? course.etapa_sugerida : 1;
-        modalAllocateSelect.innerHTML = Array.from({ length: maxCols }, (_, i) => {
-          const s = i + 1;
-          return `<option value="${s}" ${s === defSem ? 'selected' : ''}>${getColumnTitle(s)}</option>`;
-        }).join('');
-        modalAllocateBox.classList.remove('hidden');
-        modalBtnAllocate.onclick = () => {
-          const sem = parseInt(modalAllocateSelect.value, 10) || 1;
-          moveCourse(code, sem, true);
-          dom.modalOverlay.classList.add('hidden');
-        };
-      }
-    } else {
-      dom.modalBtnUnallocate.classList.remove('hidden');
-      dom.modalBtnLocate.classList.remove('hidden');
-      if (modalAllocateBox) modalAllocateBox.classList.add('hidden');
-    }
 
     dom.modalBtnUnallocate.onclick = () => {
       moveCourse(code, null, true);
@@ -2149,9 +2243,7 @@
    * do clique do usuário (user activation) antes de processos pesados de renderização.
    */
   async function pickSaveTarget(suggestedName, description, mimeType, extension) {
-    const canUsePicker = typeof window !== 'undefined' && 'showSaveFilePicker' in window && !navigator.webdriver;
-    if (canUsePicker) {
-      const startedAt = performance.now();
+    if (typeof window !== 'undefined' && 'showSaveFilePicker' in window) {
       try {
         const handle = await window.showSaveFilePicker({
           suggestedName,
@@ -2162,23 +2254,36 @@
         });
         return { handle, fileName: suggestedName };
       } catch (err) {
-        const elapsed = performance.now() - startedAt;
-        if (err && err.name === 'AbortError' && elapsed > 120) {
+        if (err.name === 'AbortError') {
           return null; // Usuário cancelou a escolha do arquivo
         }
-        console.warn('showSaveFilePicker indisponível/cancelado automaticamente, usando download direto:', err);
+        console.warn('showSaveFilePicker prévio falhou, usando prompt/fallback:', err);
       }
     }
 
-    return { handle: null, fileName: suggestedName };
+    // Fallback compatível via prompt
+    let fileName = suggestedName;
+    if (typeof window !== 'undefined' && typeof window.prompt === 'function') {
+      const userInput = window.prompt('Digite o nome do arquivo para salvar:', suggestedName);
+      if (userInput === null) {
+        return null;
+      }
+      const trimmed = userInput.trim();
+      if (trimmed) {
+        fileName = trimmed.toLowerCase().endsWith(extension.toLowerCase()) ? trimmed : `${trimmed}${extension}`;
+      }
+    }
+
+    return { handle: null, fileName };
   }
 
   /**
    * Salva um arquivo permitindo ao usuário escolher a pasta e o nome via File System Access API
-   * com fallback transparente para download via âncora DOM.
+   * com fallback transparente para window.prompt e download via âncora DOM.
+   * Se prePickedTarget for fornecido, grava diretamente no handle/arquivo já selecionado.
    */
   async function saveFileWithDialog(blob, suggestedName, description, mimeType, extension, prePickedTarget = null) {
-    // 1. Se recebemos um destino pré-selecionado
+    // 1. Se recebemos um destino pré-selecionado (para evitar bloqueio de user activation)
     if (prePickedTarget) {
       if (prePickedTarget.handle) {
         try {
@@ -2203,10 +2308,8 @@
       }
     }
 
-    // 2. Fluxo direto
-    const canUsePicker = typeof window !== 'undefined' && 'showSaveFilePicker' in window && !navigator.webdriver;
-    if (canUsePicker) {
-      const startedAt = performance.now();
+    // 2. Fluxo direto tradicional (ex.: exportStateToJson ou chamadas diretas)
+    if (typeof window !== 'undefined' && 'showSaveFilePicker' in window) {
       try {
         const handle = await window.showSaveFilePicker({
           suggestedName,
@@ -2220,19 +2323,33 @@
         await writable.close();
         return true;
       } catch (err) {
-        const elapsed = performance.now() - startedAt;
-        if (err && err.name === 'AbortError' && elapsed > 120) {
+        if (err.name === 'AbortError') {
+          // Usuário cancelou a janela de escolha de pasta/arquivo
           return false;
         }
-        console.warn('showSaveFilePicker indisponível/cancelado automaticamente, usando download direto:', err);
+        console.warn('showSaveFilePicker falhou, tentando fallback:', err);
       }
     }
 
-    if (typeof document !== 'undefined') {
+    // Fallback compatível via prompt
+    let fileName = suggestedName;
+    if (typeof window !== 'undefined' && typeof window.prompt === 'function') {
+      const userInput = window.prompt('Digite o nome do arquivo para salvar:', suggestedName);
+      if (userInput === null) {
+        // Usuário cancelou o prompt
+        return false;
+      }
+      const trimmed = userInput.trim();
+      if (trimmed) {
+        fileName = trimmed.toLowerCase().endsWith(extension.toLowerCase()) ? trimmed : `${trimmed}${extension}`;
+      }
+    }
+
+    if (typeof document !== 'undefined' && typeof document.createElement === 'function' && typeof URL !== 'undefined' && typeof URL.createObjectURL === 'function') {
       const url = URL.createObjectURL(blob);
       const a = document.createElement('a');
       a.href = url;
-      a.download = suggestedName;
+      a.download = fileName;
       document.body.appendChild(a);
       a.click();
       document.body.removeChild(a);
@@ -2248,6 +2365,8 @@
       app: 'trajetoria_eng_eletrica_ufrgs_v1',
       version: '2.0.0',
       exportedAt: new Date().toISOString(),
+      course: 'Matemática',
+      shift: state.activeShift,
       currentFdc: state.currentFdc,
       fdcSchema: 3,
       altChoice: state.altChoice,
@@ -2264,6 +2383,7 @@
 
     const blob = new Blob([jsonStr], { type: 'application/json' });
     const dateStr = new Date().toISOString().slice(0, 10);
+    const shiftSuffix = (SHIFT_CONFIG[state.activeShift] || SHIFT_CONFIG[DEFAULT_SHIFT]).suffix;
     const suggestedName = `grade_eletrica_ufrgs_${dateStr}.json`;
     saveFileWithDialog(blob, suggestedName, 'Arquivo JSON de Planejamento Curricular', 'application/json', '.json')
       .then(saved => {
@@ -2282,24 +2402,28 @@
   function importStateFromJson(fileOrJson) {
     if (!fileOrJson) return;
 
-    if (typeof fileOrJson === 'string' || (typeof fileOrJson === 'object' && !fileOrJson.name && fileOrJson.allocations)) {
+    const isFileOrBlob = (typeof File !== 'undefined' && fileOrJson instanceof File) ||
+                         (typeof Blob !== 'undefined' && fileOrJson instanceof Blob);
+
+    if (!isFileOrBlob) {
       const parsed = typeof fileOrJson === 'string' ? JSON.parse(fileOrJson) : fileOrJson;
-      if (!parsed || !parsed.allocations || typeof parsed.allocations !== 'object') {
+      if (!parsed || typeof parsed !== 'object' || Array.isArray(parsed) ||
+          !parsed.allocations || typeof parsed.allocations !== 'object' || Array.isArray(parsed.allocations)) {
         throw new Error('Arquivo JSON inválido: campo "allocations" não encontrado.');
       }
 
-      state.allocations = parsed.allocations;
- state.altChoice = (parsed.altChoice && typeof parsed.altChoice === 'object') ? parsed.altChoice : {};
-      if (parsed.currentFdc) {
-        state.currentFdc = normalizeFdc(parsed.currentFdc, parsed.fdcSchema);
-        if (dom.fdcSelect) dom.fdcSelect.value = state.currentFdc;
-        if (dom.fdcChipsGroup) {
-          dom.fdcChipsGroup.querySelectorAll('.fdc-chip').forEach(chip => {
-            chip.classList.toggle('active', chip.dataset.fdc === String(state.currentFdc));
-          });
-        }
+      if (parsed.shift && SHIFT_CONFIG[parsed.shift] && parsed.shift !== state.activeShift) {
+        applyCurriculumShift(parsed.shift, false);
       }
-      if (parsed.columnNames && typeof parsed.columnNames === 'object') {
+      state.allocations = normalizeAllocations(parsed.allocations, state.courses);
+      state.altChoice = (parsed.altChoice && typeof parsed.altChoice === 'object' && !Array.isArray(parsed.altChoice)) ? parsed.altChoice : {};
+      if (parsed.currentFdc && state.curriculum?.hasFdc) {
+        state.currentFdc = normalizeFdc(parsed.currentFdc, parsed.fdcSchema);
+      } else if (!state.curriculum?.hasFdc) {
+        state.currentFdc = 1;
+      }
+      updateFdcUiForCurriculum(state.curriculum);
+      if (parsed.columnNames && typeof parsed.columnNames === 'object' && !Array.isArray(parsed.columnNames)) {
         state.columnNames = parsed.columnNames;
       }
       if (parsed.baseYear && dom.baseYearInput) dom.baseYearInput.value = parsed.baseYear;
@@ -2324,22 +2448,23 @@
     reader.onload = (e) => {
       try {
         const parsed = JSON.parse(e.target.result);
-        if (!parsed || !parsed.allocations || typeof parsed.allocations !== 'object') {
+        if (!parsed || typeof parsed !== 'object' || Array.isArray(parsed) ||
+            !parsed.allocations || typeof parsed.allocations !== 'object' || Array.isArray(parsed.allocations)) {
           throw new Error('Arquivo JSON inválido: campo "allocations" não encontrado.');
         }
 
-        state.allocations = parsed.allocations;
- state.altChoice = (parsed.altChoice && typeof parsed.altChoice === 'object') ? parsed.altChoice : {};
-        if (parsed.currentFdc) {
-          state.currentFdc = normalizeFdc(parsed.currentFdc, parsed.fdcSchema);
-          if (dom.fdcSelect) dom.fdcSelect.value = state.currentFdc;
-          if (dom.fdcChipsGroup) {
-            dom.fdcChipsGroup.querySelectorAll('.fdc-chip').forEach(chip => {
-              chip.classList.toggle('active', chip.dataset.fdc === String(state.currentFdc));
-            });
-          }
+        if (parsed.shift && SHIFT_CONFIG[parsed.shift] && parsed.shift !== state.activeShift) {
+          applyCurriculumShift(parsed.shift, false);
         }
-        if (parsed.columnNames && typeof parsed.columnNames === 'object') {
+        state.allocations = normalizeAllocations(parsed.allocations, state.courses);
+        state.altChoice = (parsed.altChoice && typeof parsed.altChoice === 'object' && !Array.isArray(parsed.altChoice)) ? parsed.altChoice : {};
+        if (parsed.currentFdc && state.curriculum?.hasFdc) {
+          state.currentFdc = normalizeFdc(parsed.currentFdc, parsed.fdcSchema);
+        } else if (!state.curriculum?.hasFdc) {
+          state.currentFdc = 1;
+        }
+        updateFdcUiForCurriculum(state.curriculum);
+        if (parsed.columnNames && typeof parsed.columnNames === 'object' && !Array.isArray(parsed.columnNames)) {
           state.columnNames = parsed.columnNames;
         }
         if (parsed.baseYear && dom.baseYearInput) dom.baseYearInput.value = parsed.baseYear;
@@ -2365,9 +2490,6 @@
   // EXPORTAÇÃO VISUAL EM ALTA RESOLUÇÃO (PNG E PDF)
   // =========================================================================
 
-  /**
-   * Garante que as bibliotecas de exportação visual estejam carregadas via CDN caso não presentes
-   */
   /**
    * Garante que a biblioteca jsPDF esteja carregada via CDN caso não presente
    */
@@ -2831,11 +2953,11 @@
             tipoLabel = 'Eletiva';
             tipoBg = 'rgba(148, 163, 184, 0.15)';
             tipoFg = '#94a3b8';
-          } else if (course.fdc_especifica) {
+          } else if (state.curriculum?.hasFdc && course.fdc_especifica) {
             tipoLabel = `FDC ${course.fdc_especifica}`;
-            if (course.fdc_especifica === 1) { tipoBg = 'rgba(56, 189, 248, 0.15)'; tipoFg = '#38bdf8'; }
-            else if (course.fdc_especifica === 2) { tipoBg = 'rgba(52, 211, 153, 0.15)'; tipoFg = '#34d399'; }
-            else { tipoBg = 'rgba(245, 158, 11, 0.15)'; tipoFg = '#f59e0b'; }
+            if (course.fdc_especifica === 1) { tipoBg = 'rgba(217, 119, 6, 0.15)'; tipoFg = '#d97706'; }
+            else if (course.fdc_especifica === 2) { tipoBg = 'rgba(16, 185, 129, 0.15)'; tipoFg = '#10b981'; }
+            else { tipoBg = 'rgba(139, 92, 246, 0.15)'; tipoFg = '#8b5cf6'; }
           }
 
           const botY = ky + kh - 22;
@@ -2908,6 +3030,7 @@
    */
   async function exportToPng() {
     const dateStr = new Date().toISOString().slice(0, 10);
+    const shiftSuffix = (SHIFT_CONFIG[state.activeShift] || SHIFT_CONFIG[DEFAULT_SHIFT]).suffix;
     const suggestedName = `grade_eletrica_ufrgs_${dateStr}.png`;
 
     // 1. Abre seletor de arquivo no momento exato do clique para manter user activation válido
@@ -2935,6 +3058,7 @@
    */
   async function exportToPdf() {
     const dateStr = new Date().toISOString().slice(0, 10);
+    const shiftSuffix = (SHIFT_CONFIG[state.activeShift] || SHIFT_CONFIG[DEFAULT_SHIFT]).suffix;
     const suggestedName = `grade_eletrica_ufrgs_${dateStr}.pdf`;
 
     // 1. Abre seletor de arquivo no momento exato do clique para manter user activation válido
@@ -2980,10 +3104,7 @@
   // TOAST NOTIFICATIONS
   // =========================================================================
   function showToast(message, type = 'info') {
-    if (!isBrowser || !dom.toastContainer) return;
-    while (dom.toastContainer.children.length >= 3) {
-      dom.toastContainer.firstElementChild.remove();
-    }
+    if (!isBrowser || typeof document === 'undefined' || typeof document.createElement !== 'function' || !dom.toastContainer) return;
     const toast = document.createElement('div');
     toast.className = `toast toast-${type}`;
     toast.textContent = message;
@@ -3019,7 +3140,12 @@
       }
     });
 
-    // 0. Toggle Left Sidebar (Recolher / Expandir Menu Lateral)
+        // 0. Toggle Left Sidebar (Recolher / Expandir Menu Lateral)
+    if (dom.shiftSelect) {
+      dom.shiftSelect.addEventListener('change', (e) => {
+        switchShift(e.target.value);
+      });
+    }
     if (dom.btnToggleSidebar) {
       dom.btnToggleSidebar.addEventListener('click', () => {
         state.sidebarCollapsed = !state.sidebarCollapsed;
@@ -3041,13 +3167,11 @@
       });
     }
 
-    // 1. Busca (com debounce para evitar thrashing de DOM)
-    let searchDebounceTimer = null;
+    // 1. Busca
     dom.courseSearch.addEventListener('input', (e) => {
       state.searchQuery = e.target.value;
       dom.searchClear.classList.toggle('hidden', !state.searchQuery);
-      clearTimeout(searchDebounceTimer);
-      searchDebounceTimer = setTimeout(() => applySearchAndFilter(), 100);
+      applySearchAndFilter();
     });
 
     dom.searchClear.addEventListener('click', () => {
@@ -3107,11 +3231,7 @@
         updateDynamicColumnVisibility();
         renderAllCards();
         updateDashboardMetrics();
-        state.panX = 24;
-        state.panY = 20;
-        state.scale = 1.0;
-        if (dom.btnZoomReset) dom.btnZoomReset.textContent = '100%';
-        applyCanvasTransform();
+        scheduleConnectionRedraw();
         saveToLocalStorage(false);
         showToast('Grade restaurada para o padrão oficial.', 'info');
       }
@@ -3141,13 +3261,6 @@
     dom.btnToggleDrawer.addEventListener('click', () => {
       state.drawerOpen = !state.drawerOpen;
       dom.drawer.classList.toggle('open', state.drawerOpen);
-      if (state.drawerOpen && window.innerWidth < 1150 && !state.sidebarCollapsed) {
-        state.sidebarCollapsed = true;
-        if (dom.leftSidebar) dom.leftSidebar.classList.add('collapsed');
-        if (dom.sidebarToggleIcon) dom.sidebarToggleIcon.textContent = '▶';
-        if (dom.btnToggleSidebar) dom.btnToggleSidebar.title = 'Expandir Menu Lateral';
-        scheduleConnectionRedraw();
-      }
     });
 
     dom.btnCloseDrawer.addEventListener('click', () => {
@@ -3160,19 +3273,15 @@
       dom.drawerCardsList.querySelectorAll('.course-card').forEach(card => {
         const code = card.dataset.code;
         const c = state.courses[code];
-        const match = !q || normalizeSearchText(code).includes(q) || (c && normalizeSearchText(c.nome).includes(q));
+        const match = normalizeSearchText(code).includes(q) || (c && normalizeSearchText(c.nome).includes(q));
         card.style.display = match ? '' : 'none';
       });
     });
 
-    // 6.1 Legenda recolhível
+    // 6.1 Legenda recolhível (inicia recolhida por padrão para não sobrepor colunas)
     const legendEl = document.getElementById('canvas-legend');
     const btnToggleLegend = document.getElementById('btn-toggle-legend');
     if (legendEl && btnToggleLegend) {
-      if (window.innerWidth < 1200) {
-        legendEl.classList.add('collapsed');
-        btnToggleLegend.setAttribute('aria-expanded', 'false');
-      }
       btnToggleLegend.addEventListener('click', () => {
         const isCollapsed = legendEl.classList.toggle('collapsed');
         btnToggleLegend.setAttribute('aria-expanded', String(!isCollapsed));
@@ -3195,10 +3304,6 @@
       if (e.key === 'Escape') {
         clearHighlights();
         dom.modalOverlay.classList.add('hidden');
-        if (state.drawerOpen) {
-          state.drawerOpen = false;
-          dom.drawer.classList.remove('open');
-        }
       }
     });
 
@@ -3211,22 +3316,10 @@
       }
     });
 
-    state.didPan = false;
-    state.suppressNextClick = false;
-
-    dom.viewport.addEventListener('click', (e) => {
-      if (state.suppressNextClick) {
-        state.suppressNextClick = false;
-        e.stopPropagation();
-        e.preventDefault();
-      }
-    }, true);
-
     dom.viewport.addEventListener('mousedown', (e) => {
       if (e.button === 1 || (state.isSpacePressed && e.button === 0)) {
         e.preventDefault();
         state.isPanning = true;
-        state.didPan = false;
         state.startMouseX = e.clientX;
         state.startMouseY = e.clientY;
         state.startPanX = state.panX;
@@ -3241,9 +3334,6 @@
       if (!state.isPanning) return;
       const dx = e.clientX - state.startMouseX;
       const dy = e.clientY - state.startMouseY;
-      if (!state.didPan && Math.hypot(dx, dy) > 4) {
-        state.didPan = true;
-      }
       state.panX = state.startPanX + dx;
       state.panY = state.startPanY + dy;
       applyCanvasTransform();
@@ -3252,11 +3342,6 @@
     window.addEventListener('mouseup', () => {
       if (state.isPanning) {
         state.isPanning = false;
-        if (state.didPan) {
-          state.suppressNextClick = true;
-          setTimeout(() => { state.suppressNextClick = false; }, 0);
-        }
-        state.didPan = false;
         dom.viewport.classList.remove('is-panning-active');
         if (!state.isSpacePressed) {
           dom.viewport.classList.remove('is-panning');
@@ -3281,10 +3366,13 @@
   // FACTORY ISOLADA PARA MOTORES DAG & TESTES HEADLESS
   // =========================================================================
   function createEngine(curriculumData, initialFdc = 1) {
-    const activeCurriculum = curriculumData || state.curriculum ||
-      (typeof window !== 'undefined' && (window.CURRICULUM_DATA_FALLBACK || window.CURRICULUM_DATA)) ||
-      (typeof CURRICULUM_DATA !== 'undefined' ? CURRICULUM_DATA : null) ||
-      (typeof globalThis !== 'undefined' && (globalThis.CURRICULUM_DATA_FALLBACK || globalThis.CURRICULUM_DATA));
+    let activeCurriculum = curriculumData || state.curriculum;
+    if (!activeCurriculum) {
+      const allC = (typeof window !== 'undefined' && (window.CURRICULUM_DATA || window.CURRICULUM_DATA)) ||
+                   (typeof CURRICULUM_DATA !== 'undefined' ? CURRICULUM_DATA : null) ||
+                   (typeof globalThis !== 'undefined' && (globalThis.CURRICULUM_DATA || globalThis.CURRICULUM_DATA));
+      activeCurriculum = (allC && allC.lic_diurno) ? allC.lic_diurno : allC;
+    }
 
     const engState = {
       curriculum: activeCurriculum,
@@ -3350,16 +3438,24 @@
       if (!c) return 'inexistente';
       const altType = resolveAlternativeType(code, c, engState.altChoice);
       if (altType) return altType;
-      const fdcStr = String(fdcId || engState.currentFdc);
-      if (c.status_fdc && c.status_fdc[fdcStr]) return c.status_fdc[fdcStr].tipo;
-      return c.tipo_padrao || 'obrigatoria';
+      if (activeCurriculum?.hasFdc && c.status_fdc) {
+        const fdcStr = String(fdcId || engState.currentFdc);
+        if (c.status_fdc[fdcStr]) return c.status_fdc[fdcStr].tipo;
+      }
+      const rawType = c.tipo || c.tipo_padrao;
+    if (rawType === 'Alternativa' || rawType === 'alternativa') return 'eletiva';
+    return rawType || (c.etapa_sugerida ? 'obrigatoria' : 'eletiva');
     }
 
     function getCourseStage(code, fdcId) {
       const c = engState.courses[code];
       if (!c) return null;
-      const fdcStr = String(fdcId || engState.currentFdc);
-      if (c.status_fdc && c.status_fdc[fdcStr] && c.status_fdc[fdcStr].etapa) return c.status_fdc[fdcStr].etapa;
+      if (activeCurriculum?.hasFdc && c.status_fdc) {
+        const fdcStr = String(fdcId || engState.currentFdc);
+        if (c.status_fdc[fdcStr] && c.status_fdc[fdcStr].etapa !== undefined) {
+          return c.status_fdc[fdcStr].etapa;
+        }
+      }
       return c.etapa_sugerida || null;
     }
 
@@ -3404,6 +3500,7 @@
       if (targetSemester === null || targetSemester === undefined) {
         engState.allocations[courseCode].semester = null;
         engState.allocations[courseCode].hasOverflow = false;
+        revalidateCascades();
         return { cascaded: [], adjusted: null };
       }
       targetSemester = parseInt(targetSemester, 10);
@@ -3483,6 +3580,7 @@
           }
         });
       }
+      revalidateCascades();
       return { cascaded, adjusted, periodicityAdjusted, prereqAdjusted, creditAdjusted };
     }
 
@@ -3506,19 +3604,8 @@
 
           let target = Math.max(alloc.semester, minSem);
           const minCreds = engState.courses[code]?.min_credits || 0;
-          if (minCreds > 0) {
-            while (target <= 50 && calculateAccumCredits(target) < minCreds) {
-              target++;
-            }
-          }
-
           const req = engState.courses[code].periodicidade;
-          let valid = getNextValid(target, req);
-          if (minCreds > 0 && calculateAccumCredits(valid) < minCreds) {
-            while (valid <= 50 && calculateAccumCredits(valid) < minCreds) {
-              valid = getNextValid(valid + 1, req);
-            }
-          }
+          const valid = resolveMinCreditsSemester(target, minCreds, req, calculateAccumCredits, getNextValid);
 
           if (valid !== alloc.semester) {
             alloc.semester = valid;
@@ -3546,15 +3633,18 @@
     }
 
     function switchFdc(newFdcId) {
+      if (activeCurriculum && !activeCurriculum.hasFdc && !activeCurriculum.fdcs) return { newlyPromoted: [], newlyDemoted: [] };
+      const fdcCount = Array.isArray(state.curriculum?.fdcs) ? state.curriculum.fdcs.length : (state.curriculum?.fdcs ? Object.keys(state.curriculum.fdcs).length : 4);
+    const normalizedFdc = normalizeFdc(newFdcId, fdcCount || 4);
       const oldFdc = engState.currentFdc;
-      if (oldFdc === newFdcId) return { newlyPromoted: [], newlyDemoted: [] };
+      if (oldFdc === normalizedFdc) return { newlyPromoted: [], newlyDemoted: [] };
       const newlyPromoted = [];
       const newlyDemoted = [];
 
       Object.keys(engState.courses).forEach(code => {
         const course = engState.courses[code];
         const oldType = getCourseType(code, oldFdc);
-        const newType = getCourseType(code, newFdcId);
+        const newType = getCourseType(code, normalizedFdc);
         const alloc = engState.allocations[code];
         if (!alloc) return;
 
@@ -3569,13 +3659,13 @@
             newlyDemoted.push(code);
           }
         } else if (newType === 'obrigatoria' && alloc.semester === null) {
-          const defStage = getCourseStage(code, newFdcId) || course.etapa_sugerida || 8;
+          const defStage = getCourseStage(code, normalizedFdc) || course.etapa_sugerida || 8;
           alloc.semester = defStage;
           newlyPromoted.push({ code, targetStage: defStage });
         }
       });
 
-      engState.currentFdc = newFdcId;
+      engState.currentFdc = normalizedFdc;
       newlyPromoted.forEach(item => {
         move(item.code, item.targetStage);
       });
@@ -3696,6 +3786,8 @@
         app: 'trajetoria_eng_eletrica_ufrgs_v1',
         version: '2.0.0',
         exportedAt: new Date().toISOString(),
+        course: 'Matemática',
+        shift: activeCurriculum?.shift || 'lic_diurno',
         currentFdc: engState.currentFdc,
         fdcSchema: 3,
         altChoice: JSON.parse(JSON.stringify(engState.altChoice)),
@@ -3707,15 +3799,16 @@
 
     function importEngineStateFromJson(fileOrJson) {
       const parsed = typeof fileOrJson === 'string' ? JSON.parse(fileOrJson) : fileOrJson;
-      if (!parsed || !parsed.allocations || typeof parsed.allocations !== 'object') {
+      if (!parsed || typeof parsed !== 'object' || Array.isArray(parsed) ||
+          !parsed.allocations || typeof parsed.allocations !== 'object' || Array.isArray(parsed.allocations)) {
         throw new Error('Arquivo JSON inválido: campo "allocations" não encontrado.');
       }
-      engState.allocations = JSON.parse(JSON.stringify(parsed.allocations));
-      engState.altChoice = (parsed.altChoice && typeof parsed.altChoice === 'object') ? JSON.parse(JSON.stringify(parsed.altChoice)) : {};
+      engState.allocations = normalizeAllocations(parsed.allocations, engState.courses);
+      engState.altChoice = (parsed.altChoice && typeof parsed.altChoice === 'object' && !Array.isArray(parsed.altChoice)) ? JSON.parse(JSON.stringify(parsed.altChoice)) : {};
       if (parsed.currentFdc) {
         engState.currentFdc = normalizeFdc(parsed.currentFdc, parsed.fdcSchema);
       }
-      if (parsed.columnNames && typeof parsed.columnNames === 'object') {
+      if (parsed.columnNames && typeof parsed.columnNames === 'object' && !Array.isArray(parsed.columnNames)) {
         engState.columnNames = JSON.parse(JSON.stringify(parsed.columnNames));
       }
       revalidateCascades();
@@ -3778,21 +3871,21 @@
             plannedTotal += cr;
             allocatedCount++;
             if (tipo === 'eletiva') plannedEle += cr;
-            else if (course.fdc_especifica) plannedFdc += cr;
+            else if (activeCurriculum?.hasFdc && course.fdc_especifica) plannedFdc += cr;
             else plannedObr += cr;
           }
 
           if (alloc.completed) {
             doneTotal += cr;
             if (tipo === 'eletiva') doneEle += cr;
-            else if (course.fdc_especifica) doneFdc += cr;
+            else if (activeCurriculum?.hasFdc && course.fdc_especifica) doneFdc += cr;
             else doneObr += cr;
           }
         });
 
-        const totalTarget = activeCurriculum?.estatisticas_nominais?.creditos_obrigatorios
-          ? activeCurriculum.estatisticas_nominais.creditos_obrigatorios + (activeCurriculum.estatisticas_nominais.creditos_eletivos || 20)
-          : 230;
+        const metaObrig = activeCurriculum?.estatisticas_nominais?.creditos_obrigatorios ?? activeCurriculum?.totalMandatoryCredits ?? 204;
+        const metaEle = activeCurriculum?.estatisticas_nominais?.creditos_eletivos ?? activeCurriculum?.totalElectiveCredits ?? 8;
+        const totalTarget = metaObrig + metaEle;
 
         return {
           done: { total: doneTotal, obr: doneObr, fdc: doneFdc, ele: doneEle },
@@ -3807,12 +3900,18 @@
 
   // Inicia a aplicação após carregar o DOM (apenas no navegador)
   if (isBrowser) {
-    window.AcademicTrajectoryEngine = createEngine;
-    window.addEventListener('DOMContentLoaded', init);
+    if (typeof window !== 'undefined') {
+      window.AcademicTrajectoryEngine = createEngine;
+      if (typeof window.addEventListener === 'function') {
+        window.addEventListener('DOMContentLoaded', init);
+      }
+    }
   }
 
   return {
     isBrowser,
+    SHIFT_CONFIG,
+    ACTIVE_SHIFT_KEY,
     state,
     dom,
     init,
@@ -3822,6 +3921,11 @@
     getColumnPeriod,
     getNextValidPeriodSemester,
     resetToDefaultCurriculum,
+    switchShift,
+    applyCurriculumShift,
+    getShiftStorageKey,
+    updateStageChipsForShift,
+    updateFdcUiForCurriculum,
     getCourseTypeInFdc,
     getCourseStageInFdc,
     getCourseTypeInCurrentFdc,
