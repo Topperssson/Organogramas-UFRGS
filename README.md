@@ -9,9 +9,11 @@
 [![Validation](https://img.shields.io/badge/tests-100%25%20passed%20(86%20cursos)-brightgreen.svg)](#-suíte-de-testes-automatizados)
 [![Zero-Server](https://img.shields.io/badge/zero--server-file%3A%2F%2F%20ready-purple.svg)](#-como-executar)
 
+> ⚠️ **Aviso:** Este é um projeto **independente e de código aberto** feito para apoiar estudantes da UFRGS no planejamento da sua trajetória acadêmica, sem vínculo institucional com a universidade. Os dados foram extraídos do catálogo curricular público 2026/1, mas sempre confirme pré-requisitos, equivalências e oferta semestral diretamente no **Portal do Aluno da UFRGS** e junto à sua **COMGRAD**.
+
 ---
 
-## 🏛️ Cursos Contemplados (`dist/`)
+## 🏛️ Cursos Contemplados (`dist/` — 86 Graduações)
 
 Cada curso possui um pacote de distribuição 100% independente e *standalone* em `dist/<curso>/`, contendo **estritamente 6 arquivos de produção**:
 
@@ -130,46 +132,14 @@ Start-Process ".\dist\ciencias-economicas\organograma.html"
 *(O script `curriculum_data.js` provê fallback automático de carregamento de dados na ausência de permissão para `fetch()` local).*
 
 ### Opção 2: Servidor HTTP Local (Opcional)
-Caso prefira executar através de um servidor local:
-```powershell
+Caso prefira executar através de um servidor local (Windows, macOS ou Linux):
+```bash
 python -m http.server 8000
 ```
-Em seguida, acesse no navegador:
-- [http://localhost:8000/dist/engenharia-controle-automacao/](http://localhost:8000/dist/engenharia-controle-automacao/)
-- [http://localhost:8000/dist/engenharia-mecanica/](http://localhost:8000/dist/engenharia-mecanica/)
-- [http://localhost:8000/dist/engenharia-producao/](http://localhost:8000/dist/engenharia-producao/)
-- [http://localhost:8000/dist/ciencias-economicas/](http://localhost:8000/dist/ciencias-economicas/)
-- [http://localhost:8000/dist/engenharia-eletrica/](http://localhost:8000/dist/engenharia-eletrica/)
-- [http://localhost:8000/dist/engenharia-computacao/](http://localhost:8000/dist/engenharia-computacao/)
-- [http://localhost:8000/dist/ciencia-computacao/](http://localhost:8000/dist/ciencia-computacao/)
-- [http://localhost:8000/dist/engenharia-civil/](http://localhost:8000/dist/engenharia-civil/)
-- [http://localhost:8000/dist/engenharia-quimica/](http://localhost:8000/dist/engenharia-quimica/)
-- [http://localhost:8000/dist/engenharia-materiais/](http://localhost:8000/dist/engenharia-materiais/)
-- [http://localhost:8000/dist/engenharia-ambiental/](http://localhost:8000/dist/engenharia-ambiental/)
-- [http://localhost:8000/dist/engenharia-metalurgica/](http://localhost:8000/dist/engenharia-metalurgica/)
-- [http://localhost:8000/dist/engenharia-minas/](http://localhost:8000/dist/engenharia-minas/)
-- [http://localhost:8000/dist/engenharia-fisica/](http://localhost:8000/dist/engenharia-fisica/)
-- [http://localhost:8000/dist/engenharia-cartografica-agrimensura/](http://localhost:8000/dist/engenharia-cartografica-agrimensura/)
-- [http://localhost:8000/dist/engenharia-alimentos/](http://localhost:8000/dist/engenharia-alimentos/)
-- [http://localhost:8000/dist/engenharia-energia/](http://localhost:8000/dist/engenharia-energia/)
-- [http://localhost:8000/dist/engenharia-gestao-energia/](http://localhost:8000/dist/engenharia-gestao-energia/)
-- [http://localhost:8000/dist/engenharia-servicos/](http://localhost:8000/dist/engenharia-servicos/)
-- [http://localhost:8000/dist/engenharia-hidrica/](http://localhost:8000/dist/engenharia-hidrica/)
-- [http://localhost:8000/dist/matematica/](http://localhost:8000/dist/matematica/)
-- [http://localhost:8000/dist/ciencia-tecnologia-litoral-norte/](http://localhost:8000/dist/ciencia-tecnologia-litoral-norte/)
-- [http://localhost:8000/dist/estatistica/](http://localhost:8000/dist/estatistica/)
-- [http://localhost:8000/dist/fisica-bacharelado/](http://localhost:8000/dist/fisica-bacharelado/)
-- [http://localhost:8000/dist/fisica-licenciatura/](http://localhost:8000/dist/fisica-licenciatura/)
-- [http://localhost:8000/dist/geologia/](http://localhost:8000/dist/geologia/)
-- [http://localhost:8000/dist/quimica/](http://localhost:8000/dist/quimica/)
-- [http://localhost:8000/dist/computacao-robotica-educativa/](http://localhost:8000/dist/computacao-robotica-educativa/)
-- [http://localhost:8000/dist/arquitetura-urbanismo/](http://localhost:8000/dist/arquitetura-urbanismo/)
-- [http://localhost:8000/dist/artes-visuais/](http://localhost:8000/dist/artes-visuais/)
-- [http://localhost:8000/dist/danca/](http://localhost:8000/dist/danca/)
-- [http://localhost:8000/dist/design-produto/](http://localhost:8000/dist/design-produto/)
-- [http://localhost:8000/dist/design-visual/](http://localhost:8000/dist/design-visual/)
-- [http://localhost:8000/dist/musica/](http://localhost:8000/dist/musica/)
-- [http://localhost:8000/dist/teatro/](http://localhost:8000/dist/teatro/)
+Em seguida, abra no navegador `http://localhost:8000/dist/<pasta-do-curso>/organograma.html`, por exemplo:
+- `http://localhost:8000/dist/engenharia-controle-automacao/organograma.html`
+- `http://localhost:8000/dist/medicina/organograma.html`
+- `http://localhost:8000/dist/letras/organograma.html`
 
 ---
 
@@ -196,23 +166,7 @@ Em seguida, acesse no navegador:
 - **Proteção de Overflow 20+:** Cadeias longas recebem alerta visual `⚠️ Semestre 20+` sem travamento ou corrupção do grafo.
 
 ### 4. Isolamento Estrito de Persistência (`localStorage`)
-Cada curso opera em um namespace isolado no `localStorage` do navegador para evitar que o planejamento de um curso interfira no outro:
-- `trajetoria_eca_ufrgs` *(Engenharia de Controle e Automação)*
-- `trajetoria_eng_mecanica_ufrgs_v1` *(Engenharia Mecânica)*
-- `trajetoria_eng_producao_ufrgs_v1` *(Engenharia de Produção)*
-- `trajetoria_economia_diurno_ufrgs_v1`, `trajetoria_economia_noturno_ufrgs_v1`, `trajetoria_economia_active_shift` *(Ciências Econômicas)*
-- `trajetoria_eng_eletrica_ufrgs_v1` *(Engenharia Elétrica)*
-- `trajetoria_eng_computacao_ufrgs_v1` *(Engenharia de Computação)*
-- `trajetoria_ciencia_computacao_ufrgs_v1` *(Ciência da Computação)*
-- `trajetoria_eng_civil_ufrgs_v1` *(Engenharia Civil)*
-- `trajetoria_eng_quimica_ufrgs_v1` *(Engenharia Química)*
-- `trajetoria_eng_materiais_ufrgs_v1` *(Engenharia de Materiais)*
-- `trajetoria_eng_ambiental_ufrgs_v1` *(Engenharia Ambiental)*
-- `trajetoria_eng_metalurgica_ufrgs_v1` *(Engenharia Metalúrgica)*
-- `trajetoria_eng_minas_ufrgs_v1` *(Engenharia de Minas)*
-- `trajetoria_eng_fisica_ufrgs_v1` *(Engenharia Física)*
-- `trajetoria_eng_cartografica_ufrgs_v1` *(Engenharia Cartográfica e de Agrimensura)*
-- `trajetoria_matematica_lic_diurno_ufrgs_v1`, `trajetoria_matematica_lic_noturno_ufrgs_v1`, `trajetoria_matematica_bach_pura_ufrgs_v1`, `trajetoria_matematica_bach_aplicada_ufrgs_v1`, `trajetoria_matematica_active_shift` *(Matemática)*
+Cada um dos **86 cursos** (e cada turno/habilitação nos simuladores multi-trilha) opera em um namespace exclusivo no `localStorage` (`trajetoria_<curso>_ufrgs_v1` e chaves de turno ativo), garantindo zero interferência entre planejamentos de diferentes graduações. O registro completo de chaves e prefixos de exportação está documentado em [`GEMINI.md`](GEMINI.md) e validado automaticamente por [`dev_tests/validate_all_projects.js`](dev_tests/validate_all_projects.js).
 
 ### 5. Exportação e Portabilidade
 - **Exportação PNG em Alta Definição (Escala 2x):** Captura integral do canvas e conexões SVG.
@@ -231,61 +185,17 @@ node dev_tests/validate_all_projects.js
 ```
 *Executa validação sintática JS (`node --check`), integridade referencial dos DAGs, aciclicidade topológica, unicidade de chaves `localStorage`, ausência de contaminação cruzada e presença exata de 6/6 arquivos de produção em cada pacote `dist/`.*
 
-### 2. Validações Específicas por Curso
+### 2. Validações por Lote e por Curso
 ```powershell
-# Engenharia Mecânica
+# Validações headless (createEngine) dos lotes de graduação
+node dev_tests/validate_batch4_courses.js
+node dev_tests/validate_batch5_courses.js
+node dev_tests/validate_batch6_courses.js
+
+# Exemplos de validação dedicada por curso
 node dev_tests/validate_mecanica.js
-
-# Engenharia Elétrica
-node dev_tests/validate_eletrica.js
-
-# Engenharia de Computação
-node dev_tests/validate_computacao.js
-
-# Ciências Econômicas
 node dev_tests/validate_economia.js
-
-# Ciência da Computação
-node dev_tests/validate_ciencia_computacao.js
-
-# Engenharia Civil
-node dev_tests/validate_civil.js
-
-# Engenharia Química
-node dev_tests/validate_quimica.js
-
-# Engenharia de Materiais
-node dev_tests/validate_materiais.js
-
-# Engenharia Ambiental
-node dev_tests/validate_ambiental.js
-
-# Engenharia Metalúrgica
-node dev_tests/validate_metalurgica.js
-
-# Engenharia de Minas
-node dev_tests/validate_minas.js
-
-# Engenharia Física
-node dev_tests/validate_fisica.js
-
-# Engenharia Cartográfica e de Agrimensura
-node dev_tests/validate_cartografica.js
-
-# Matemática
 node dev_tests/validate_matematica.js
-```
-
-### 3. Validação de Componentes de UI e Recursos
-```powershell
-# Integração CEECA (ECA)
-node dev_tests/test_ceeca_integration.js
-
-# Barra Lateral e Exportação
-node dev_tests/validate_step4_sidebar_export.js
-
-# Barras Duplas de Crédito e Refinamentos
-node dev_tests/validate_step5_refinements.js
 ```
 
 ---
@@ -294,108 +204,42 @@ node dev_tests/validate_step5_refinements.js
 
 ```text
 organogramas-ufrgs/
-├── .agents/                                   # Skills e guias agênticos especializados
+├── .agents/                                   # Skills e especificações técnicas
 │   └── skills/
 │       └── academic-curriculum-planner/      # Skill com especificações de scraping e DAG solver
-├── dist/                                      # Pacotes Standalone de Produção (file:// — 6 arquivos cada)
-│   ├── ciencia-computacao/                   # 144 disciplinas (204 cr, 9 etapas)
-│   │   ├── app.js
-│   │   ├── curriculum_data.js
-│   │   ├── curriculum_data.json
-│   │   ├── organograma.html
-│   │   ├── README.md
-│   │   └── styles.css
-│   ├── ciencias-economicas/                  # 166 disciplinas (Diurno e Noturno)
-│   │   ├── app.js
-│   │   ├── curriculum_data.js
-│   │   ├── curriculum_data.json
-│   │   ├── organograma.html
-│   │   ├── README.md
-│   │   └── styles.css
-│   ├── engenharia-ambiental/                 # 148 disciplinas (279 cr)
-│   │   └── (app.js, curriculum_data.{js,json}, organograma.html, README.md, styles.css)
-│   ├── engenharia-cartografica-agrimensura/  # 105 disciplinas (240 cr, 11 etapas)
-│   │   └── (app.js, curriculum_data.{js,json}, organograma.html, README.md, styles.css)
-│   ├── engenharia-civil/                     # 161 disciplinas (291 cr)
-│   │   └── (app.js, curriculum_data.{js,json}, organograma.html, README.md, styles.css)
-│   ├── engenharia-computacao/                # 122 disciplinas (148 cr)
-│   │   ├── app.js
-│   │   ├── curriculum_data.js
-│   │   ├── curriculum_data.json
-│   │   ├── organograma.html
-│   │   ├── README.md
-│   │   └── styles.css
-│   ├── engenharia-controle-automacao/        # 83 disciplinas (222 cr, 4 FDCs)
-│   │   ├── app.js
-│   │   ├── curriculum_data.js
-│   │   ├── curriculum_data.json
-│   │   ├── organograma.html
-│   │   ├── README.md
-│   │   └── styles.css
-│   ├── engenharia-eletrica/                  # 128 disciplinas (246 cr)
-│   │   ├── app.js
-│   │   ├── curriculum_data.js
-│   │   ├── curriculum_data.json
-│   │   ├── organograma.html
-│   │   ├── README.md
-│   │   └── styles.css
-│   ├── engenharia-fisica/                    # 81 disciplinas (238 cr)
-│   │   └── (app.js, curriculum_data.{js,json}, organograma.html, README.md, styles.css)
-│   ├── engenharia-materiais/                 # 126 disciplinas (262 cr)
-│   │   └── (app.js, curriculum_data.{js,json}, organograma.html, README.md, styles.css)
-│   ├── engenharia-mecanica/                  # 80 disciplinas (223 cr)
-│   │   ├── app.js
-│   │   ├── curriculum_data.js
-│   │   ├── curriculum_data.json
-│   │   ├── organograma.html
-│   │   ├── README.md
-│   │   └── styles.css
-│   ├── engenharia-metalurgica/               # 104 disciplinas (260 cr)
-│   │   └── (app.js, curriculum_data.{js,json}, organograma.html, README.md, styles.css)
-│   ├── engenharia-minas/                     # 96 disciplinas (281 cr)
-│   │   └── (app.js, curriculum_data.{js,json}, organograma.html, README.md, styles.css)
-│   ├── engenharia-producao/                  # 65 disciplinas (210 cr)
-│   │   ├── app.js
-│   │   ├── curriculum_data.js
-│   │   ├── curriculum_data.json
-│   │   ├── organograma.html
-│   │   ├── README.md
-│   │   └── styles.css
-│   ├── engenharia-quimica/                   # 171 disciplinas (239 cr)
-│   │   └── (app.js, curriculum_data.{js,json}, organograma.html, README.md, styles.css)
-│   └── matematica/                           # 191 únicas (4 habilitações/turnos + 3 FDCs)
-│       └── (app.js, curriculum_data.{js,json}, organograma.html, README.md, styles.css)
-├── dev_tests/                                 # Suítes de validação, geradores e parsers curriculares
-│   ├── validate_all_projects.js              # Auditoria completa dos 16 simuladores
-│   ├── validate_ambiental.js
-│   ├── validate_cartografica.js
-│   ├── validate_ciencia_computacao.js
-│   ├── validate_civil.js
-│   ├── validate_computacao.js
-│   ├── validate_economia.js
-│   ├── validate_eletrica.js
-│   ├── validate_fisica.js
-│   ├── validate_matematica.js
-│   ├── validate_materiais.js
-│   ├── validate_mecanica.js
-│   ├── validate_metalurgica.js
-│   ├── validate_minas.js
-│   ├── validate_quimica.js
-│   ├── test_ceeca_integration.js
-│   ├── generate_all_new_simulators.py
-│   ├── generate_batch2_curricula.py
-│   ├── generate_mecanica_curriculum.py
-├── docs/                                      # Governança de backup e documentação de cursos
-│   ├── backup_gdrive.ps1                      # Script de backup aditivo para Google Drive
-│   ├── rclone_filters.txt                     # Filtros de inclusão/exclusão de arquivos
-│   └── checklist-cursos.md                    # Roadmap de homologação dos cursos UFRGS
-├── planos-curriculares-salvos/                # Exemplos e backups de planos salvos (.json)
-├── .gitignore                                 # Exclusões padronizadas
-├── GEMINI.md                                  # Contrato de governança agêntica e regras de domínio
+├── dist/                                      # 86 Pacotes Standalone de Produção (file:// — 6 arquivos cada)
+│   ├── <curso>/
+│   │   ├── app.js                            # Motor DAG, drag-and-drop, localStorage e exportação Canvas 2D
+│   │   ├── curriculum_data.js                # Fallback offline para protocolo file://
+│   │   ├── curriculum_data.json              # Matriz curricular oficial 2026/1
+│   │   ├── organograma.html                  # Interface interativa estilo Miro
+│   │   ├── README.md                         # Guia e métricas específicas do curso
+│   │   └── styles.css                        # Design system dark e badges pastéis (etapas 1–16)
+│   └── README.md                             # Índice completo dos 86 pacotes standalone
+├── dev_tests/                                 # Templates canônicos, geradores, sincronizador e testes
+│   ├── canonical/                            # Fonte única de verdade (organograma.html, styles.css, app.js)
+│   ├── sync_all_simulators.py                # Sincronização determinística dos 86 pacotes em dist/
+│   ├── generate_batch{2..6}_*.py             # Scrapers oficiais do portal plone.php da UFRGS
+│   ├── validate_all_projects.js              # Auditoria completa dos 86 simuladores (86/86 PASS)
+│   └── validate_*.js                         # Suítes dedicadas por curso e por lote
+├── docs/                                      # Checklist de cursos e governança
+│   └── checklist-cursos.md                   # Progresso completo das graduações UFRGS (86/88)
+├── planos-curriculares-salvos/                # Exemplos de snapshots JSON salvos
+├── CONTRIBUTING.md                            # Guia de contribuição e padrões arquiteturais
+├── GEMINI.md                                  # Contrato de governança e invariantes de domínio
+├── LICENSE                                    # Licença MIT
 └── README.md                                  # Documentação principal do repositório
 ```
 
 ---
 
+## 🤝 Como Contribuir
+
+Encontrou algum pré-requisito desatualizado, crédito divergente ou quer sugerir melhorias na interface?  
+Consulte o [**Guia de Contribuição (`CONTRIBUTING.md`)**](CONTRIBUTING.md) e abra uma *Issue* ou *Pull Request*.
+
+---
+
 ## 📄 Licença
-Distribuído sob licença MIT. Consulte `LICENSE` para mais detalhes.
+
+Distribuído sob licença **MIT**. Consulte o arquivo [`LICENSE`](LICENSE) para mais detalhes.

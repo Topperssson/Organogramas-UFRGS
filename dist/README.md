@@ -114,7 +114,7 @@ Se preferir servir os arquivos via HTTP:
 ```powershell
 python -m http.server 8000
 ```
-Em seguida, acesse no navegador: `http://localhost:8000/dist/<curso>/` (ex.: `http://localhost:8000/dist/engenharia-mecanica/`).
+Em seguida, acesse no navegador: `http://localhost:8000/dist/<curso>/organograma.html` (ex.: `http://localhost:8000/dist/engenharia-mecanica/organograma.html`).
 
 ---
 

@@ -35,14 +35,17 @@ dist/<nome-do-curso>/
 
 ### Regras de Ouro da Arquitetura
 
-1. **Execução Standalone via `file://` (Zero Servidores):**
-   - O simulador deve funcionar perfeitamente com duplo clique no `organograma.html` em qualquer sistema operacional, sem depender de Node.js em tempo de execução, Python HTTP server ou empacotadores (Webpack, Vite, Rollup).
-   - O `app.js` carrega assincronamente o `curriculum_data.json` e, caso ocorra restrição de CORS em `file://`, utiliza imediatamente `window.CURRICULUM_DATA` fornecido por `curriculum_data.js`.
-2. **Isolamento Total de Persistência (`localStorage`):**
-   - A constante `STORAGE_KEY` no `app.js` deve ser única para evitar colisões entre cursos:
-     ```javascript
-     const STORAGE_KEY = 'trajetoria_<nome_curso>_ufrgs_v1';
+1. **Fonte Única de Verdade (`dev_tests/canonical/`):**
+   - Nunca edite `organograma.html`, `styles.css` ou `app.js` manualmente dentro de `dist/<curso>/`.
+   - Para melhorias visuais ou correções no motor DAG, edite os templates em `dev_tests/canonical/`, atualize `COURSES_MANIFEST` em `dev_tests/sync_all_simulators.py` (se for novo curso/trilha) e execute:
+     ```bash
+     python dev_tests/sync_all_simulators.py
      ```
+2. **Execução Standalone via `file://` (Zero Servidores):**
+   - O simulador deve funcionar perfeitamente com duplo clique no `organograma.html` em qualquer sistema operacional, sem depender de Node.js em tempo de execução, Python HTTP server ou empacotadores (Webpack, Vite, Rollup).
+   - O `app.js` carrega assincronamente o `curriculum_data.json` e, caso ocorra restrição de CORS em `file://`, utiliza imediatamente `window.CURRICULUM_DATA` (ou a variável multi-trilha configurada) fornecida por `curriculum_data.js`.
+3. **Isolamento Total de Persistência (`localStorage`) e Exportação:**
+   - As chaves `storage_key` e `export_prefix` devem ser únicas e disjuntas entre todos os 86 cursos (verificadas automaticamente por `dev_tests/validate_all_projects.js`).
 
 ---
 
@@ -56,32 +59,30 @@ Utilize exclusivamente informações curriculares oficiais e atualizadas:
 ### Codificação e Encoding
 - Arquivos obrigatoriamente gravados em **UTF-8 puro** (sem BOM), garantindo a integridade dos caracteres acentuados.
 
-### Schema Obrigatório da Disciplina
-Cada disciplina no array da matriz curricular deve cumprir a seguinte estrutura:
+### Schema Obrigatório da Disciplina (`disciplinas` em `curriculum_data.json`)
+Cada disciplina no dicionário `disciplinas` da matriz curricular segue a estrutura canônica:
 
 ```json
-{
-  "code": "ENG03001",
-  "name": "Mecânica dos Sólidos I",
-  "credits": 4,
-  "originalSemester": 3,
-  "type": "obrigatoria",
-  "prereqs": ["MAT01353", "FIS01181"],
+"ENG03001": {
+  "codigo": "ENG03001",
+  "nome": "Mecânica dos Sólidos I",
+  "creditos": 4,
+  "etapa_sugerida": 3,
+  "tipo": "obrigatoria",
+  "pre_requisitos": ["MAT01353", "FIS01181"],
   "min_credits": 0,
-  "periodicity": "ambos",
-  "is_alternative": false
+  "periodicidade": "ambos"
 }
 ```
 
-- `code` (*string*): Código do catálogo UFRGS (ex.: `"MAT01353"`).
-- `name` (*string*): Nome oficial da disciplina conforme súmula.
-- `credits` (*number*): Quantidade de créditos da disciplina.
-- `originalSemester` (*number*): Semestre ideal previsto no projeto pedagógico.
-- `type` (*string*): Natureza da disciplina (`"obrigatoria"`, `"eletiva"` ou `"complementar"`).
-- `prereqs` (*string[]*): Lista de códigos das disciplinas obrigatórias anteriores.
-- `min_credits` (*number*): Créditos acumulados mínimos exigidos para matrícula (essencial em estágios, TCCs e disciplinas avançadas; use `0` se não houver).
-- `periodicity` (*string*): `"ambos"`, `"/1"` (somente primeiro semestre/ímpares) ou `"/2"` (somente segundo semestre/pares).
-- `is_alternative` (*boolean*): `true` quando for uma disciplina de escolha alternativa equivalente; nesse caso, referencie a principal em `alternativeOf: ["CODIGO"]`.
+- `codigo` (*string*): Código do catálogo UFRGS (ex.: `"MAT01353"`).
+- `nome` (*string*): Nome oficial da disciplina conforme súmula.
+- `creditos` (*number*): Quantidade de créditos da disciplina.
+- `etapa_sugerida` (*number | null*): Semestre ideal previsto no projeto pedagógico (`1` a `16`, ou `null` para eletivas).
+- `tipo` (*string*): Natureza da disciplina (`"obrigatoria"` ou `"eletiva"`).
+- `pre_requisitos` (*string[]*): Lista de códigos das disciplinas anteriores exigidas.
+- `min_credits` (*number*): Créditos acumulados mínimos exigidos para matrícula (use `0` se não houver).
+- `periodicidade` (*string*): `"ambos"`, `"1"` (somente semestres ímpares) ou `"2"` (somente semestres pares).
 
 ---
 
