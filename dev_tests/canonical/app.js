@@ -55,7 +55,8 @@
     // Animação & Render
     draggedCourseCode: null,
     rafPending: false,
-    sidebarCollapsed: false
+    sidebarCollapsed: false,
+    creditCap: null
   };
 
   // =========================================================================
@@ -108,6 +109,7 @@
     baseYearInput: document.getElementById('base-year-input'),
     basePeriodSelect: document.getElementById('base-period-select'),
     btnApplyCycle: document.getElementById('btn-apply-cycle'),
+    creditCapInput: document.getElementById('credit-cap-input'),
     
     // Dashboard stats (planned)
     statCredits: document.getElementById('stat-credits'),
@@ -474,6 +476,11 @@
             }
             if (parsed.baseYear && dom.baseYearInput) dom.baseYearInput.value = parsed.baseYear;
             if (parsed.basePeriod && dom.basePeriodSelect) dom.basePeriodSelect.value = parsed.basePeriod;
+            if (parsed.baseYear && Object.keys(state.columnNames).length === 0) {
+              state.columnNames[1] = `${parsed.baseYear}/${parsed.basePeriod || '1'}`;
+            }
+            state.creditCap = (typeof parsed.creditCap === 'number' && parsed.creditCap >= 4) ? parsed.creditCap : null;
+            if (dom.creditCapInput) dom.creditCapInput.value = state.creditCap ?? '';
             return;
           }
         } catch (err) {
@@ -538,6 +545,7 @@
       columnNames: state.columnNames,
       baseYear: dom.baseYearInput?.value || '2024',
       basePeriod: dom.basePeriodSelect?.value || '1',
+      creditCap: state.creditCap,
       updatedAt: new Date().toISOString()
     };
     localStorage.setItem(getShiftStorageKey(), JSON.stringify(payload));
@@ -1445,7 +1453,14 @@
       const cntBadge = document.getElementById(`sem-cnt-${sem}`);
       const cr = semCredits[sem] || 0;
       const cnt = semCounts[sem] || 0;
-      if (crBadge) crBadge.textContent = `${cr} cr`;
+      if (crBadge) {
+        crBadge.textContent = `${cr} cr`;
+        const isOverCap = Boolean(state.creditCap && cr > state.creditCap);
+        crBadge.classList.toggle('over-cap', isOverCap);
+        crBadge.title = isOverCap
+          ? `Acima do teto definido (${cr} cr > ${state.creditCap} cr)`
+          : `${cr} créditos alocados neste semestre`;
+      }
       if (cntBadge) cntBadge.textContent = `${cnt} d`;
     });
 
@@ -1505,9 +1520,9 @@
     let periodBadgeHtml = '';
     const periodicidade = course.periodicidade;
     if (periodicidade === '1') {
-      periodBadgeHtml = `<span class="badge badge-period badge-p1" title="Oferta anual no 1º Semestre (ímpar)">1º Sem</span>`;
+      periodBadgeHtml = `<span class="badge badge-period badge-p1" title="Oferta anual no 1º Semestre (ímpar)">Oferta /1</span>`;
     } else if (periodicidade === '2') {
-      periodBadgeHtml = `<span class="badge badge-period badge-p2" title="Oferta anual no 2º Semestre (par)">2º Sem</span>`;
+      periodBadgeHtml = `<span class="badge badge-period badge-p2" title="Oferta anual no 2º Semestre (par)">Oferta /2</span>`;
     }
 
     // Validação e Badge de Créditos Mínimos
@@ -1880,10 +1895,22 @@
   }
 
   function fitBoardToView() {
-    state.panX = 30;
+    if (dom.viewport) {
+      dom.viewport.scrollLeft = 0;
+      dom.viewport.scrollTop = 0;
+    }
+    const vw = dom.viewport ? dom.viewport.clientWidth : window.innerWidth;
+    const vh = dom.viewport ? dom.viewport.clientHeight : window.innerHeight;
+    const gw = dom.grid ? dom.grid.scrollWidth : 1600;
+    const gh = dom.grid ? dom.grid.scrollHeight : 800;
+    const padX = 48;
+    const padY = 48;
+    const scaleX = gw > 0 ? (vw - padX) / gw : 0.85;
+    const scaleY = gh > 0 ? (vh - padY) / gh : 0.85;
+    state.scale = Math.max(0.35, Math.min(1.0, Math.min(scaleX, scaleY)));
+    state.panX = 24;
     state.panY = 20;
-    state.scale = 0.85;
-    dom.btnZoomReset.textContent = `${Math.round(state.scale * 100)}%`;
+    if (dom.btnZoomReset) dom.btnZoomReset.textContent = `${Math.round(state.scale * 100)}%`;
     applyCanvasTransform();
   }
 
@@ -1974,7 +2001,17 @@
     if (dom.statMaxSem) dom.statMaxSem.textContent = `${maxSem} sem`;
     if (dom.statPlannedObrig) dom.statPlannedObrig.textContent = plannedObrig;
     if (dom.statPlannedObrigTarget) dom.statPlannedObrigTarget.textContent = metaObrig;
-    if (dom.statPlannedEle) dom.statPlannedEle.textContent = plannedEle;
+    if (dom.statPlannedEle) {
+      dom.statPlannedEle.textContent = plannedEle;
+      const eleParent = dom.statPlannedEle.closest('.planned-subitem');
+      if (eleParent) {
+        const missingEle = Math.max(0, metaEle - plannedEle);
+        eleParent.classList.toggle('is-incomplete', missingEle > 0);
+        eleParent.title = missingEle > 0
+          ? `Faltam ${missingEle} cr eletivos no board para integralização (${plannedEle}/${metaEle} cr)`
+          : `Créditos eletivos planejados na grade (${plannedEle}/${metaEle} cr)`;
+      }
+    }
     if (dom.statPlannedEleTarget) dom.statPlannedEleTarget.textContent = metaEle;
 
     // Sincroniza estado visual dos checkboxes de conclusão de coluna
@@ -2135,7 +2172,6 @@
         ${tipo === 'obrigatoria' ? 'Obrigatória' : 'Eletiva'}
       </span>
       ${state.curriculum?.hasFdc && course.fdc_especifica && tipo === 'obrigatoria' ? `<span class="badge badge-fdc badge-fdc-${course.fdc_especifica}">FDC ${course.fdc_especifica}</span>` : ''}
-      ${course.periodicidade && course.periodicidade !== 'ambos' ? `<span class="badge badge-period badge-p${course.periodicidade}">Oferta: ${course.periodicidade}º Sem</span>` : ''}
       ${course.min_credits > 0 ? `<span class="badge badge-warning" style="background:#f59e0b;color:#0f172a;font-weight:600;">Mín. ${course.min_credits} cr acumulados</span>` : ''}
       ${alloc?.completed ? `<span class="badge badge-compl">Cursada</span>` : ''}
     `;
@@ -2185,10 +2221,14 @@
       openCourseModal(code);
     };
 
-    dom.modalBtnUnallocate.onclick = () => {
-      moveCourse(code, null, true);
-      dom.modalOverlay.classList.add('hidden');
-    };
+    if (dom.modalBtnUnallocate) {
+      dom.modalBtnUnallocate.classList.toggle('hidden', !alloc || alloc.semester === null);
+      dom.modalBtnUnallocate.textContent = tipo === 'obrigatoria' ? 'Remover da Grade' : 'Mover para Banco de Eletivas';
+      dom.modalBtnUnallocate.onclick = () => {
+        moveCourse(code, null, true);
+        dom.modalOverlay.classList.add('hidden');
+      };
+    }
 
     dom.modalBtnLocate.onclick = () => {
       dom.modalOverlay.classList.add('hidden');
@@ -2213,12 +2253,16 @@
       return;
     }
 
-    // Pan canvas até o card
+    // Pan canvas até centralizar o card no viewport
     const cardRect = cardEl.getBoundingClientRect();
     const viewportRect = dom.viewport.getBoundingClientRect();
+    const cardCenterX = cardRect.left + cardRect.width / 2;
+    const cardCenterY = cardRect.top + cardRect.height / 2;
+    const viewportCenterX = viewportRect.left + viewportRect.width / 2;
+    const viewportCenterY = viewportRect.top + viewportRect.height / 2;
 
-    state.panX = viewportRect.width / 2 - (cardEl.offsetLeft + cardEl.offsetWidth / 2) * state.scale;
-    state.panY = viewportRect.height / 2 - (cardEl.offsetTop + cardEl.offsetHeight / 2) * state.scale;
+    state.panX += (viewportCenterX - cardCenterX);
+    state.panY += (viewportCenterY - cardCenterY);
 
     applyCanvasTransform();
     highlightConnectedNodes(code);
@@ -2460,6 +2504,11 @@
         }
         if (parsed.baseYear && dom.baseYearInput) dom.baseYearInput.value = parsed.baseYear;
         if (parsed.basePeriod && dom.basePeriodSelect) dom.basePeriodSelect.value = parsed.basePeriod;
+        if (parsed.baseYear && Object.keys(state.columnNames).length === 0) {
+          state.columnNames[1] = `${parsed.baseYear}/${parsed.basePeriod || '1'}`;
+        }
+        state.creditCap = (typeof parsed.creditCap === 'number' && parsed.creditCap >= 4) ? parsed.creditCap : null;
+        if (dom.creditCapInput) dom.creditCapInput.value = state.creditCap ?? '';
 
         renderBoardSkeleton();
         updateDynamicColumnVisibility();
@@ -3205,13 +3254,38 @@
       });
     }
 
-    // 3. Ciclo Letivo Sequencial (Não-destrutivo)
+    // 3. Ciclo Letivo Sequencial (Não-destrutivo) & Teto de Créditos
     dom.btnApplyCycle.addEventListener('click', () => applyCycleSequence());
+    if (dom.creditCapInput) {
+      dom.creditCapInput.addEventListener('input', (e) => {
+        const val = parseInt(e.target.value, 10);
+        state.creditCap = (!isNaN(val) && val >= 4) ? val : null;
+        renderAllCards();
+        saveToLocalStorage(false);
+      });
+    }
+
+    // Auto-colapsar sidebar em telas estreitas (tablet/mobile)
+    if (window.innerWidth <= 900 && dom.leftSidebar && !state.sidebarCollapsed) {
+      state.sidebarCollapsed = true;
+      dom.leftSidebar.classList.add('collapsed');
+      if (dom.sidebarToggleIcon) dom.sidebarToggleIcon.textContent = '▶';
+    }
 
     // 4. Zoom
     dom.btnZoomIn.addEventListener('click', () => setZoom(state.scale + 0.15));
     dom.btnZoomOut.addEventListener('click', () => setZoom(state.scale - 0.15));
-    dom.btnZoomReset.addEventListener('click', () => setZoom(1.0));
+    dom.btnZoomReset.addEventListener('click', () => {
+      if (dom.viewport) {
+        dom.viewport.scrollLeft = 0;
+        dom.viewport.scrollTop = 0;
+      }
+      state.scale = 1.0;
+      state.panX = 24;
+      state.panY = 20;
+      dom.btnZoomReset.textContent = '100%';
+      applyCanvasTransform();
+    });
     dom.btnZoomFit.addEventListener('click', fitBoardToView);
 
     // 5. Reset & Save Local

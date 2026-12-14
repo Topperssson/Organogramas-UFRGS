@@ -125,6 +125,10 @@
             Aplicar
           </button>
         </div>
+        <div class="credit-cap-row">
+          <label for="credit-cap-input" class="credit-cap-label" title="Limite máximo de créditos por semestre (ex: restrição de créditos / ROD)">Teto cr/sem:</label>
+          <input type="number" id="credit-cap-input" aria-label="Teto de créditos por semestre" placeholder="Sem limite" min="4" max="40" class="custom-input-cap" title="Sinaliza colunas acima deste limite de créditos" />
+        </div>
       </div>
 
       <!-- BLOCO 3: BUSCA, FILTROS E BANCO DE ELETIVAS -->
@@ -306,7 +310,8 @@
           <div class="legend-item"><span class="legend-color legend-upstream"></span> Pré-requisito (a montante)</div>
           <div class="legend-item"><span class="legend-color legend-downstream"></span> Libera disciplina (a jusante)</div>
           <div class="legend-item"><span class="legend-color legend-selected"></span> Disciplina Selecionada</div>
-          <div class="legend-item"><span class="legend-color legend-overflow"></span> Advertência 20+ Semestres</div>
+          <div class="legend-item"><span class="legend-color legend-overflow"></span> Advertência 20+ Semestres / Acima do Teto</div>
+          <div class="legend-item"><small>Badge colorido = Etapa sugerida · Oferta /1 ou /2 = Semestre de oferta</small></div>
         </div>
         <div class="legend-shortcuts">
           <small><kbd>Space</kbd> + Arraste ou Botão Meio = Pan | Scroll = Zoom</small>
