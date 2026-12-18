@@ -7,17 +7,19 @@
   <link rel="stylesheet" href="styles.css" />
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600;700&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
   <!-- Bibliotecas de Renderização e Exportação Visual (PDF) -->
   <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
 </head>
 <body>
   <div class="app-layout">
     <!-- BARRA LATERAL ESQUERDA (LEFT SIDEBAR) -->
-    <aside class="left-sidebar" id="left-sidebar">
+    <aside class="left-sidebar" id="left-sidebar" aria-label="Controles e progresso curricular">
       <!-- BOTÃO PARA RECOLHER/EXPANDIR SIDEBAR -->
-      <button type="button" class="sidebar-toggle-btn" id="btn-toggle-sidebar" title="Recolher / Expandir Menu Lateral" aria-label="Toggle Sidebar">
-        <span class="toggle-icon" id="sidebar-toggle-icon">◀</span>
+      <button type="button" class="sidebar-toggle-btn" id="btn-toggle-sidebar" title="Recolher menu lateral" aria-label="Recolher menu lateral" aria-expanded="true" aria-controls="left-sidebar">
+        <span class="toggle-icon" id="sidebar-toggle-icon" aria-hidden="true">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"></polyline></svg>
+        </span>
       </button>
 
       <!-- BLOCO 1: CABEÇALHO & CONTADOR DE CRÉDITOS FEITOS -->
@@ -53,7 +55,7 @@
             <div class="tracker-title-row">
               <span class="tracker-title" id="tracker-obrig-title">Créditos Obrigatórios</span>
               <div class="tracker-right-stats">
-                <span class="tracker-count-text"><span id="stat-obrig-done">0</span> / <span id="stat-obrig-target">184</span> cr</span>
+                <span class="tracker-count-text"><span id="stat-obrig-done">0</span>/<span id="stat-obrig-target">184</span></span>
                 <span class="tracker-percentage" id="credits-percent-text">0%</span>
               </div>
             </div>
@@ -67,7 +69,7 @@
             <div class="tracker-title-row">
               <span class="tracker-title tracker-title-ele">Créditos Eletivos</span>
               <div class="tracker-right-stats">
-                <span class="tracker-count-text"><span id="stat-ele-done">0</span> / <span id="stat-ele-target">20</span> cr</span>
+                <span class="tracker-count-text"><span id="stat-ele-done">0</span>/<span id="stat-ele-target">20</span></span>
                 <span class="tracker-percentage tracker-pct-ele" id="credits-ele-percent-text">0%</span>
               </div>
             </div>
@@ -81,7 +83,7 @@
             <div class="credits-total-row">
               <span class="credits-total-label">Total Feito:</span>
               <span class="credits-done-num" id="stat-completed-credits">0</span>
-              <span class="credits-target-label">/ <span id="stat-target-credits">221</span> cr</span>
+              <span class="credits-target-label">de <span id="stat-target-credits">221</span> cr</span>
             </div>
             <div class="credits-category-pills">
               <div class="credit-pill pill-obr" title="Créditos Obrigatórios Concluídos">
@@ -106,8 +108,8 @@
               <span class="planned-item" title="Duração total">Duração: <strong id="stat-max-sem">9 sem</strong></span>
             </div>
             <div class="planned-subrow">
-              <span class="planned-subitem" title="Créditos obrigatórios planejados na grade">Obrig: <strong id="stat-planned-obrig">0</strong>/<span id="stat-planned-obrig-target">184</span> cr</span>
-              <span class="planned-subitem" title="Créditos eletivos planejados na grade">Elet: <strong id="stat-planned-ele">0</strong>/<span id="stat-planned-ele-target">20</span> cr</span>
+              <span class="planned-subitem" title="Créditos obrigatórios planejados na grade">Obrig: <strong id="stat-planned-obrig">0</strong>/<span id="stat-planned-obrig-target">184</span></span>
+              <span class="planned-subitem" title="Créditos eletivos planejados na grade">Elet: <strong id="stat-planned-ele">0</strong>/<span id="stat-planned-ele-target">20</span></span>
             </div>
             <div class="stat-pill stat-dag-status" id="stat-dag" title="Integridade do grafo de pré-requisitos">
               <span class="dag-dot"></span>
@@ -145,7 +147,7 @@
             <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
           </svg>
           <input type="text" id="course-search" aria-label="Buscar disciplina por código ou nome" placeholder="Buscar código ou nome..." autocomplete="off" />
-          <button id="search-clear" class="btn-clear hidden" title="Limpar busca">&times;</button>
+          <button type="button" id="search-clear" class="btn-clear hidden" aria-label="Limpar busca" title="Limpar busca">&times;</button>
         </div>
 
         <select id="filter-select" aria-label="Filtrar disciplinas" class="custom-select full-width" title="Filtrar matérias">
@@ -215,9 +217,9 @@
           </div>
         </div>
 
-        <button id="btn-toggle-drawer" class="btn btn-primary btn-drawer-hero" title="Abrir/Fechar Banco de Eletivas e Não Alocadas">
-          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 8H3M21 16H3M7 4v16M17 4v16"></path></svg>
-          <span>📚 Banco de Eletivas</span>
+        <button type="button" id="btn-toggle-drawer" class="btn btn-primary btn-drawer-hero" aria-expanded="false" aria-controls="electives-drawer" title="Abrir/Fechar Banco de Eletivas e Não Alocadas">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M21 8H3M21 16H3M7 4v16M17 4v16"></path></svg>
+          <span>Banco de Eletivas</span>
           <span class="badge-count" id="drawer-count">0</span>
         </button>
       </div>
@@ -226,14 +228,20 @@
       <div class="sidebar-block block-canvas-nav">
         <div class="sidebar-label">Zoom & Canvas:</div>
         <div class="canvas-zoom-grid">
-          <button id="btn-zoom-out" class="btn btn-secondary btn-zoom" title="Diminuir Zoom">-</button>
-          <button id="btn-zoom-reset" class="btn btn-secondary btn-zoom" title="Reset Zoom para 100%">100%</button>
-          <button id="btn-zoom-in" class="btn btn-secondary btn-zoom" title="Aumentar Zoom">+</button>
-          <button id="btn-zoom-fit" class="btn btn-secondary btn-zoom" title="Ajustar Viewport">Fit</button>
+          <button type="button" id="btn-zoom-out" class="btn btn-secondary btn-zoom" aria-label="Diminuir zoom" title="Diminuir Zoom">&minus;</button>
+          <button type="button" id="btn-zoom-reset" class="btn btn-secondary btn-zoom" aria-label="Redefinir zoom para 100%" title="Reset Zoom para 100%">100%</button>
+          <button type="button" id="btn-zoom-in" class="btn btn-secondary btn-zoom" aria-label="Aumentar zoom" title="Aumentar Zoom">+</button>
+          <button type="button" id="btn-zoom-fit" class="btn btn-secondary btn-zoom" aria-label="Ajustar quadro à tela" title="Ajustar Viewport">Fit</button>
         </div>
         <div class="undo-redo-controls">
-          <button type="button" id="btn-undo" class="btn btn-secondary control-btn" title="Desfazer (Ctrl+Z)" disabled>↶ Desfazer</button>
-          <button type="button" id="btn-redo" class="btn btn-secondary control-btn" title="Refazer (Ctrl+Y)" disabled>↷ Refazer</button>
+          <button type="button" id="btn-undo" class="btn btn-secondary control-btn" title="Desfazer (Ctrl+Z)" disabled>
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 7v6h6"></path><path d="M21 17a9 9 0 0 0-9-9 9 9 0 0 0-6 2.3L3 13"></path></svg>
+            Desfazer
+          </button>
+          <button type="button" id="btn-redo" class="btn btn-secondary control-btn" title="Refazer (Ctrl+Y)" disabled>
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 7v6h-6"></path><path d="M3 17a9 9 0 0 1 9-9 9 9 0 0 1 6 2.3l3 2.7"></path></svg>
+            Refazer
+          </button>
         </div>
         <button id="btn-reset-default" class="btn btn-secondary btn-reset-full" title="Restaurar alocação padrão oficial da UFRGS">
           <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"></path><path d="M3 3v5h5"></path></svg>
@@ -271,9 +279,9 @@
     </aside>
 
   <!-- VIEWPORT INFINITO DO BOARD (CANVAS) -->
-  <main class="board-viewport" id="board-viewport">
-    <button type="button" class="sidebar-floating-toggle" id="btn-floating-sidebar" title="Expandir Menu Lateral" aria-label="Expand Sidebar">
-      <span>▶</span>
+  <main class="board-viewport" id="board-viewport" aria-label="Quadro interativo de semestres">
+    <button type="button" class="sidebar-floating-toggle" id="btn-floating-sidebar" title="Expandir Menu Lateral" aria-label="Expandir menu lateral" aria-expanded="false" aria-controls="left-sidebar">
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="9 18 15 12 9 6"></polyline></svg>
     </button>
     <div class="board-canvas" id="board-canvas">
       <!-- CAMADA SVG DE CONEXÕES REATIVAS (BÉZIER CÚBICA) -->
@@ -308,7 +316,9 @@
     <div class="canvas-legend collapsed" id="canvas-legend">
       <div class="legend-header">
         <span>Legenda &amp; Atalhos</span>
-        <button type="button" class="legend-toggle-btn" id="btn-toggle-legend" aria-expanded="false" aria-controls="legend-body" title="Recolher ou expandir legenda">▾</button>
+        <button type="button" class="legend-toggle-btn" id="btn-toggle-legend" aria-expanded="false" aria-controls="legend-body" aria-label="Recolher ou expandir legenda" title="Recolher ou expandir legenda">
+          <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"></polyline></svg>
+        </button>
       </div>
       <div class="legend-body" id="legend-body">
         <div class="legend-items">
@@ -326,7 +336,7 @@
   </main>
 
   <!-- DRAWER LATERAL: BANCO DE ELETIVAS E NÃO ALOCADAS -->
-  <aside class="electives-drawer" id="electives-drawer">
+  <aside class="electives-drawer" id="electives-drawer" aria-label="Banco de disciplinas eletivas e não alocadas">
     <div class="drawer-header">
       <div class="drawer-title-row">
         <h2>Banco de Disciplinas</h2>
@@ -345,7 +355,7 @@
 </div>
 
   <!-- MODAL DE DETALHES DA DISCIPLINA -->
-  <div class="modal-overlay hidden" id="course-modal-overlay">
+  <div class="modal-overlay hidden" id="course-modal-overlay" role="dialog" aria-modal="true" aria-labelledby="modal-name">
     <div class="modal-content" id="course-modal">
       <div class="modal-header">
         <div class="modal-title-group">
@@ -389,7 +399,7 @@
   </div>
 
   <!-- CONTAINER DE TOASTS NOTIFICADORES -->
-  <div class="toast-container" id="toast-container"></div>
+  <div class="toast-container" id="toast-container" role="status" aria-live="polite" aria-atomic="true"></div>
 
   <!-- SCRIPTS -->
   <script src="curriculum_data.js"></script>

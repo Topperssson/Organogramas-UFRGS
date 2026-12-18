@@ -1315,7 +1315,7 @@
       <div class="semester-header">
         <div class="semester-header-left">
           <label class="col-complete-label" title="Marcar/desmarcar todas as disciplinas deste semestre como concluídas">
-            <input type="checkbox" class="col-complete-check" data-semester="${sem}" />
+            <input type="checkbox" class="col-complete-check" data-semester="${sem}" aria-label="Marcar todas as disciplinas de ${colTitle} como concluídas" />
           </label>
           <div class="semester-title">
             <span class="semester-name" contenteditable="true" spellcheck="false" data-semester="${sem}" title="Clique para editar o título">${colTitle}</span>
@@ -3213,23 +3213,31 @@
         switchShift(e.target.value);
       });
     }
+    const floatingBtn = document.getElementById('btn-floating-sidebar');
+    const syncSidebarAria = () => {
+      const expanded = String(!state.sidebarCollapsed);
+      if (dom.btnToggleSidebar) {
+        dom.btnToggleSidebar.setAttribute('aria-expanded', expanded);
+        dom.btnToggleSidebar.title = state.sidebarCollapsed ? 'Expandir Menu Lateral' : 'Recolher Menu Lateral';
+        dom.btnToggleSidebar.setAttribute('aria-label', state.sidebarCollapsed ? 'Expandir menu lateral' : 'Recolher menu lateral');
+      }
+      if (floatingBtn) floatingBtn.setAttribute('aria-expanded', expanded);
+    };
+
     if (dom.btnToggleSidebar) {
       dom.btnToggleSidebar.addEventListener('click', () => {
         state.sidebarCollapsed = !state.sidebarCollapsed;
         if (dom.leftSidebar) dom.leftSidebar.classList.toggle('collapsed', state.sidebarCollapsed);
-        if (dom.sidebarToggleIcon) dom.sidebarToggleIcon.textContent = state.sidebarCollapsed ? '▶' : '◀';
-        dom.btnToggleSidebar.title = state.sidebarCollapsed ? 'Expandir Menu Lateral' : 'Recolher Menu Lateral';
+        syncSidebarAria();
         scheduleConnectionRedraw();
       });
     }
 
-    const floatingBtn = document.getElementById('btn-floating-sidebar');
     if (floatingBtn) {
       floatingBtn.addEventListener('click', () => {
         state.sidebarCollapsed = false;
         if (dom.leftSidebar) dom.leftSidebar.classList.remove('collapsed');
-        if (dom.sidebarToggleIcon) dom.sidebarToggleIcon.textContent = '◀';
-        if (dom.btnToggleSidebar) dom.btnToggleSidebar.title = 'Recolher Menu Lateral';
+        syncSidebarAria();
         scheduleConnectionRedraw();
       });
     }
@@ -3353,11 +3361,13 @@
     dom.btnToggleDrawer.addEventListener('click', () => {
       state.drawerOpen = !state.drawerOpen;
       dom.drawer.classList.toggle('open', state.drawerOpen);
+      dom.btnToggleDrawer.setAttribute('aria-expanded', String(state.drawerOpen));
     });
 
     dom.btnCloseDrawer.addEventListener('click', () => {
       state.drawerOpen = false;
       dom.drawer.classList.remove('open');
+      dom.btnToggleDrawer.setAttribute('aria-expanded', 'false');
     });
 
     dom.drawerSearchInput.addEventListener('input', (e) => {
@@ -3408,6 +3418,17 @@
       }
     });
 
+    const endCanvasPan = () => {
+      if (state.isPanning) {
+        state.isPanning = false;
+        dom.viewport.classList.remove('is-panning-active');
+        if (dom.canvas) dom.canvas.classList.remove('is-transforming');
+        if (!state.isSpacePressed) {
+          dom.viewport.classList.remove('is-panning');
+        }
+      }
+    };
+
     dom.viewport.addEventListener('mousedown', (e) => {
       if (e.button === 1 || (state.isSpacePressed && e.button === 0)) {
         e.preventDefault();
@@ -3417,6 +3438,7 @@
         state.startPanX = state.panX;
         state.startPanY = state.panY;
         dom.viewport.classList.add('is-panning-active');
+        if (dom.canvas) dom.canvas.classList.add('is-transforming');
       } else if (e.target === dom.viewport || e.target === dom.canvas || e.target.classList.contains('semesters-grid')) {
         clearHighlights();
       }
@@ -3431,15 +3453,42 @@
       applyCanvasTransform();
     });
 
-    window.addEventListener('mouseup', () => {
-      if (state.isPanning) {
-        state.isPanning = false;
-        dom.viewport.classList.remove('is-panning-active');
-        if (!state.isSpacePressed) {
-          dom.viewport.classList.remove('is-panning');
-        }
+    window.addEventListener('mouseup', endCanvasPan);
+    window.addEventListener('blur', endCanvasPan);
+
+    // Pan por toque (mobile / tablet)
+    let touchPanning = false;
+    dom.viewport.addEventListener('touchstart', (e) => {
+      if (e.touches.length !== 1) {
+        touchPanning = false;
+        return;
       }
-    });
+      if (e.target.closest('button, input, select, [contenteditable="true"], .canvas-legend')) return;
+      const t = e.touches[0];
+      touchPanning = true;
+      state.isPanning = true;
+      state.startMouseX = t.clientX;
+      state.startMouseY = t.clientY;
+      state.startPanX = state.panX;
+      state.startPanY = state.panY;
+      if (dom.canvas) dom.canvas.classList.add('is-transforming');
+    }, { passive: true });
+
+    dom.viewport.addEventListener('touchmove', (e) => {
+      if (!touchPanning || e.touches.length !== 1) return;
+      const t = e.touches[0];
+      state.panX = state.startPanX + (t.clientX - state.startMouseX);
+      state.panY = state.startPanY + (t.clientY - state.startMouseY);
+      applyCanvasTransform();
+    }, { passive: true });
+
+    const endTouchPan = () => {
+      if (!touchPanning) return;
+      touchPanning = false;
+      endCanvasPan();
+    };
+    dom.viewport.addEventListener('touchend', endTouchPan);
+    dom.viewport.addEventListener('touchcancel', endTouchPan);
 
     // Zoom via roda do mouse
     dom.viewport.addEventListener('wheel', (e) => {
