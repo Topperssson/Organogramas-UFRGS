@@ -1,0 +1,172 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-18T12:00:00Z",
+  "title": "Design System: Organogramas UFRGS",
+  "extensions": {
+    "colorMeta": {
+      "drafting-brass": {
+        "role": "primary",
+        "displayName": "Drafting Brass",
+        "canonical": "oklch(74% 0.09 82)",
+        "tonalRamp": ["#211b10", "#3b301c", "#5b4a2b", "#836c3f", "#b09259", "#c9a96a", "#dfca9f", "#f3ead6"]
+      },
+      "blueprint-steel": {
+        "role": "primary",
+        "displayName": "Blueprint Steel",
+        "canonical": "oklch(70% 0.075 243)",
+        "tonalRamp": ["#111c27", "#1e3246", "#2b4c73", "#466e97", "#618bb4", "#7aa2c7", "#acc6df", "#dde8f3"]
+      },
+      "sage-verification": {
+        "role": "secondary",
+        "displayName": "Sage Verification",
+        "canonical": "oklch(72% 0.068 152)",
+        "tonalRamp": ["#112017", "#1e3828", "#30573f", "#48795b", "#649677", "#7fb08f", "#b0d0ba", "#dfece3"]
+      },
+      "warm-copper": {
+        "role": "secondary",
+        "displayName": "Warm Copper",
+        "canonical": "oklch(72% 0.095 55)",
+        "tonalRamp": ["#26170e", "#442a1a", "#674129", "#925e3c", "#b87a52", "#d4956a", "#e6bfa4", "#f6e6da"]
+      },
+      "alert-crimson": {
+        "role": "tertiary",
+        "displayName": "Alert Crimson",
+        "canonical": "oklch(67% 0.115 10)",
+        "tonalRamp": ["#281216", "#482027", "#6f333d", "#9a4a57", "#bd6270", "#d97a86", "#ebb0b8", "#f7dfe2"]
+      },
+      "elective-rose": {
+        "role": "tertiary",
+        "displayName": "Elective Rose",
+        "canonical": "oklch(69% 0.082 346)",
+        "tonalRamp": ["#24141d", "#402433", "#62394f", "#8a5370", "#ae7090", "#c98aa8", "#e1bacd", "#f3e3eb"]
+      },
+      "midnight-slate": {
+        "role": "neutral",
+        "displayName": "Midnight Slate",
+        "canonical": "oklch(16% 0.02 260)",
+        "tonalRamp": ["#090d16", "#0f172a", "#161d2b", "#243044", "#3c4b66", "#64748b", "#94a3b8", "#e2e8f0"]
+      },
+      "ink-primary": {
+        "role": "neutral",
+        "displayName": "Ink Primary",
+        "canonical": "oklch(98% 0.005 247)",
+        "tonalRamp": ["#1e293b", "#334155", "#475569", "#64748b", "#94a3b8", "#b8c4d4", "#e2e8f0", "#f8fafc"]
+      }
+    },
+    "typographyMeta": {
+      "headline": { "displayName": "Headline", "purpose": "Sidebar course title (Organograma <Curso>)." },
+      "title": { "displayName": "Title", "purpose": "Semester column headers and modal course titles." },
+      "body": { "displayName": "Body", "purpose": "Course card names, modal metadata, and drawer descriptions." },
+      "label": { "displayName": "Label", "purpose": "Uppercase Drafting Brass sidebar block headings and status badges." },
+      "mono": { "displayName": "Mono", "purpose": "Tabular course codes, credit totals, percentages, and keyboard hints." }
+    },
+    "shadows": [
+      { "name": "card-rest", "value": "0 1px 0 rgba(255, 255, 255, 0.04) inset, 0 2px 6px rgba(0, 0, 0, 0.35)", "purpose": "Grounded rest elevation for course cards." },
+      { "name": "card-lift", "value": "0 4px 14px rgba(0, 0, 0, 0.45)", "purpose": "Hover, selection, and prerequisite highlight lift." },
+      { "name": "sidebar-overlay", "value": "8px 0 32px rgba(0, 0, 0, 0.45)", "purpose": "Separates the collapsible left sidebar from the infinite canvas." },
+      { "name": "floating-toast", "value": "0 8px 24px rgba(0, 0, 0, 0.4)", "purpose": "Elevates transient notifications and the collapsible legend." }
+    ],
+    "motion": [
+      { "name": "ease-fast", "value": "0.15s cubic-bezier(0.22, 1, 0.36, 1)", "purpose": "Interactive hover, border, and chip state transitions." },
+      { "name": "ease-smooth", "value": "0.22s cubic-bezier(0.22, 1, 0.36, 1)", "purpose": "Sidebar collapse, drawer slide, and progress bar updates." }
+    ],
+    "breakpoints": [
+      { "name": "mobile-tablet", "value": "900px" },
+      { "name": "coarse-pointer", "value": "pointer: coarse" }
+    ]
+  },
+  "components": [
+    {
+      "name": "Primary Button",
+      "kind": "button",
+      "refersTo": "button-primary",
+      "description": "Primary sidebar action (e.g., Banco de Eletivas drawer trigger) with Blueprint Steel border and neutral shadow.",
+      "html": "<button type=\"button\" class=\"ds-btn-primary\"><svg width=\"15\" height=\"15\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" aria-hidden=\"true\"><path d=\"M21 8H3M21 16H3M7 4v16M17 4v16\"></path></svg><span>Banco de Eletivas</span><span class=\"ds-badge-count\">26</span></button>",
+      "css": ".ds-btn-primary { display: inline-flex; align-items: center; justify-content: space-between; gap: 10px; min-width: 220px; height: 36px; padding: 0 12px; border-radius: 6px; background: #2b4c73; border: 1px solid #7aa2c7; color: #f8fafc; font-family: 'IBM Plex Sans', sans-serif; font-size: 12px; font-weight: 700; cursor: pointer; box-shadow: 0 2px 6px rgba(0,0,0,0.3); transition: background-color 0.15s ease, transform 0.15s ease; } .ds-btn-primary:hover { background: #355d8c; } .ds-btn-primary:focus-visible { outline: 2px solid #7aa2c7; outline-offset: 2px; } .ds-btn-primary:active { transform: scale(0.985) translateY(1px); } .ds-badge-count { background: #162942; color: #e2e8f0; border: 1px solid rgba(122,162,199,0.45); padding: 1px 6px; border-radius: 10px; font-family: 'IBM Plex Mono', monospace; font-size: 11px; }"
+    },
+    {
+      "name": "Secondary Button",
+      "kind": "button",
+      "refersTo": "button-secondary",
+      "description": "Calibrated utility control for zoom, undo/redo, JSON save/load, and PNG/PDF export.",
+      "html": "<button type=\"button\" class=\"ds-btn-secondary\"><svg width=\"13\" height=\"13\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" aria-hidden=\"true\"><path d=\"M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8\"></path><path d=\"M3 3v5h5\"></path></svg>Resetar Grade Padrão</button>",
+      "css": ".ds-btn-secondary { display: inline-flex; align-items: center; justify-content: center; gap: 6px; height: 32px; padding: 0 12px; border-radius: 6px; background: #1e293b; border: 1px solid #2a3345; color: #f8fafc; font-family: 'IBM Plex Sans', sans-serif; font-size: 12px; font-weight: 600; cursor: pointer; transition: background-color 0.15s ease, border-color 0.15s ease; } .ds-btn-secondary:hover { background: #283548; border-color: #475569; } .ds-btn-secondary:focus-visible { outline: 2px solid #7aa2c7; outline-offset: 2px; }"
+    },
+    {
+      "name": "Search Input",
+      "kind": "input",
+      "refersTo": "input-field",
+      "description": "Accent-insensitive course search field with recessed Input Slate background and Drafting Brass caret.",
+      "html": "<div class=\"ds-search-wrap\"><svg class=\"ds-search-ico\" width=\"15\" height=\"15\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" aria-hidden=\"true\"><circle cx=\"11\" cy=\"11\" r=\"8\"></circle><line x1=\"21\" y1=\"21\" x2=\"16.65\" y2=\"16.65\"></line></svg><input type=\"text\" class=\"ds-search-input\" placeholder=\"Buscar código ou nome...\" aria-label=\"Buscar disciplina\" /></div>",
+      "css": ".ds-search-wrap { position: relative; width: 240px; } .ds-search-ico { position: absolute; left: 9px; top: 50%; transform: translateY(-50%); color: #94a3b8; pointer-events: none; } .ds-search-input { width: 100%; height: 34px; padding: 0 12px 0 30px; background: #111a2e; border: 1px solid #2a3345; border-radius: 6px; color: #f8fafc; caret-color: #c9a96a; font-family: 'IBM Plex Sans', sans-serif; font-size: 12px; transition: border-color 0.15s ease; } .ds-search-input::placeholder { color: #94a3b8; opacity: 1; } .ds-search-input:focus { outline: none; border-color: #7aa2c7; }"
+    },
+    {
+      "name": "Stage Filter Chip",
+      "kind": "chip",
+      "refersTo": "stage-chip",
+      "description": "Compact pastel-coded filter chip highlighting courses by their official UFRGS suggested stage.",
+      "html": "<div class=\"ds-chips-row\"><button type=\"button\" class=\"ds-stage-chip ds-active\">Todos</button><button type=\"button\" class=\"ds-stage-chip\"><span class=\"ds-dot ds-s1\"></span>1º</button><button type=\"button\" class=\"ds-stage-chip\"><span class=\"ds-dot ds-s2\"></span>2º</button><button type=\"button\" class=\"ds-stage-chip\"><span class=\"ds-dot ds-s3\"></span>3º</button></div>",
+      "css": ".ds-chips-row { display: inline-flex; gap: 4px; } .ds-stage-chip { height: 26px; padding: 0 8px; background: #111a2e; border: 1px solid #2a3345; border-radius: 4px; color: #b8c4d4; font-family: 'IBM Plex Sans', sans-serif; font-size: 11px; font-weight: 600; cursor: pointer; display: inline-flex; align-items: center; gap: 4px; transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease; } .ds-stage-chip:hover { background: #1e293b; color: #f8fafc; border-color: #7aa2c7; } .ds-stage-chip.ds-active { background: rgba(122,162,199,0.18); border-color: #7aa2c7; color: #f8fafc; font-weight: 700; } .ds-stage-chip:focus-visible { outline: 2px solid #7aa2c7; outline-offset: 2px; } .ds-dot { width: 6px; height: 6px; border-radius: 50%; display: inline-block; } .ds-s1 { background: #e3b5b5; border: 1px solid #c98a8a; } .ds-s2 { background: #e6c9a3; border: 1px solid #c9a06b; } .ds-s3 { background: #e3dba6; border: 1px solid #c2b568; }"
+    },
+    {
+      "name": "Sidebar Section Block",
+      "kind": "nav",
+      "refersTo": "button-secondary",
+      "description": "Inset 10px-padded navigation block with uppercase Drafting Brass label and FDC track selector chips.",
+      "html": "<div class=\"ds-nav-block\"><div class=\"ds-nav-label\">ÊNFASE / FDC:</div><div class=\"ds-fdc-grid\"><button type=\"button\" class=\"ds-fdc-chip ds-active\">FDC 1 CAD/CAM</button><button type=\"button\" class=\"ds-fdc-chip\">FDC 2 Mecânica</button></div></div>",
+      "css": ".ds-nav-block { width: 256px; padding: 10px; border-radius: 6px; border: 1px solid rgba(255,255,255,0.07); background: #0c111d; display: flex; flex-direction: column; gap: 6px; font-family: 'IBM Plex Sans', sans-serif; } .ds-nav-label { font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.08em; color: #c9a96a; } .ds-fdc-grid { display: flex; gap: 5px; } .ds-fdc-chip { flex: 1; padding: 6px 7px; font-size: 11px; font-weight: 600; border-radius: 6px; border: 1px solid #2a3345; background: #111a2e; color: #b8c4d4; cursor: pointer; transition: border-color 0.15s ease, color 0.15s ease; } .ds-fdc-chip:hover { border-color: #7aa2c7; color: #f8fafc; } .ds-fdc-chip.ds-active { background: rgba(122,162,199,0.2); border-color: #7aa2c7; color: #f8fafc; }"
+    },
+    {
+      "name": "Precision-Corner Course Card",
+      "kind": "card",
+      "refersTo": "course-card",
+      "description": "Signature drafting-table course card with Drafting Brass corner brackets, pastel original-stage pill, and tabular credit metadata.",
+      "html": "<article class=\"ds-course-card\" tabindex=\"0\"><div class=\"ds-card-top\"><div class=\"ds-card-codes\"><span class=\"ds-code\">ENG10042</span><span class=\"ds-stage\">3º Sem</span></div><span class=\"ds-check\" aria-hidden=\"true\"></span></div><div class=\"ds-card-name\">Sistemas Digitais - A</div><div class=\"ds-card-foot\"><span class=\"ds-type\">OBRIGATÓRIA</span><span class=\"ds-meta\"><strong>4 cr</strong> · Sem pré-req</span></div></article>",
+      "css": ".ds-course-card { position: relative; width: 250px; padding: 10px; border-radius: 3px; background: #131B2E; border: 1px solid #263554; color: #f8fafc; font-family: 'IBM Plex Sans', sans-serif; box-shadow: 0 1px 0 rgba(255,255,255,0.04) inset, 0 2px 6px rgba(0,0,0,0.35); cursor: grab; transition: transform 0.15s ease, border-color 0.15s ease, box-shadow 0.15s ease; } .ds-course-card::before { content: ''; position: absolute; inset: -1px; pointer-events: none; background: linear-gradient(#c9a96a,#c9a96a) top left/10px 2px, linear-gradient(#c9a96a,#c9a96a) top left/2px 10px, linear-gradient(#c9a96a,#c9a96a) top right/10px 2px, linear-gradient(#c9a96a,#c9a96a) top right/2px 10px, linear-gradient(#c9a96a,#c9a96a) bottom left/10px 2px, linear-gradient(#c9a96a,#c9a96a) bottom left/2px 10px, linear-gradient(#c9a96a,#c9a96a) bottom right/10px 2px, linear-gradient(#c9a96a,#c9a96a) bottom right/2px 10px; background-repeat: no-repeat; opacity: 0.85; transition: opacity 0.15s ease; } .ds-course-card:hover { transform: translateY(-2px); border-color: #7aa2c7; box-shadow: 0 4px 14px rgba(0,0,0,0.45); } .ds-course-card:hover::before { opacity: 1; } .ds-course-card:focus-visible { outline: 2px solid #c9a96a; outline-offset: 2px; } .ds-card-top { display: flex; align-items: center; justify-content: space-between; margin-bottom: 6px; } .ds-card-codes { display: flex; align-items: center; gap: 6px; } .ds-code { font-family: 'IBM Plex Mono', monospace; font-size: 11px; color: #7aa2c7; font-weight: 600; } .ds-stage { font-size: 11px; font-weight: 700; padding: 1px 6px; border-radius: 4px; background: #e3dba6; color: #4d4100; border: 1px solid #c2b568; } .ds-check { width: 16px; height: 16px; border-radius: 4px; border: 1.5px solid #2a3345; background: rgba(15,23,42,0.7); } .ds-card-name { font-size: 12.5px; font-weight: 600; line-height: 1.35; margin-bottom: 8px; } .ds-card-foot { display: flex; align-items: center; justify-content: space-between; gap: 6px; } .ds-type { font-size: 11px; font-weight: 700; padding: 2px 6px; border-radius: 4px; background: rgba(122,162,199,0.16); color: #93c5e6; border: 1px solid rgba(122,162,199,0.45); } .ds-meta { font-family: 'IBM Plex Mono', monospace; font-size: 11px; color: #b8c4d4; }"
+    }
+  ],
+  "narrative": {
+    "northStar": "The Blueprint Drafting Table",
+    "overview": "Organogramas UFRGS is designed like an engineer's precision drafting surface: a deep nocturnal slate board marked by a subtle dot grid, crisp tabular credit readouts, and disciplined architectural geometry. Every visual element earns its place by clarifying prerequisite topology, semester parity, or graduation progress—never by competing for attention with the curriculum itself.\n\nThe interface maintains a calm, technical, and restrained tone tailored for long planning sessions across dense 8-to-16-semester degree matrices. It explicitly rejects neon AI glows, generic purple/violet gradients, decorative glass chrome, and inflated marketing cards. Emphasis is communicated through hairline Drafting Brass corner brackets, clean semantic border shifts, and legible typographic weight.",
+    "keyCharacteristics": [
+      "Dark-slate tonal layering with zero colored glow halos and strictly neutral elevation shadows.",
+      "Technical Swiss/IBM typography (IBM Plex Sans + IBM Plex Mono) with tabular numerals across all credit and semester metrics.",
+      "Precision-corner course cards featuring Drafting Brass corner ticks paired with high-contrast pastel badges for official UFRGS suggested stages (1–16).",
+      "Zero-server, standalone file://-safe styling shared deterministically across all 86 UFRGS simulators from a single canonical stylesheet."
+    ],
+    "rules": [
+      {
+        "name": "The No-Glow Rule",
+        "body": "Colored zero-offset box-shadow halos are prohibited on dark surfaces. State changes communicate through crisp 1px–2px border shifts and subtle surface tinting, never neon luminescence.",
+        "section": "colors"
+      },
+      {
+        "name": "The Pastel-Boundary Rule",
+        "body": "High-contrast pastel fills (--pastel-sem-1 through --pastel-sem-16) belong strictly to official UFRGS original-semester badges and their matching filter dots so stage scanning stays instantaneous.",
+        "section": "colors"
+      },
+      {
+        "name": "The 11px Functional Floor Rule",
+        "body": "No interactive label, badge, chip, or metric readout drops below 11px, and no body/legend/subtitle copy drops below 12px with line-height >= 1.35.",
+        "section": "typography"
+      },
+      {
+        "name": "The Neutral Elevation Rule",
+        "body": "Shadows use pure black alpha (rgba(0, 0, 0, 0.3–0.65)) exclusively. Never tint shadows with accent hues, and never apply permanent backdrop-filter across repeating semester columns.",
+        "section": "elevation"
+      }
+    ],
+    "dos": [
+      "Do edit visual tokens and component styles exclusively in dev_tests/canonical/styles.css and propagate via python dev_tests/sync_all_simulators.py so all 86 courses remain identical.",
+      "Do keep every functional UI label at >= 11px, body/legend copy at >= 12px, and text contrast at >= 4.5:1 against dark surfaces (#94a3b8 minimum ink).",
+      "Do use two-row semester column headers so editable semester titles (Semestre 1, 2024/1) never truncate behind credit badges.",
+      "Do apply will-change: transform only while actively panning/zooming (.is-transforming) and honor prefers-reduced-motion without destroying state-change feedback."
+    ],
+    "donts": [
+      "Don't add zero-offset colored box-shadow glows, purple/violet AI gradients, or one-sided accent bars on rounded toast/card containers.",
+      "Don't apply backdrop-filter: blur() to repeating .semester-column or .course-card elements (degrades pan/zoom FPS on 10–20 column boards).",
+      "Don't use Unicode emojis or mixed text arrows (📚, ◀, ▶, ↶, ↷) as UI chrome—use uniform 1.8–2.4px stroke inline SVGs.",
+      "Don't introduce duplicate :root override blocks or external build-time CSS frameworks that break zero-server file:// execution."
+    ]
+  }
+}
