@@ -1,6 +1,6 @@
 ---
 name: academic-curriculum-planner
-description: Automates end-to-end creation, scraping, validation, and maintenance of standalone interactive Miro-style academic curriculum DAG simulators for UFRGS undergraduate programs (file:// compatible, BFS cascade DAG solver, /1 and /2 semester parity, minimum credits, pastel original-semester badges, showSaveFilePicker, and native Canvas 2D PNG/PDF export). Use when generating or updating curriculum simulators (e.g., create-academic-curriculum-sim, academic-curriculum-planner, trajetoria-academica, course catalog migrations).
+description: Automates end-to-end creation, scraping, validation, and maintenance of standalone interactive Miro-style academic curriculum DAG simulators for UFRGS undergraduate programs (file:// compatible, BFS cascade DAG solver, /1 and /2 semester parity, minimum credits, pastel original-semester badges, showSaveFilePicker, and native Canvas 2D PNG/PDF export). Use when generating or updating curriculum simulators. Don't use for UFRGS Moodle audits (use ufrgs-moodle-audit) or non-UFRGS frontend styling critiques (use impeccable).
 ---
 
 # Academic Curriculum DAG Simulator Builder (UFRGS Organogramas Curriculares)
@@ -19,7 +19,7 @@ It must contain **strictly 6 production files** and no build artifacts, temporar
 ```text
 dist/<curso>/
 ├── organograma.html        # Clean semantic DOM with header, credit sidebar, and interactive canvas board
-├── styles.css              # Dark theme (#0B0F19, #161F30), Miro canvas, and pastel badges
+├── styles.css              # Dark theme (#090d16, #0f172a, #161d2b), Miro canvas, and pastel badges (stages 1–16)
 ├── app.js                  # State engine, DAG solver, drag & drop, localStorage, Canvas 2D exporter
 ├── curriculum_data.js      # JS fallback for zero-server file:// protocol execution
 ├── curriculum_data.json    # JSON master format for schema validation and programmatic imports
@@ -67,7 +67,7 @@ Acquire official curriculum structures from UFRGS systems (COMGRAD, Portal de Gr
    - **Variable-Credit Alternative Groups (`>2` items):** Some UFRGS curricula (e.g., *Artes Visuais – Licenciatura* `303/141/1`) define `Grupo de Alternativas` with `[N] Atividades Exigidas` and `[C] Créditos Exigidos` across options of differing credit weights (2/3/4 cr), where first-N selection can miss `creditos_obrigatorios` by 1–4 credits. Reuse `scrape_track_with_optional_balance()` / `balance_alternative_group_credits()` from `dev_tests/generate_batch4_curricula.py` to swap default promoted items within the same group until `sum(obrigatoria) == nominal`.
 
 2. **Schema Standardization:**
-   Each course item must conform strictly to the standard schema:
+   Raw `dist/<curso>/curriculum_data.json` files store UFRGS catalog fields in Portuguese (`codigo`, `nome`, `creditos`, `etapa_sugerida`, `tipo`, `prerequisitos`, `corequisitos`, `min_credits`, `periodicidade`, `alternativeOf`), which `app.js` normalizes into the internal JS engine schema below:
    ```json
    {
      "code": "ENG10042",
@@ -142,8 +142,8 @@ The canvas board displays drag-and-drop columns representing academic semesters:
    - Render columns dynamically from Semester 1 up to $S_{\max}$.
    - **Dynamic $S_{\max} + 1$ Empty Buffer:** Always render at least one empty column beyond the highest occupied semester to enable smooth forward drag-and-drop.
    - **Semester 20+ Alert Styling:** Any column with index $\ge 20$ represents an extended graduation buffer. Style the column header and drop area with subtle crimson accents (`#3B1822`, border `#7F1D1D`, badge text `#FCA5A5`) to visually flag prolonged trajectories without hard limits or crashes.
-2. **Original Semester Pastel Palette (10 Classes):**
-   Courses carry badges indicating their official curriculum semester. Use the high-contrast 10-color pastel system:
+2. **Original Semester Pastel Palette (up to 16 Stages):**
+   Courses carry badges indicating their official curriculum semester. Use the muted slate-harmonized pastel variables defined in `dev_tests/canonical/styles.css` (supporting stages 1 through 16; see `DESIGN.md` for exact tokens):
    ```css
    /* Pastel Palette: 1st to 10th Semesters */
    .badge-sem-1  { background: #E0F2FE; color: #0369A1; } /* Pastel Sky */

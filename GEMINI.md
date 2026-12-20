@@ -1,3 +1,7 @@
+---
+description: "Organogramas UFRGS repository contract covering the 6-file dist/<curso>/ bundle invariant, dev_tests/canonical/ single-source sync, file:// offline protocol, DAG solver rules, localStorage isolation, and validate_all_projects.js gate."
+---
+
 # Organogramas UFRGS Contract: `organogramas-ufrgs`
 
 > **Inheritance**: Inherits all universal behavioral, security, token economy, and Git standards from `~/.gemini/GEMINI.md`. This contract defines the domain rules, mathematical invariants, and zero-server standalone architecture of the Organogramas UFRGS Curriculum Simulators.
@@ -7,7 +11,7 @@
 ## 1. Domain Scopes & Repository Structure
 - **`dist/<curso>/`**: Standalone production simulator bundles. Each supported course lives in its dedicated distribution folder containing **strictly 6 production files**:
   - `organograma.html`: Clean semantic DOM, header controls, credit sidebar, and interactive canvas board.
-  - `styles.css`: Dark-themed design system (`#0B0F19`, `#161F30`), Miro canvas, pastel badges, and responsive controls.
+  - `styles.css`: Dark-themed design system (`#090d16`, `#0f172a`, `#161d2b`), Miro canvas, pastel badges (up to 16 stages), and responsive controls.
   - `app.js`: State management, DAG solver, pan/zoom engine, drag-and-drop, `localStorage` persistence, and native Canvas 2D export.
   - `curriculum_data.js`: Vanilla JS fallback enabling zero-server `file://` execution.
   - `curriculum_data.json`: Master JSON curriculum schema for programmatic validation and imports.
@@ -44,7 +48,7 @@
 - **Overflow Protection**: Dependencies cascading past the 20th semester receive the non-blocking badge `⚠️ Semestre 20+` without crashing or corrupting the graph state.
 
 ### 5. Native Zero-Dependency Canvas 2D Export & Persistence
-- High-fidelity visual exports (PNG 2x and landscape PDF) must rely on native Canvas 2D / `html2canvas` without external heavy server dependencies.
+- High-fidelity visual exports (PNG 2x and landscape PDF) must rely on native Canvas 2D + dynamically loaded `jsPDF` (with built-in native PDF fallback) without requiring a local backend server.
 - Plan persistence supports direct JSON snapshot downloads and browser-native `showSaveFilePicker` with `FileReader` restore.
 
 ---
