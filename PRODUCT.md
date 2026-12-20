@@ -45,7 +45,6 @@ A 100% zero-server, offline-first curriculum DAG simulator covering 86 UFRGS und
 
 - 86 validated production curriculum bundles under `dist/<curso>/`, synchronized from `dev_tests/canonical/` and passing `node dev_tests/validate_all_projects.js`.
 - Official public UFRGS 2026/1 catalog extraction scripts and curriculum checklists in `dev_tests/` and `docs/checklist-cursos.md`.
-- User-saved plan fixtures in `planos-curriculares-salvos/`.
 - **Absences not to fabricate:** No official UFRGS endorsement, no analytics/user-count claims, no testimonials, and no commercial pricing.
 
 ## Product Principles

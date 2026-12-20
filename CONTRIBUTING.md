@@ -26,7 +26,7 @@ Cada graduação deve residir em sua própria pasta sob `dist/<nome-do-curso>/` 
 ```text
 dist/<nome-do-curso>/
 ├── organograma.html        # Interface do canvas com sidebar e viewport estilo Miro
-├── styles.css              # Design system dark (#0B0F19, #161F30) e estilização de cards
+├── styles.css              # Design system dark (#090d16, #0f172a, #161d2b) e estilização de cards
 ├── app.js                  # Engine DAG, drag-and-drop, conexões SVG, filtros e exportações
 ├── curriculum_data.json    # Matriz curricular canônica em JSON puro
 ├── curriculum_data.js      # Fallback offline via script global (window.CURRICULUM_DATA)
@@ -69,7 +69,7 @@ Cada disciplina no dicionário `disciplinas` da matriz curricular segue a estrut
   "creditos": 4,
   "etapa_sugerida": 3,
   "tipo": "obrigatoria",
-  "pre_requisitos": ["MAT01353", "FIS01181"],
+  "prerequisitos": ["MAT01353", "FIS01181"],
   "min_credits": 0,
   "periodicidade": "ambos"
 }
@@ -80,7 +80,7 @@ Cada disciplina no dicionário `disciplinas` da matriz curricular segue a estrut
 - `creditos` (*number*): Quantidade de créditos da disciplina.
 - `etapa_sugerida` (*number | null*): Semestre ideal previsto no projeto pedagógico (`1` a `16`, ou `null` para eletivas).
 - `tipo` (*string*): Natureza da disciplina (`"obrigatoria"` ou `"eletiva"`).
-- `pre_requisitos` (*string[]*): Lista de códigos das disciplinas anteriores exigidas.
+- `prerequisitos` (*string[]*): Lista de códigos das disciplinas anteriores exigidas.
 - `min_credits` (*number*): Créditos acumulados mínimos exigidos para matrícula (use `0` se não houver).
 - `periodicidade` (*string*): `"ambos"`, `"1"` (somente semestres ímpares) ou `"2"` (somente semestres pares).
 
@@ -96,7 +96,7 @@ Antes de submeter o seu Pull Request, execute as seguintes verificações locais
    node --check dist/<novo-curso>/curriculum_data.js
    ```
 2. **Consistência do Grafo (DAG):**
-   - Garanta que todos os códigos listados em `prereqs` existem na grade curricular.
+   - Garanta que todos os códigos listados em `prerequisitos` existem na grade curricular.
    - Certifique-se de que não existem ciclos de pré-requisitos circulares.
 3. **Validação Geral da Suíte de Testes:**
    ```bash

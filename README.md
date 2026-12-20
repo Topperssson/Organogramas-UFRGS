@@ -166,7 +166,7 @@ Em seguida, abra no navegador `http://localhost:8000/dist/<pasta-do-curso>/organ
 - **Proteção de Overflow 20+:** Cadeias longas recebem alerta visual `⚠️ Semestre 20+` sem travamento ou corrupção do grafo.
 
 ### 4. Isolamento Estrito de Persistência (`localStorage`)
-Cada um dos **86 cursos** (e cada turno/habilitação nos simuladores multi-trilha) opera em um namespace exclusivo no `localStorage` (`trajetoria_<curso>_ufrgs_v1` e chaves de turno ativo), garantindo zero interferência entre planejamentos de diferentes graduações. O registro completo de chaves e prefixos de exportação está documentado em [`GEMINI.md`](GEMINI.md) e validado automaticamente por [`dev_tests/validate_all_projects.js`](dev_tests/validate_all_projects.js).
+Cada um dos **86 cursos** (e cada turno/habilitação nos simuladores multi-trilha) opera em um namespace exclusivo no `localStorage` (`trajetoria_<curso>_ufrgs_v1` e chaves de turno ativo), garantindo zero interferência entre planejamentos de diferentes graduações. O padrão de chaves e prefixos de exportação é definido em `curriculum_data.json` / `dev_tests/sync_all_simulators.py` e validado automaticamente quanto à unicidade global por [`dev_tests/validate_all_projects.js`](dev_tests/validate_all_projects.js).
 
 ### 5. Exportação e Portabilidade
 - **Exportação PNG em Alta Definição (Escala 2x):** Captura integral do canvas e conexões SVG.
@@ -207,6 +207,7 @@ organogramas-ufrgs/
 ├── .agents/                                   # Skills e especificações técnicas
 │   └── skills/
 │       └── academic-curriculum-planner/      # Skill com especificações de scraping e DAG solver
+├── .impeccable/                               # Tokens e auditorias de design system
 ├── dist/                                      # 86 Pacotes Standalone de Produção (file:// — 6 arquivos cada)
 │   ├── <curso>/
 │   │   ├── app.js                            # Motor DAG, drag-and-drop, localStorage e exportação Canvas 2D
@@ -222,12 +223,15 @@ organogramas-ufrgs/
 │   ├── generate_batch{2..6}_*.py             # Scrapers oficiais do portal plone.php da UFRGS
 │   ├── validate_all_projects.js              # Auditoria completa dos 86 simuladores (86/86 PASS)
 │   └── validate_*.js                         # Suítes dedicadas por curso e por lote
-├── docs/                                      # Checklist de cursos e governança
-│   └── checklist-cursos.md                   # Progresso completo das graduações UFRGS (86/88)
-├── planos-curriculares-salvos/                # Exemplos de snapshots JSON salvos
+├── docs/                                      # Checklist de cursos, governança e backup Rclone
+│   ├── backup_gdrive.ps1                     # Backup versionado para o Google Drive
+│   ├── checklist-cursos.md                   # Progresso completo das graduações UFRGS (86/88)
+│   └── rclone_filters.txt                    # Regras de filtro do Rclone
 ├── CONTRIBUTING.md                            # Guia de contribuição e padrões arquiteturais
+├── DESIGN.md                                  # Especificação visual e tokens do design system
 ├── GEMINI.md                                  # Contrato de governança e invariantes de domínio
 ├── LICENSE                                    # Licença MIT
+├── PRODUCT.md                                 # Contexto de produto, terminologia e princípios
 └── README.md                                  # Documentação principal do repositório
 ```
 
