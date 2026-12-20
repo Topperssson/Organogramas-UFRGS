@@ -31,18 +31,14 @@
 - **/.DS_Store
 - **/$RECYCLE.BIN/**
 
-# 3. Planos Curriculares e Simulações Salvas (JSON/HTML/PDF/PNG) (INCLUIR)
+# 3. Planos Curriculares e Simulações Salvas (JSON/PDF/PNG) (INCLUIR)
 + /planos-curriculares-salvos/**
-+ **/*.json
 + **/*.png
 + **/*.pdf
-+ **/*.html
-+ **/*.css
-+ **/*.js
 
 # 4. Dados e Configurações Locais (INCLUIR)
 + /.env*
 + **/.env*
 
-# 5. Todo o restante dos assets do projeto (INCLUIR)
-+ *
+# 5. Ignorar código-fonte já versionado no Git
+- *

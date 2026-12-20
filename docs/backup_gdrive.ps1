@@ -37,14 +37,10 @@ if (-not (Test-Path $FilterFile)) {
     exit 1
 }
 
-$Timestamp = Get-Date -Format 'yyyy-MM-dd_HH-mm-ss'
-$ArchiveDestination = "$RemoteDestination/archive/$Timestamp"
-
 Write-Host "=================================================" -ForegroundColor Cyan
-Write-Host "Iniciando Backup Organogramas UFRGS (Sync + Archive)" -ForegroundColor Cyan
+Write-Host "Iniciando Backup Organogramas UFRGS (Sync Direto)" -ForegroundColor Cyan
 Write-Host "Origem:   $SourcePath" -ForegroundColor DarkCyan
 Write-Host "Destino:  $RemoteDestination" -ForegroundColor DarkCyan
-Write-Host "Arquivo:  $ArchiveDestination" -ForegroundColor DarkCyan
 Write-Host "Data/Hora: $(Get-Date -Format 'yyyy-MM-dd HH:mm:ss')" -ForegroundColor DarkCyan
 if ($DryRun) {
     Write-Host "[MODO SIMULAÇÃO ATIVADO (--dry-run)]" -ForegroundColor Yellow
@@ -55,8 +51,6 @@ $rcloneArgs = @(
     "sync",
     $SourcePath,
     $RemoteDestination,
-    "--backup-dir", $ArchiveDestination,
-    "--exclude", "archive/**",
     "--filter-from", $FilterFile,
     "--fast-list",
     "--transfers", "4",
