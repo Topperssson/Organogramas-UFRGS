@@ -37,15 +37,10 @@ description: "Organogramas UFRGS repository contract covering the 6-file dist/<c
 - Single source of truth lives in each bundle's `curriculum_data.json` / `dev_tests/sync_all_simulators.py` and is verified deterministically for global uniqueness by `node dev_tests/validate_all_projects.js`.
 
 ### 4. Mathematical DAG Constraint Solver Invariants
-- **Strict Temporal Dependency**: $\forall A \in \text{Prereqs}(B), \; \text{Semestre}(B) > \text{Semestre}(A)$.
-- **Topological BFS Cascade**: Moving discipline $A$ to semester $S$ propagates in cascade:
-  - If $S \le \text{Semestre}(P)$ for any allocated prerequisite $P$, $A$ is pushed to $\max(\text{Semestre}(P)) + 1$.
-  - All direct and indirect dependents of $A$ violating the temporal rule are pushed to subsequent valid semesters.
-- **Semester Parity**: Disciplines marked with `periodicity: "/1"` can only reside in odd semesters; `periodicity: "/2"` only in even semesters.
-- **Minimum Credit Barriers (`min_credits`)**: Real-time evaluation of accumulated credits strictly prior to the target semester. Disciplines with unsatisfied credit thresholds automatically advance to the first compliant semester **only when total credits currently on the board (`calcAccum(51)`) can satisfy `min_credits`**; otherwise, keep the discipline in its prerequisite-valid/nominal semester with the `🔒 Requer X cr; Atual: Y` warning badge (preventing false Semester 44/51 overflow before electives are placed).
-- **FDC Track Commutation**: When switching FDCs (in ECA), non-shared mandatory courses are safely demoted to the Elective Bank (`semester: null`), while new track courses are allocated without breaking completed history.
-- **Dynamic $S_{\max} + 1$ Buffer**: Display strictly $N_{\text{visíveis}} = \min(20, \max(1, S_{\max} + 1))$ columns. Column $S_{\max} + 1$ acts as the dashed drop target.
-- **Overflow Protection**: Dependencies cascading past the 20th semester receive the non-blocking badge `⚠️ Semestre 20+` without crashing or corrupting the graph state.
+Full equations and BFS cascade rules live in [`.agents/skills/academic-curriculum-planner/references/dag-solver-spec.md`](.agents/skills/academic-curriculum-planner/references/dag-solver-spec.md). Critical non-obvious invariants:
+- **Minimum Credit Non-Overflow Guard (`min_credits`)**: Advance a discipline for unsatisfied `min_credits` **only when total board credits (`calcAccum(51)`) can satisfy `min_credits`**; otherwise keep it in its prerequisite-valid/nominal semester with the `🔒 Requer X cr; Atual: Y` badge (prevents false Semester 44/51 overflow before electives are placed).
+- **FDC Track Commutation**: Switching FDCs demotes non-shared track courses to the Elective Bank (`semester: null`) without breaking completed history.
+- **Dynamic Buffer & Overflow**: Display $N_{\text{visíveis}} = \min(20, \max(1, S_{\max} + 1))$ columns; dependencies past semester 20 show non-blocking `⚠️ Semestre 20+`.
 
 ### 5. Native Zero-Dependency Canvas 2D Export & Persistence
 - High-fidelity visual exports (PNG 2x and landscape PDF) must rely on native Canvas 2D + dynamically loaded `jsPDF` (with built-in native PDF fallback) without requiring a local backend server.

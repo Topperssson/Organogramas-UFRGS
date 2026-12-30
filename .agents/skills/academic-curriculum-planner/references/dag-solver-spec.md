@@ -29,7 +29,7 @@ $$\text{AccCredits}(v) \ge M(v)$$
 If $\text{AccCredits}(v) < M(v)$, the UI marks the course with:
 - Border highlight: `.card-credit-warning` (amber border `#f59e0b` and glow).
 - Badge: `<span class="badge badge-credit-req badge-credit-warning">🔒 Requer M(v) cr; Atual: AccCredits(v)</span>`.
-- During automated cascade or drag-and-drop, the solver pushes $v$ forward to the earliest semester where $\text{AccCredits}(v) \ge M(v)$.
+- During automated cascade or drag-and-drop (`resolveMinCreditsSemester`), the solver pushes $v$ forward to the earliest semester where $\text{AccCredits}(v) \ge M(v)$ **only when total credits currently on the board (`calcAccum(51)`) can satisfy $M(v)$**. Otherwise (e.g., mandatory-only board before electives are placed), $v$ remains in its prerequisite-valid/nominal semester with the warning badge, preventing false Semester 44/51 overflow.
 
 ### Constraint 3: Semester Parity / Periodicity
 Each course $v \in V$ may have an offering periodicity $P(v) \in \{ \text{null}, 1, 2 \}$:
@@ -69,9 +69,9 @@ function cascadeMove(courseCode, targetSemester, allocations, adjList, courseCat
           earliestAllowedSem += 1;
         }
 
-        // Verify credit barrier
+        // Verify credit barrier (non-overflow guard: only advance if total board credits can satisfy minCreds)
         const minCreds = courseCatalog[depCode]?.min_credits || 0;
-        if (minCreds > 0) {
+        if (minCreds > 0 && calculateAccumulatedCredits(51, allocations) >= minCreds) {
           while (earliestAllowedSem <= 50 && calculateAccumulatedCredits(earliestAllowedSem, allocations) < minCreds) {
             earliestAllowedSem++;
           }

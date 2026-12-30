@@ -81,8 +81,10 @@ Cada disciplina no dicionário `disciplinas` da matriz curricular segue a estrut
 - `etapa_sugerida` (*number | null*): Semestre ideal previsto no projeto pedagógico (`1` a `16`, ou `null` para eletivas).
 - `tipo` (*string*): Natureza da disciplina (`"obrigatoria"` ou `"eletiva"`).
 - `prerequisitos` (*string[]*): Lista de códigos das disciplinas anteriores exigidas.
+- `corequisitos` (*string[]*, opcional): Códigos de co-requisitos simultâneos.
 - `min_credits` (*number*): Créditos acumulados mínimos exigidos para matrícula (use `0` se não houver).
-- `periodicidade` (*string*): `"ambos"`, `"1"` (somente semestres ímpares) ou `"2"` (somente semestres pares).
+- `periodicidade` (*string | null*): `"ambos"` / `null` (todo semestre), `"1"` / `"/1"` (somente semestres ímpares) ou `"2"` / `"/2"` (somente semestres pares).
+- `alternativeOf` (*string | null*, opcional): Código da disciplina principal quando fizer parte de um grupo de alternativas mutuamente exclusivas.
 
 ---
 
