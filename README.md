@@ -224,9 +224,9 @@ organogramas-ufrgs/
 │   ├── validate_all_projects.js              # Auditoria completa dos 86 simuladores (86/86 PASS)
 │   └── validate_*.js                         # Suítes dedicadas por curso e por lote
 ├── docs/                                      # Checklist de cursos, governança e backup Rclone
-│   ├── backup_gdrive.ps1                     # Backup versionado para o Google Drive
+│   ├── backup-gdrive.ps1                     # Backup direto para o Google Drive (Rclone)
 │   ├── checklist-cursos.md                   # Progresso completo das graduações UFRGS (86/88)
-│   └── rclone_filters.txt                    # Regras de filtro do Rclone
+│   └── rclone-filters.txt                    # Regras de filtro do Rclone
 ├── CONTRIBUTING.md                            # Guia de contribuição e padrões arquiteturais
 ├── DESIGN.md                                  # Especificação visual e tokens do design system
 ├── GEMINI.md                                  # Contrato de governança e invariantes de domínio

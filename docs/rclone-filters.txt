@@ -1,0 +1,51 @@
+# Rclone Filter Rules - Organogramas UFRGS Backup (evaluated with --ignore-case)
+
+# 1. Exclude Git, virtualenvs, caches, UI audits, templates & temp files
+- /.git/**
+- **/.git/**
+- /.venv/**
+- **/.venv/**
+- /venv/**
+- **/venv/**
+- /__pycache__/**
+- **/__pycache__/**
+- **/*.py[cod]
+- /.pytest_cache/**
+- **/.pytest_cache/**
+- /.pytest_temp*/**
+- **/.pytest_temp*/**
+- /.ruff_cache/**
+- **/.ruff_cache/**
+- /.mypy_cache/**
+- **/.mypy_cache/**
+- /.impeccable/**
+- **/.impeccable/**
+- /.agents/**
+- **/.agents/**
+- /node_modules/**
+- **/node_modules/**
+- /.env.example
+- **/.env.example
+- **/*.log
+- **/*.tmp
+- **/*.bak
+- **/~$*
+- **/Thumbs.db
+- **/ehthumbs.db
+- **/Desktop.ini
+- **/.DS_Store
+- **/$RECYCLE.BIN/**
+
+# 2. Saved curriculum plans & exports
++ /planos-curriculares-salvos/**
++ /*.{png,pdf}
++ **/*.{png,pdf}
+
+# 3. Local config
++ /.env
++ /.env.*
++ **/.env
++ **/.env.*
+
+# 4. Exclude Git-tracked source code
+- *
